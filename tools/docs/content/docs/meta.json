@@ -26,7 +26,6 @@
     "components/date-picker",
     "components/time-field",
     "components/tag-group",
-    "components/tag-input",
     "components/token-field",
     "components/toggle-button",
     "components/file-trigger",
