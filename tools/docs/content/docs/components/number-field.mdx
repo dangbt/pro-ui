@@ -1,0 +1,27 @@
+---
+title: NumberField
+description: Numeric input with increment and decrement controls.
+---
+
+## Import
+
+```tsx
+import { NumberField } from '@dangbt/pro-ui'
+```
+
+## Usage
+
+```tsx
+<NumberField label="Quantity" minValue={0} maxValue={10} defaultValue={1} />
+```
+
+## Props
+
+Also accepts React Aria `NumberField` props (`value`, `onChange`, `minValue`, `maxValue`, `step`, `formatOptions`, `isDisabled`, …).
+
+| Prop | Type | Default | Description |
+|---|---|---|---|
+| `label` | `string` | — | Field label |
+| `placeholder` | `string` | — | Placeholder |
+| `size` | `'sm' \| 'md' \| 'lg'` | `'md'` | Control size |
+| `className` | `string` | — | Extra classes |

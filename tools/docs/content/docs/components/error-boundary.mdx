@@ -1,0 +1,35 @@
+---
+title: ErrorBoundary
+description: Catches render errors in its subtree and shows a fallback.
+---
+
+## Import
+
+```tsx
+import { ErrorBoundary } from '@dangbt/pro-ui'
+```
+
+## Usage
+
+```tsx
+<ErrorBoundary
+  onError={(error, info) => report(error, info)}
+  fallback={({ error, reset }) => (
+    <div>
+      <p>{error.message}</p>
+      <Button onPress={reset}>Retry</Button>
+    </div>
+  )}
+>
+  <Widget />
+</ErrorBoundary>
+```
+
+## Props
+
+| Prop | Type | Default | Description |
+|---|---|---|---|
+| `children` | `ReactNode` | required | Protected subtree |
+| `fallback` | `ReactNode \| (props: { error: Error; reset: () => void }) => ReactNode` | — | Rendered after an error |
+| `onError` | `(error: Error, info: ErrorInfo) => void` | — | Called when an error is caught |
+| `className` | `string` | — | Extra classes |

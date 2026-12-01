@@ -1,0 +1,36 @@
+---
+title: NavigationTree
+description: Hierarchical navigation with sections, icons and links.
+---
+
+## Import
+
+```tsx
+import { NavigationTree } from '@dangbt/pro-ui'
+import type { NavigationTreeNode, NavigationTreeSectionDef } from '@dangbt/pro-ui'
+```
+
+## Usage
+
+```tsx
+<NavigationTree
+  aria-label="Docs"
+  items={[
+    { title: 'Guides', items: [{ id: 'start', label: 'Start', href: '/start' }] },
+    { id: 'api', label: 'API', children: [{ id: 'button', label: 'Button', href: '/api/button' }] },
+  ]}
+/>
+```
+
+## Props
+
+Also accepts the remaining React Aria `NavigationTree` props.
+
+| Prop | Type | Default | Description |
+|---|---|---|---|
+| `items` | `(NavigationTreeNode \| NavigationTreeSectionDef)[]` | required | Nodes and/or sections |
+| `aria-label` | `string` | required | Accessible label for the navigation region |
+| `className` | `string` | — | Extra classes |
+
+- `NavigationTreeNode`: `{ id, label, href?, icon?, children?, isDisabled? }`
+- `NavigationTreeSectionDef`: `{ title, items: NavigationTreeNode[] }`

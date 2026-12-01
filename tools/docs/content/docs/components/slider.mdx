@@ -1,0 +1,29 @@
+---
+title: Slider
+description: Select a number or a range by dragging a thumb.
+---
+
+## Import
+
+```tsx
+import { Slider } from '@dangbt/pro-ui'
+```
+
+## Usage
+
+```tsx
+<Slider label="Volume" defaultValue={40} showOutput />
+<Slider label="Price" defaultValue={[20, 80]} />
+```
+
+## Props
+
+Also accepts React Aria `Slider` props (`value`, `onChange`, `minValue`, `maxValue`, `step`, `isDisabled`, …).
+
+| Prop | Type | Default | Description |
+|---|---|---|---|
+| `label` | `string` | — | Label |
+| `showOutput` | `boolean` | — | Show the current value |
+| `size` | `'sm' \| 'md' \| 'lg'` | — | Thumb and label size |
+| `isInvalid` | `boolean` | — | Invalid state |
+| `className` | `string` | — | Extra classes |

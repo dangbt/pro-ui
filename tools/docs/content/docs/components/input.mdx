@@ -1,6 +1,6 @@
 ---
 title: Input
-description: Text input field with label, description, error, and prefix/suffix icons. Built on React Aria.
+description: Text input field with label, description, and error. Built on React Aria.
 ---
 
 ## Import
@@ -13,15 +13,6 @@ import { Input } from '@dangbt/pro-ui'
 
 ```tsx
 <Input label="Email" type="email" placeholder="you@example.com" />
-```
-
-## With prefix icon
-
-```tsx
-import { Search, Mail } from 'lucide-react'
-
-<Input label="Email" prefix={<Mail size={14} />} type="email" />
-<Input label="Search" prefix={<Search size={14} />} placeholder="Search..." />
 ```
 
 ## With error
@@ -48,11 +39,11 @@ import { Search, Mail } from 'lucide-react'
 | Prop | Type | Default | Description |
 |---|---|---|---|
 | `label` | `string` | — | Input label |
-| `type` | `string` | `'text'` | HTML input type |
+| `type` | `'text' \| 'email' \| 'password' \| 'url' \| 'tel' \| 'search' \| 'datetime-local'` | — | HTML input type |
 | `placeholder` | `string` | — | Placeholder text |
 | `description` | `string` | — | Helper text below input |
-| `errorMessage` | `string` | — | Error text (also sets invalid state) |
-| `prefix` | `ReactNode` | — | Icon or text before input |
-| `suffix` | `ReactNode` | — | Icon or text after input |
+| `errorMessage` | `ReactNode` | — | Error text (also sets invalid state) |
 | `isDisabled` | `boolean` | — | Disable the input |
 | `size` | `'sm' \| 'md' \| 'lg'` | `'md'` | Input size |
+| `inputClassName` | `string` | — | Extra classes for the `<input>` element |
+| `className` | `string` | — | Extra classes for the wrapper |
