@@ -1,0 +1,33 @@
+---
+title: Transfer
+description: Move items between two lists.
+---
+
+## Import
+
+```tsx
+import { Transfer } from '@dangbt/pro-ui'
+```
+
+## Usage
+
+```tsx
+<Transfer
+  dataSource={[{ key: '1', label: 'Alpha' }, { key: '2', label: 'Beta' }]}
+  targetKeys={target}
+  onChange={next => setTarget(next)}
+  showSearch
+  titles={['Available', 'Chosen']}
+/>
+```
+
+## Props
+
+| Prop | Type | Default | Description |
+|---|---|---|---|
+| `dataSource` | `{ key: string; label: string; disabled?: boolean }[]` | required | All items |
+| `targetKeys` | `string[]` | required | Keys in the right list |
+| `onChange` | `(targetKeys: string[], direction: 'left' \| 'right', moveKeys: string[]) => void` | required | Called after a move |
+| `showSearch` | `boolean` | — | Search box in each list |
+| `titles` | `[string, string]` | `['Source', 'Target']` | List titles |
+| `className` | `string` | — | Extra classes |

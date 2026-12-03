@@ -1,0 +1,29 @@
+---
+title: Meter
+description: Gauge for a value within a known range.
+---
+
+## Import
+
+```tsx
+import { Meter } from '@dangbt/pro-ui'
+```
+
+## Usage
+
+```tsx
+<Meter label="Storage" value={72} />
+<Meter label="CPU" value={95} variant="danger" size="sm" />
+```
+
+## Props
+
+Also accepts React Aria `Meter` props (`value`, `minValue`, `maxValue`, `formatOptions`, …).
+
+| Prop | Type | Default | Description |
+|---|---|---|---|
+| `label` | `string` | — | Label |
+| `showValue` | `boolean` | `true` | Show the value text |
+| `variant` | `'auto' \| 'primary' \| 'success' \| 'warning' \| 'danger'` | `'auto'` | Color; `auto` follows the percentage |
+| `size` | `'sm' \| 'md'` | `'md'` | Bar thickness |
+| `className` | `string` | — | Extra classes |

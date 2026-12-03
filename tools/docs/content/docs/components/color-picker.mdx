@@ -1,0 +1,66 @@
+---
+title: ColorPicker
+description: Color selection - picker, swatches, field, area, wheel and slider.
+---
+
+## Import
+
+```tsx
+import {
+  ColorPicker, ColorSwatch, ColorSwatchPicker,
+  ColorField, ColorArea, ColorWheel, ColorSlider,
+} from '@dangbt/pro-ui'
+import type { Color } from '@dangbt/pro-ui'
+```
+
+## Usage
+
+```tsx
+<ColorPicker label="Brand color" presetColors={['#ef4444', '#22c55e', '#3b82f6']} />
+<ColorSwatchPicker colors={['#ef4444', '#22c55e']} />
+<ColorField label="Hex" />
+```
+
+Every component also accepts the matching React Aria Components props (`ColorPicker`, `ColorSwatch`, `ColorSwatchPicker`, `ColorField`, `ColorArea`, `ColorWheel`, `ColorSlider`).
+
+## ColorPicker
+
+| Prop | Type | Default | Description |
+|---|---|---|---|
+| `label` | `string` | — | Label |
+| `presetColors` | `string[]` | — | Preset swatches |
+| `className` | `string` | — | Extra classes |
+
+## ColorSwatch
+
+| Prop | Type | Default | Description |
+|---|---|---|---|
+| `size` | `'sm' \| 'md' \| 'lg'` | `'md'` | Swatch size |
+| `className` | `string` | — | Extra classes |
+
+## ColorSwatchPicker
+
+| Prop | Type | Default | Description |
+|---|---|---|---|
+| `colors` | `string[]` | required | Colors to show |
+| `swatchSize` | `'sm' \| 'md' \| 'lg'` | `'md'` | Swatch size |
+| `className` | `string` | — | Extra classes |
+
+## ColorField
+
+| Prop | Type | Default | Description |
+|---|---|---|---|
+| `label` | `string` | — | Label |
+| `size` | `'sm' \| 'md' \| 'lg'` | `'md'` | Control size |
+| `className` | `string` | — | Extra classes |
+
+## ColorSlider
+
+| Prop | Type | Default | Description |
+|---|---|---|---|
+| `label` | `string` | — | Label |
+| `className` | `string` | — | Extra classes |
+
+## ColorArea / ColorWheel
+
+Only `className` is added on top of the React Aria props.

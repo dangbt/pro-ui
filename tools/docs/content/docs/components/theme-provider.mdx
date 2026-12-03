@@ -1,0 +1,39 @@
+---
+title: ThemeProvider
+description: Light, dark and system theme with persistence.
+---
+
+## Import
+
+```tsx
+import { ThemeProvider, useTheme, getThemeInitScript } from '@dangbt/pro-ui'
+import type { Theme } from '@dangbt/pro-ui'
+```
+
+## Usage
+
+```tsx
+<ThemeProvider defaultTheme="system">
+  <App />
+</ThemeProvider>
+
+const { theme, resolvedTheme, setTheme } = useTheme()
+```
+
+`getThemeInitScript(storageKey?)` returns an inline script string to set the theme before hydration and avoid a flash.
+
+## ThemeProvider props
+
+| Prop | Type | Default | Description |
+|---|---|---|---|
+| `children` | `ReactNode` | required | App content |
+| `defaultTheme` | `'light' \| 'dark' \| 'system'` | `'system'` | Used when nothing is stored |
+| `storageKey` | `string` | `'pro-ui-theme'` | localStorage key |
+
+## useTheme()
+
+| Field | Type | Description |
+|---|---|---|
+| `theme` | `'light' \| 'dark' \| 'system'` | Current preference |
+| `resolvedTheme` | `'light' \| 'dark'` | Resolved value |
+| `setTheme` | `(theme: Theme) => void` | Change the preference |

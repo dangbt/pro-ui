@@ -1,0 +1,32 @@
+---
+title: TokenField
+description: Text input that turns parts of the text into tokens.
+---
+
+## Import
+
+```tsx
+import { TokenField, TokenFieldValue, TagFieldValue } from '@dangbt/pro-ui'
+import type { TokenFieldSegment, TokenSegment, TextSegment } from '@dangbt/pro-ui'
+```
+
+## Usage
+
+```tsx
+<TokenField label="Template" placeholder="Type a message…" renderToken={t => <b>{t.text}</b>} />
+```
+
+## Props
+
+Also accepts the remaining React Aria `TokenField` props.
+
+| Prop | Type | Default | Description |
+|---|---|---|---|
+| `label` | `string` | — | Field label |
+| `description` | `string` | — | Helper text |
+| `errorMessage` | `ReactNode` | — | Error text |
+| `size` | `'sm' \| 'md' \| 'lg'` | — | Text size and padding |
+| `placeholder` | `string` | — | Placeholder |
+| `isInvalid` | `boolean` | — | Invalid state |
+| `renderToken` | `(token: TokenSegment<T>) => ReactNode` | token `text` | Custom chip content |
+| `className` | `string` | — | Extra classes |

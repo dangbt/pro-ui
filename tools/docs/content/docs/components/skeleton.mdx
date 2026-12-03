@@ -1,0 +1,27 @@
+---
+title: Skeleton
+description: Placeholder shown while content loads.
+---
+
+## Import
+
+```tsx
+import { Skeleton } from '@dangbt/pro-ui'
+```
+
+## Usage
+
+```tsx
+<Skeleton variant="circle" width={40} height={40} />
+<Skeleton variant="text" lines={3} />
+```
+
+## Props
+
+| Prop | Type | Default | Description |
+|---|---|---|---|
+| `width` | `string \| number` | — | Width |
+| `height` | `string \| number` | — | Height |
+| `variant` | `'text' \| 'rect' \| 'circle'` | `'rect'` | Shape |
+| `lines` | `number` | `1` | Number of lines (`text` variant) |
+| `className` | `string` | — | Extra classes |

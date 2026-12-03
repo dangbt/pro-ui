@@ -1,0 +1,41 @@
+---
+title: Menu
+description: Popup menu with icons, shortcuts, separators and async paging.
+---
+
+## Import
+
+```tsx
+import { Menu } from '@dangbt/pro-ui'
+import type { MenuItemDef } from '@dangbt/pro-ui'
+```
+
+## Usage
+
+```tsx
+<Menu
+  trigger={<Button>Options</Button>}
+  items={[
+    { id: 'copy', label: 'Copy', shortcut: '⌘C' },
+    { id: 'sep', label: '', separator: true },
+    { id: 'delete', label: 'Delete', danger: true },
+  ]}
+  onAction={key => console.log(key)}
+/>
+```
+
+## Props
+
+Also accepts the remaining React Aria `Menu` props.
+
+| Prop | Type | Default | Description |
+|---|---|---|---|
+| `trigger` | `ReactNode` | required | Element that opens the menu |
+| `items` | `MenuItemDef[]` | required | Menu entries |
+| `onAction` | `(key: Key) => void` | — | Called with the item id |
+| `onLoadMore` | `() => void` | — | Called when the load-more sentinel scrolls into view |
+| `isLoading` | `boolean` | — | Show a spinner while loading more |
+| `emptyContent` | `ReactNode` | `"No items"` | Shown when `items` is empty |
+| `className` | `string` | — | Extra classes |
+
+`MenuItemDef`: `{ id, label, icon?, shortcut?, danger?, disabled?, separator? }`.

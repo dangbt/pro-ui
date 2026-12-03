@@ -1,0 +1,29 @@
+---
+title: ProgressBar
+description: Progress of a task, determinate or indeterminate.
+---
+
+## Import
+
+```tsx
+import { ProgressBar } from '@dangbt/pro-ui'
+```
+
+## Usage
+
+```tsx
+<ProgressBar label="Uploading" value={60} showValue />
+<ProgressBar aria-label="Loading" isIndeterminate />
+```
+
+## Props
+
+Also accepts React Aria `ProgressBar` props (`value`, `minValue`, `maxValue`, `isIndeterminate`, `formatOptions`, …).
+
+| Prop | Type | Default | Description |
+|---|---|---|---|
+| `label` | `string` | — | Label |
+| `showValue` | `boolean` | `false` | Show the value text |
+| `variant` | `'primary' \| 'success' \| 'warning' \| 'danger'` | `'primary'` | Color |
+| `size` | `'sm' \| 'md'` | `'md'` | Bar thickness |
+| `className` | `string` | — | Extra classes |

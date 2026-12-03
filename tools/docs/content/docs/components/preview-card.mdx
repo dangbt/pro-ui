@@ -1,0 +1,35 @@
+---
+title: PreviewCard
+description: Rich card shown on hover or focus of a trigger.
+---
+
+## Import
+
+```tsx
+import { PreviewCard, Link } from '@dangbt/pro-ui'
+import type { PreviewCardProps } from '@dangbt/pro-ui'
+```
+
+## Usage
+
+```tsx
+<PreviewCard content={<UserSummary id="42" />} placement="bottom" showArrow>
+  <Link href="/users/42">@ada</Link>
+</PreviewCard>
+```
+
+## Props
+
+| Prop | Type | Default | Description |
+|---|---|---|---|
+| `children` | `ReactNode` | required | Trigger element; must be focusable |
+| `content` | `ReactNode` | required | Card content (may be interactive) |
+| `delay` | `number` | `600` | Ms before opening |
+| `closeDelay` | `number` | `300` | Ms before closing |
+| `placement` | `Placement` | `'bottom'` | Placement relative to the trigger |
+| `showArrow` | `boolean` | `false` | Render an arrow |
+| `isOpen` | `boolean` | — | Controlled open state |
+| `defaultOpen` | `boolean` | — | Initial open state |
+| `onOpenChange` | `(isOpen: boolean) => void` | — | Open state change handler |
+| `isDisabled` | `boolean` | — | Disable the card |
+| `className` | `string` | — | Extra classes for the panel |

@@ -1,0 +1,38 @@
+---
+title: Timeline
+description: Vertical list of events in time order.
+---
+
+## Import
+
+```tsx
+import { Timeline, TimelineItem } from '@dangbt/pro-ui'
+```
+
+## Usage
+
+```tsx
+<Timeline mode="alternate" pending="Recording…">
+  <TimelineItem label="09:00" color="success">Created</TimelineItem>
+  <TimelineItem label="10:30">Reviewed</TimelineItem>
+</Timeline>
+```
+
+## Timeline props
+
+| Prop | Type | Default | Description |
+|---|---|---|---|
+| `mode` | `'left' \| 'right' \| 'alternate'` | `'left'` | Side the content is on |
+| `pending` | `ReactNode` | — | Trailing pending item |
+| `className` | `string` | — | Extra classes |
+| `children` | `ReactNode` | — | `TimelineItem` elements |
+
+## TimelineItem props
+
+| Prop | Type | Default | Description |
+|---|---|---|---|
+| `color` | `string` | — | Dot color |
+| `dot` | `ReactNode` | — | Custom dot |
+| `label` | `ReactNode` | — | Label shown opposite the content |
+| `className` | `string` | — | Extra classes |
+| `children` | `ReactNode` | — | Item content |

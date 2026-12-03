@@ -1,0 +1,26 @@
+---
+title: InputOTP
+description: One-time-code input split into separate cells.
+---
+
+## Import
+
+```tsx
+import { InputOTP } from '@dangbt/pro-ui'
+```
+
+## Usage
+
+```tsx
+<InputOTP length={6} value={code} onChange={setCode} autoFocus />
+```
+
+## Props
+
+| Prop | Type | Default | Description |
+|---|---|---|---|
+| `length` | `number` | `6` | Number of cells |
+| `value` | `string` | — | Controlled value |
+| `onChange` | `(value: string) => void` | — | Called on change |
+| `autoFocus` | `boolean` | — | Focus the first cell on mount |
+| `className` | `string` | — | Extra classes |

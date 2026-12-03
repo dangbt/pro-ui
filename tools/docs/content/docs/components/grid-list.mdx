@@ -1,0 +1,34 @@
+---
+title: GridList
+description: Selectable, keyboard-navigable list of rich items.
+---
+
+## Import
+
+```tsx
+import { GridList } from '@dangbt/pro-ui'
+import type { GridListOption } from '@dangbt/pro-ui'
+```
+
+## Usage
+
+```tsx
+<GridList
+  aria-label="Files"
+  selectionMode="multiple"
+  items={[
+    { id: '1', label: 'Report.pdf', description: '2 MB' },
+    { id: '2', label: 'Photo.png', disabled: true },
+  ]}
+/>
+```
+
+## Props
+
+Also accepts the remaining React Aria `GridList` props (`selectionMode`, `selectedKeys`, `onSelectionChange`, `aria-label`, …).
+
+| Prop | Type | Default | Description |
+|---|---|---|---|
+| `items` | `GridListOption[]` | required | `{ id, label, description?, icon?, disabled? }` |
+| `size` | `'sm' \| 'md' \| 'lg'` | `'md'` | Item size |
+| `className` | `string` | — | Extra classes |
