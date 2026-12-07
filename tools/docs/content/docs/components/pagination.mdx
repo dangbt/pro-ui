@@ -1,0 +1,30 @@
+---
+title: Pagination
+description: Page navigation with optional page-size changer and total.
+---
+
+## Import
+
+```tsx
+import { Pagination } from '@dangbt/pro-ui'
+```
+
+## Usage
+
+```tsx
+<Pagination current={page} total={256} pageSize={20} onChange={(p, size) => load(p, size)} showSizeChanger showTotal />
+```
+
+## Props
+
+| Prop | Type | Default | Description |
+|---|---|---|---|
+| `current` | `number` | required | Current page (1-based) |
+| `total` | `number` | required | Total number of items |
+| `pageSize` | `number` | required | Items per page |
+| `onChange` | `(page: number, pageSize: number) => void` | required | Called when page or size changes |
+| `showSizeChanger` | `boolean` | `false` | Show the page-size select |
+| `showTotal` | `boolean` | `false` | Show the total count |
+| `pageSizeOptions` | `number[]` | `[10, 20, 50, 100]` | Options for the size select |
+| `size` | `'sm' \| 'md' \| 'lg'` | `'md'` | Control size |
+| `className` | `string` | — | Extra classes |

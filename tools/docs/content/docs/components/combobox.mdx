@@ -42,8 +42,12 @@ const [value, setValue] = useState('')
 | Prop | Type | Default | Description |
 |---|---|---|---|
 | `label` | `string` | — | Label |
-| `options` | `{ value: string; label: string }[]` | ✅ | Options list |
+| `options` | `{ value: string; label: string }[]` | required | Options list |
 | `value` | `string` | — | Controlled value |
 | `onChange` | `(value: string) => void` | — | Called on selection |
 | `placeholder` | `string` | — | Placeholder text |
 | `isDisabled` | `boolean` | — | Disable |
+| `size` | `'sm' \| 'md' \| 'lg'` | `'md'` | Control size |
+| `isInvalid` | `boolean` | — | Invalid state |
+| `inputProps` | `InputHTMLAttributes<HTMLInputElement>` | — | Props spread onto the input (a11y attributes) |
+| `className` | `string` | — | Extra classes |

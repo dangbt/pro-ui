@@ -1,0 +1,32 @@
+---
+title: TagGroup
+description: List of tags that can be removed.
+---
+
+## Import
+
+```tsx
+import { TagGroup } from '@dangbt/pro-ui'
+import type { TagItem } from '@dangbt/pro-ui'
+```
+
+## Usage
+
+```tsx
+<TagGroup
+  label="Labels"
+  items={[{ id: 'a', label: 'Bug', color: 'danger' }, { id: 'b', label: 'Docs', color: 'info' }]}
+  onRemove={keys => remove(keys)}
+/>
+```
+
+## Props
+
+Also accepts React Aria `TagGroup` props (`selectionMode`, `selectedKeys`, `onSelectionChange`, …).
+
+| Prop | Type | Default | Description |
+|---|---|---|---|
+| `items` | `TagItem[]` | required | `{ id, label, color? }`; `color` is `'default' \| 'primary' \| 'success' \| 'warning' \| 'danger' \| 'info'` |
+| `label` | `string` | — | Group label |
+| `onRemove` | `(keys: Selection) => void` | — | Called when tags are removed |
+| `className` | `string` | — | Extra classes |

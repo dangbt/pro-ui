@@ -1,0 +1,35 @@
+---
+title: Toolbar
+description: Group of controls with arrow-key navigation.
+---
+
+## Import
+
+```tsx
+import { Toolbar, ToolbarSeparator } from '@dangbt/pro-ui'
+```
+
+## Usage
+
+```tsx
+<Toolbar aria-label="Text formatting">
+  <Button>Bold</Button>
+  <ToolbarSeparator />
+  <Button>Link</Button>
+</Toolbar>
+```
+
+## Toolbar props
+
+Also accepts React Aria `Toolbar` props (`orientation`, `aria-label`, …).
+
+| Prop | Type | Default | Description |
+|---|---|---|---|
+| `children` | `ReactNode` | required | Controls |
+| `className` | `string` | — | Extra classes |
+
+## ToolbarSeparator props
+
+| Prop | Type | Default | Description |
+|---|---|---|---|
+| `className` | `string` | — | Extra classes |

@@ -1,0 +1,27 @@
+---
+title: Result
+description: Outcome page for success, error, info, warning and HTTP statuses.
+---
+
+## Import
+
+```tsx
+import { Result, Button } from '@dangbt/pro-ui'
+```
+
+## Usage
+
+```tsx
+<Result status="404" title="Page not found" subtitle="Check the URL." extra={<Button>Home</Button>} />
+```
+
+## Props
+
+| Prop | Type | Default | Description |
+|---|---|---|---|
+| `status` | `'success' \| 'error' \| 'info' \| 'warning' \| '404' \| '403' \| '500'` | required | Status type |
+| `title` | `ReactNode` | required | Heading |
+| `subtitle` | `ReactNode` | — | Secondary text |
+| `extra` | `ReactNode` | — | Actions below the text |
+| `icon` | `ReactNode` | — | Override the icon |
+| `className` | `string` | — | Extra classes |

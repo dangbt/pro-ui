@@ -40,3 +40,8 @@ const [plan, setPlan] = useState('pro')
 | `onChange` | `(value: string) => void` | — | Called on selection change |
 | `isDisabled` | `boolean` | — | Disable all radios |
 | `orientation` | `'horizontal' \| 'vertical'` | `'vertical'` | Layout orientation |
+| `options` | `{ value: string; label: string; description?: string; disabled?: boolean }[]` | required | Radio options |
+| `size` | `'sm' \| 'md' \| 'lg'` | `'md'` | Radio size |
+| `description` | `ReactNode` | — | Help text below the group |
+| `errorMessage` | `ReactNode` | — | Error text when invalid |
+| `className` | `string` | — | Extra classes |

@@ -1,0 +1,38 @@
+---
+title: Disclosure
+description: Collapsible panel, plus Accordion to group several.
+---
+
+## Import
+
+```tsx
+import { Disclosure, Accordion } from '@dangbt/pro-ui'
+```
+
+## Usage
+
+```tsx
+<Accordion>
+  <Disclosure id="a" title="What is pro-ui?">A React Aria based UI kit.</Disclosure>
+  <Disclosure id="b" title="Is it accessible?">Yes.</Disclosure>
+</Accordion>
+```
+
+## Disclosure props
+
+Also accepts the remaining React Aria `Disclosure` props (`id`, `isExpanded`, `defaultExpanded`, `onExpandedChange`, `isDisabled`).
+
+| Prop | Type | Default | Description |
+|---|---|---|---|
+| `title` | `string` | required | Header text |
+| `children` | `ReactNode` | required | Panel content |
+| `className` | `string` | — | Extra classes |
+
+## Accordion props
+
+Wraps React Aria `DisclosureGroup`, so it accepts `allowsMultipleExpanded`, `expandedKeys`, `defaultExpandedKeys`, `onExpandedChange` and `isDisabled`.
+
+| Prop | Type | Default | Description |
+|---|---|---|---|
+| `children` | `ReactNode` | required | `Disclosure` elements |
+| `className` | `string` | — | Extra classes |

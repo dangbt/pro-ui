@@ -1,0 +1,46 @@
+---
+title: Dropdown
+description: Simple action menu opened from a trigger element.
+---
+
+## Import
+
+```tsx
+import { Dropdown } from '@dangbt/pro-ui'
+import type { DropdownItem } from '@dangbt/pro-ui'
+```
+
+## Usage
+
+```tsx
+<Dropdown
+  items={[
+    { key: 'edit', label: 'Edit', onAction: () => edit() },
+    { type: 'divider' },
+    { key: 'delete', label: 'Delete', danger: true, onAction: () => remove() },
+  ]}
+>
+  <Button>Actions</Button>
+</Dropdown>
+```
+
+## Props
+
+| Prop | Type | Default | Description |
+|---|---|---|---|
+| `items` | `DropdownItem[]` | required | Menu entries |
+| `children` | `ReactNode` | required | Trigger element |
+| `className` | `string` | — | Extra classes |
+
+### DropdownItem
+
+An entry is either `{ type: 'divider' }` or:
+
+| Field | Type | Description |
+|---|---|---|
+| `key` | `string` | Unique key |
+| `label` | `ReactNode` | Item content |
+| `icon` | `ReactNode` | Leading icon |
+| `danger` | `boolean` | Destructive styling |
+| `disabled` | `boolean` | Disable the item |
+| `onAction` | `() => void` | Click handler |

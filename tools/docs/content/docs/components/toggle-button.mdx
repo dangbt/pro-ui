@@ -1,0 +1,40 @@
+---
+title: ToggleButton
+description: Button with an on/off state, plus a group for several.
+---
+
+## Import
+
+```tsx
+import { ToggleButton, ToggleButtonGroup } from '@dangbt/pro-ui'
+```
+
+## Usage
+
+```tsx
+<ToggleButton>Bold</ToggleButton>
+
+<ToggleButtonGroup selectionMode="multiple">
+  <ToggleButton id="b">B</ToggleButton>
+  <ToggleButton id="i">I</ToggleButton>
+</ToggleButtonGroup>
+```
+
+## ToggleButton props
+
+Also accepts React Aria `ToggleButton` props (`isSelected`, `defaultSelected`, `onChange`, `isDisabled`, `id`, …).
+
+| Prop | Type | Default | Description |
+|---|---|---|---|
+| `size` | `'sm' \| 'md' \| 'lg'` | `'md'` | Button size |
+| `className` | `string` | — | Extra classes |
+| `children` | `ReactNode` | — | Content |
+
+## ToggleButtonGroup props
+
+Also accepts React Aria `ToggleButtonGroup` props (`selectionMode`, `selectedKeys`, `onSelectionChange`, `orientation`, …).
+
+| Prop | Type | Default | Description |
+|---|---|---|---|
+| `children` | `ReactNode` | required | `ToggleButton` elements |
+| `className` | `string` | — | Extra classes |

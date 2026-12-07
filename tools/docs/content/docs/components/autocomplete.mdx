@@ -1,0 +1,35 @@
+---
+title: Autocomplete
+description: Search input that filters a list of suggestions.
+---
+
+## Import
+
+```tsx
+import { Autocomplete } from '@dangbt/pro-ui'
+import type { AutocompleteOption } from '@dangbt/pro-ui'
+```
+
+## Usage
+
+```tsx
+<Autocomplete
+  label="Command"
+  items={[
+    { id: 'new', label: 'New file', description: 'Create a file' },
+    { id: 'open', label: 'Open…' },
+  ]}
+/>
+```
+
+## Props
+
+Also accepts the remaining React Aria `Autocomplete` props.
+
+| Prop | Type | Default | Description |
+|---|---|---|---|
+| `items` | `AutocompleteOption[]` | required | `{ id, label, description? }` |
+| `label` | `string` | — | Field label |
+| `placeholder` | `string` | `'Search…'` | Input placeholder |
+| `size` | `'sm' \| 'md' \| 'lg'` | `'md'` | Control size |
+| `className` | `string` | — | Extra classes |

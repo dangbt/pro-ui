@@ -1,0 +1,26 @@
+---
+title: FileTrigger
+description: Wraps a button so that pressing it opens the file picker.
+---
+
+## Import
+
+```tsx
+import { FileTrigger, Button } from '@dangbt/pro-ui'
+```
+
+## Usage
+
+```tsx
+<FileTrigger acceptedFileTypes={['image/png']} onSelect={files => console.log(files)}>
+  <Button>Choose file</Button>
+</FileTrigger>
+```
+
+## Props
+
+Accepts all React Aria `FileTrigger` props, for example `onSelect`, `acceptedFileTypes`, `allowsMultiple`, `defaultCamera` and `acceptDirectory`.
+
+| Prop | Type | Default | Description |
+|---|---|---|---|
+| `children` | `ReactNode` | required | Pressable trigger element |
