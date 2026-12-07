@@ -1,0 +1,47 @@
+---
+title: AsyncSelect
+description: Searchable select that loads options page by page from an async source.
+---
+
+## Import
+
+```tsx
+import { AsyncSelect } from '@dangbt/pro-ui'
+import type { AsyncSelectOption, AsyncSelectFetchResult } from '@dangbt/pro-ui'
+```
+
+## Usage
+
+```tsx
+<AsyncSelect
+  label="User"
+  value={userId}
+  onChange={(value, option) => setUserId(value)}
+  fetchOptions={async ({ search, page, pageSize }) => {
+    const res = await api.users({ q: search, page, pageSize })
+    return { options: res.items.map(u => ({ value: u.id, label: u.name })), hasMore: res.hasMore }
+  }}
+/>
+```
+
+## Props
+
+| Prop | Type | Default | Description |
+|---|---|---|---|
+| `fetchOptions` | `(params: { search: string; page: number; pageSize: number }) => Promise<AsyncSelectFetchResult<T>>` | required | Loads one page of options |
+| `label` | `string` | — | Field label |
+| `placeholder` | `string` | `'Select...'` | Trigger placeholder |
+| `searchPlaceholder` | `string` | `'Search...'` | Search input placeholder |
+| `defaultLabel` | `string` | — | Label shown for `value` before options are loaded |
+| `value` | `string \| null` | — | Selected value |
+| `onChange` | `(value: string \| null, option: T \| null) => void` | — | Called on selection |
+| `size` | `'sm' \| 'md' \| 'lg'` | `'md'` | Control size |
+| `pageSize` | `number` | `20` | Options per page |
+| `debounceMs` | `number` | `300` | Search debounce |
+| `isDisabled` | `boolean` | `false` | Disable the field |
+| `isInvalid` | `boolean` | — | Invalid state |
+| `onBlur` | `() => void` | — | Blur handler |
+| `emptyText` | `string` | — | Text when the search returns nothing |
+| `loadErrorText` | `string` | — | Text when fetching fails |
+| `retryText` | `string` | — | Retry button label after a failed fetch |
+| `className` | `string` | — | Extra classes |

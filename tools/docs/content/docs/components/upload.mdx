@@ -1,0 +1,30 @@
+---
+title: Upload
+description: Click-or-drag file upload with a file list.
+---
+
+## Import
+
+```tsx
+import { Upload } from '@dangbt/pro-ui'
+```
+
+## Usage
+
+```tsx
+<Upload accept="image/*" multiple maxCount={3} maxSize={2 * 1024 * 1024} onChange={files => setFiles(files)} />
+```
+
+## Props
+
+| Prop | Type | Default | Description |
+|---|---|---|---|
+| `accept` | `string` | — | Accepted file types |
+| `multiple` | `boolean` | — | Allow several files |
+| `maxCount` | `number` | — | Maximum number of files |
+| `maxSize` | `number` | — | Maximum file size in bytes |
+| `onChange` | `(files: File[]) => void` | — | Called when the file list changes |
+| `onRemove` | `(file: File, index: number) => void` | — | Called when a file is removed |
+| `fileList` | `File[]` | — | Controlled file list |
+| `children` | `ReactNode` | — | Custom drop area content |
+| `className` | `string` | — | Extra classes |

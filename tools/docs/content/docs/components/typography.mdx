@@ -1,0 +1,40 @@
+---
+title: Typography
+description: Title, Text and Paragraph for consistent text styles.
+---
+
+## Import
+
+```tsx
+import { Title, Text, Paragraph } from '@dangbt/pro-ui'
+```
+
+## Usage
+
+```tsx
+<Title level={2}>Heading</Title>
+<Paragraph>Body with <Text strong>bold</Text> and <Text code>code</Text>.</Paragraph>
+<Text type="danger" underline>Error</Text>
+```
+
+## Title props
+
+| Prop | Type | Default | Description |
+|---|---|---|---|
+| `level` | `1 \| 2 \| 3 \| 4 \| 5` | `1` | Heading level (`h1`–`h5`) |
+| `className` | `string` | — | Extra classes |
+| `children` | `ReactNode` | — | Content |
+
+## Text and Paragraph props
+
+| Prop | Type | Default | Description |
+|---|---|---|---|
+| `type` | `'secondary' \| 'success' \| 'warning' \| 'danger'` | — | Color |
+| `strong` | `boolean` | — | Bold |
+| `italic` | `boolean` | — | Italic |
+| `underline` | `boolean` | — | Underline |
+| `delete` | `boolean` | — | Strikethrough |
+| `code` | `boolean` | — | Code style |
+| `mark` | `boolean` | — | Highlight |
+| `className` | `string` | — | Extra classes |
+| `children` | `ReactNode` | — | Content |

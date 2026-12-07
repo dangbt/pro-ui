@@ -1,0 +1,40 @@
+---
+title: Table
+description: Plain styled HTML table with Head, Body, Foot, Row, HeaderCell and Cell parts.
+---
+
+## Import
+
+```tsx
+import { Table } from '@dangbt/pro-ui'
+```
+
+## Usage
+
+```tsx
+<Table bordered striped hoverable>
+  <Table.Head>
+    <Table.Row><Table.HeaderCell>Name</Table.HeaderCell><Table.HeaderCell>Role</Table.HeaderCell></Table.Row>
+  </Table.Head>
+  <Table.Body>
+    <Table.Row><Table.Cell>Ada</Table.Cell><Table.Cell>Admin</Table.Cell></Table.Row>
+  </Table.Body>
+</Table>
+```
+
+For data-driven tables use [ProTable](/docs/components/pro-table).
+
+## Table props
+
+Also accepts all native `<table>` attributes.
+
+| Prop | Type | Default | Description |
+|---|---|---|---|
+| `bordered` | `boolean` | — | Outer border |
+| `striped` | `boolean` | — | Zebra rows |
+| `hoverable` | `boolean` | — | Highlight rows on hover |
+| `size` | `'sm' \| 'md' \| 'lg'` | `'md'` | Cell density |
+
+## Parts
+
+`Table.Head`, `Table.Body`, `Table.Foot`, `Table.Row`, `Table.HeaderCell` and `Table.Cell` accept the native attributes of `thead`, `tbody`, `tfoot`, `tr`, `th` and `td` respectively.

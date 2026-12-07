@@ -1,0 +1,33 @@
+---
+title: DropZone
+description: Drag-and-drop target for files.
+---
+
+## Import
+
+```tsx
+import { DropZone } from '@dangbt/pro-ui'
+```
+
+## Usage
+
+```tsx
+<DropZone
+  description="PNG or JPG"
+  accept={['image/png', 'image/jpeg']}
+  allowsMultiple
+  onFiles={files => console.log(files)}
+/>
+```
+
+## Props
+
+| Prop | Type | Default | Description |
+|---|---|---|---|
+| `label` | `string` | `'Drop files here'` | Main text |
+| `description` | `string` | — | Secondary text |
+| `accept` | `string[]` | — | Accepted MIME types / extensions |
+| `allowsMultiple` | `boolean` | — | Allow several files |
+| `onFiles` | `(files: FileList) => void` | — | Called with dropped/selected files |
+| `isDisabled` | `boolean` | `false` | Disable the zone |
+| `className` | `string` | — | Extra classes |

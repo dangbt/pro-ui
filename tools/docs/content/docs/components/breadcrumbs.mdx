@@ -1,0 +1,34 @@
+---
+title: Breadcrumbs
+description: Navigation trail showing the current location.
+---
+
+## Import
+
+```tsx
+import { Breadcrumbs } from '@dangbt/pro-ui'
+import type { BreadcrumbItem } from '@dangbt/pro-ui'
+```
+
+## Usage
+
+```tsx
+<Breadcrumbs
+  items={[
+    { id: 'home', label: 'Home', href: '/' },
+    { id: 'docs', label: 'Docs', href: '/docs' },
+    { id: 'page', label: 'Breadcrumbs' },
+  ]}
+/>
+```
+
+The last item is rendered as the current page (`aria-current="page"`).
+
+## Props
+
+Also accepts the remaining React Aria `Breadcrumbs` props.
+
+| Prop | Type | Default | Description |
+|---|---|---|---|
+| `items` | `BreadcrumbItem[]` | required | `{ id: string; label: string; href?: string }` |
+| `className` | `string` | — | Extra classes |

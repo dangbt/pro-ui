@@ -6,7 +6,7 @@ description: Accessible checkbox input. Built on React Aria.
 ## Import
 
 ```tsx
-import { Checkbox } from '@dangbt/pro-ui'
+import { Checkbox, CheckboxGroup } from '@dangbt/pro-ui'
 ```
 
 ## Usage
@@ -38,3 +38,21 @@ const [checked, setChecked] = useState(false)
 | `onChange` | `(selected: boolean) => void` | — | Called on change |
 | `isDisabled` | `boolean` | — | Disable the checkbox |
 | `children` | `ReactNode` | — | Label content |
+| `size` | `'sm' \| 'md' \| 'lg'` | `'md'` | Checkbox size |
+| `description` | `ReactNode` | — | Help text below the checkbox |
+| `errorMessage` | `ReactNode` | — | Error text when invalid |
+| `className` | `string` | — | Extra classes |
+
+## CheckboxGroup props
+
+Also accepts React Aria `CheckboxGroup` props (`value`, `defaultValue`, `onChange`, `isDisabled`, …).
+
+| Prop | Type | Default | Description |
+|---|---|---|---|
+| `options` | `{ value: string; label: string; disabled?: boolean }[]` | required | Checkbox options |
+| `label` | `string` | — | Group label |
+| `orientation` | `'horizontal' \| 'vertical'` | `'vertical'` | Layout |
+| `size` | `'sm' \| 'md' \| 'lg'` | `'md'` | Checkbox size |
+| `description` | `ReactNode` | — | Help text |
+| `errorMessage` | `ReactNode` | — | Error text when invalid |
+| `className` | `string` | — | Extra classes |

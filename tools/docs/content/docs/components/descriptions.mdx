@@ -1,0 +1,40 @@
+---
+title: Descriptions
+description: Label/value list for showing record details.
+---
+
+## Import
+
+```tsx
+import { Descriptions, DescriptionsItem } from '@dangbt/pro-ui'
+```
+
+## Usage
+
+```tsx
+<Descriptions title="User" column={2} bordered>
+  <DescriptionsItem label="Name">Ada</DescriptionsItem>
+  <DescriptionsItem label="Email" span={2}>ada@example.com</DescriptionsItem>
+</Descriptions>
+```
+
+## Descriptions props
+
+| Prop | Type | Default | Description |
+|---|---|---|---|
+| `title` | `ReactNode` | — | Header title |
+| `column` | `1 \| 2 \| 3` | `3` | Items per row |
+| `bordered` | `boolean` | `false` | Draw borders |
+| `layout` | `'horizontal' \| 'vertical'` | `'horizontal'` | Label placement |
+| `size` | `'sm' \| 'md' \| 'lg'` | `'md'` | Density |
+| `className` | `string` | — | Extra classes |
+| `children` | `ReactNode` | — | `DescriptionsItem` elements |
+
+## DescriptionsItem props
+
+| Prop | Type | Default | Description |
+|---|---|---|---|
+| `label` | `ReactNode` | required | Item label |
+| `span` | `number` | — | Columns the item spans |
+| `className` | `string` | — | Extra classes |
+| `children` | `ReactNode` | — | Item value |

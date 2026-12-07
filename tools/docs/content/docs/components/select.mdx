@@ -52,8 +52,10 @@ const [value, setValue] = useState('editor')
 |---|---|---|---|
 | `label` | `string` | — | Select label |
 | `placeholder` | `string` | — | Placeholder when no value selected |
-| `options` | `{ value: string; label: string }[]` | ✅ | Options list |
+| `options` | `{ value: string; label: string }[]` | required | Options list |
 | `value` | `string` | — | Controlled value |
 | `onChange` | `(value: string) => void` | — | Called on selection |
 | `errorMessage` | `string` | — | Error state text |
 | `isDisabled` | `boolean` | — | Disable the select |
+| `size` | `'sm' \| 'md' \| 'lg'` | `'md'` | Control size |
+| `className` | `string` | — | Extra classes |

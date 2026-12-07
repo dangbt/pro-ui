@@ -1,0 +1,31 @@
+---
+title: Segmented
+description: Segmented control for choosing one option.
+---
+
+## Import
+
+```tsx
+import { Segmented } from '@dangbt/pro-ui'
+```
+
+## Usage
+
+```tsx
+<Segmented
+  value={view}
+  onChange={setView}
+  options={[{ label: 'List', value: 'list' }, { label: 'Grid', value: 'grid' }]}
+/>
+```
+
+## Props
+
+| Prop | Type | Default | Description |
+|---|---|---|---|
+| `options` | `SegmentedOption[]` | required | `{ label: ReactNode; value: string; icon?: ReactNode; disabled?: boolean }` |
+| `value` | `string` | required | Selected value |
+| `onChange` | `(value: string) => void` | required | Called on selection |
+| `size` | `'sm' \| 'md' \| 'lg'` | `'md'` | Control size |
+| `block` | `boolean` | — | Fill the container width |
+| `className` | `string` | — | Extra classes |

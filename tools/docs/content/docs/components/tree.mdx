@@ -1,0 +1,30 @@
+---
+title: Tree
+description: Expandable, selectable tree.
+---
+
+## Import
+
+```tsx
+import { Tree } from '@dangbt/pro-ui'
+import type { TreeNode } from '@dangbt/pro-ui'
+```
+
+## Usage
+
+```tsx
+<Tree
+  aria-label="Files"
+  items={[{ id: 'src', label: 'src', children: [{ id: 'index', label: 'index.ts' }] }]}
+  selectionMode="single"
+/>
+```
+
+## Props
+
+Also accepts the remaining React Aria `Tree` props (`selectionMode`, `selectedKeys`, `expandedKeys`, `onSelectionChange`, `aria-label`, …).
+
+| Prop | Type | Default | Description |
+|---|---|---|---|
+| `items` | `TreeNode[]` | required | `{ id, label, icon?, children? }` |
+| `className` | `string` | — | Extra classes |

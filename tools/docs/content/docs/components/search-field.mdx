@@ -1,0 +1,26 @@
+---
+title: SearchField
+description: Text input with a search icon and clear button.
+---
+
+## Import
+
+```tsx
+import { SearchField } from '@dangbt/pro-ui'
+```
+
+## Usage
+
+```tsx
+<SearchField label="Search" placeholder="Search users…" onSubmit={q => find(q)} />
+```
+
+## Props
+
+Also accepts React Aria `SearchField` props (`value`, `onChange`, `onSubmit`, `onClear`, `isDisabled`, …).
+
+| Prop | Type | Default | Description |
+|---|---|---|---|
+| `label` | `string` | — | Field label |
+| `placeholder` | `string` | — | Placeholder |
+| `className` | `string` | — | Extra classes |

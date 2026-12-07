@@ -1,0 +1,37 @@
+---
+title: ListBox
+description: Listbox with optional sections, icons and descriptions.
+---
+
+## Import
+
+```tsx
+import { ListBox } from '@dangbt/pro-ui'
+import type { ListBoxOption, ListBoxSectionItem } from '@dangbt/pro-ui'
+```
+
+## Usage
+
+```tsx
+<ListBox
+  aria-label="Fruit"
+  selectionMode="single"
+  items={[
+    { id: 'apple', label: 'Apple' },
+    { id: 'veg', title: 'Vegetables', items: [{ id: 'kale', label: 'Kale', description: 'Leafy' }] },
+  ]}
+/>
+```
+
+## Props
+
+Also accepts the remaining React Aria `ListBox` props (`selectionMode`, `selectedKeys`, `onSelectionChange`, `aria-label`, …).
+
+| Prop | Type | Default | Description |
+|---|---|---|---|
+| `items` | `(ListBoxOption \| ListBoxSection)[]` | required | Options or sections |
+| `size` | `'sm' \| 'md' \| 'lg'` | `'md'` | Item size |
+| `className` | `string` | — | Extra classes |
+
+- `ListBoxOption`: `{ id, label, description?, icon?, disabled? }`
+- `ListBoxSection`: `{ id, title, items: ListBoxOption[] }`
