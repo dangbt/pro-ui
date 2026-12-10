@@ -37,7 +37,7 @@ export const Select = forwardRef<HTMLDivElement, SelectProps>(function Select(
       )}
       <Button
         className={cn(
-          'flex items-center justify-between bg-surface border border-border',
+          'flex items-center justify-between gap-2 bg-surface border border-border',
           inputHeight[size], inputPx[size], inputText[size],
           'rounded-[var(--base-radius)] cursor-pointer w-full',
           'focus-visible:outline-2 focus-visible:outline-primary focus-visible:outline-offset-0',
@@ -46,7 +46,7 @@ export const Select = forwardRef<HTMLDivElement, SelectProps>(function Select(
           'invalid:border-danger invalid:focus-visible:outline-danger',
         )}
       >
-        <SelectValue className="text-fg-2 data-[placeholder]:text-fg-disabled">
+        <SelectValue className="min-w-0 flex-1 truncate text-left text-fg-2 data-[placeholder]:text-fg-disabled">
           {({ selectedText, isPlaceholder }) => isPlaceholder ? (placeholder ?? 'Select...') : selectedText}
         </SelectValue>
         <ChevronDown className="w-4 h-4 text-fg-disabled shrink-0" />

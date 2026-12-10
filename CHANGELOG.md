@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.13.4
+
+- fix(select): a long selected value wrapped onto several centred lines and spilled out of the fixed-height trigger over the fields below. The value is now one left-aligned line cut with an ellipsis (`min-w-0 flex-1 truncate text-left`), with a gap before the chevron.
+
 ## 1.13.3
 
 - fix(tooltip): dark mode showed white text on a white tooltip — the bubble used `bg-fg` with a hard-coded `text-white`; text is now `text-canvas`, so both colors invert with the theme. Callers that passed `className="text-canvas"` as a workaround can drop it.
