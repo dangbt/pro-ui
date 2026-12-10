@@ -44,7 +44,7 @@ export function BulkActions<T extends object>({
           </div>
           {bulkActions && bulkActions.length > 0 && (
             <>
-              <div className="hidden sm:block w-px h-4 bg-white/20" />
+              <div className="hidden sm:block w-px h-4 bg-canvas/20" />
               <div className="flex flex-wrap items-center gap-2">
                 {bulkActions.map((action, i) => (
                   <button

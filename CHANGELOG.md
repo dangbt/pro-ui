@@ -1,5 +1,11 @@
 # Changelog
 
+## 1.13.3
+
+- fix(tooltip): dark mode showed white text on a white tooltip — the bubble used `bg-fg` with a hard-coded `text-white`; text is now `text-canvas`, so both colors invert with the theme. Callers that passed `className="text-canvas"` as a workaround can drop it.
+- fix(pro-table): bulk-actions bar divider uses `bg-canvas/20` instead of `bg-white/20`, so it stays visible on the inverted bar in dark mode.
+- docs: site moved to Fumadocs 16 / Next 16 / Tailwind v4, 38 missing component pages added, Sheet demo in the showcase (PROUI-22..24).
+
 ## 1.13.2
 
 - fix(types): published `.d.ts` files now use explicit extensions on relative imports (`./button.js`, `./pro-table/index.js`). With `"type": "module"`, TypeScript `moduleResolution: "node16"` / `"nodenext"` could not resolve the extensionless re-exports (TS2834) and every export became `any`. Types now resolve under `nodenext`, `bundler` and `node10` (#13).
