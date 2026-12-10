@@ -20,7 +20,7 @@ import {
   TagsSection, FileSection, AutocompleteSection, TokenFieldSection,
 } from './showcase/sections/form'
 import {
-  ModalSection, DrawerSection, TooltipSection, MenuSection, PopoverSection, PreviewCardSection,
+  ModalSection, DrawerSection, SheetSection, TooltipSection, MenuSection, PopoverSection, PreviewCardSection,
 } from './showcase/sections/overlay'
 import {
   TabsSection, BreadcrumbsSection, ToolbarSection, NavigationTreeSection,
@@ -66,6 +66,7 @@ const SECTIONS: Record<string, React.ReactNode> = {
   dropzone:        <DropZoneSection />,
   modal:           <ModalSection />,
   drawer:          <DrawerSection />,
+  sheet:           <SheetSection />,
   popover:         <PopoverSection />,
   tooltip:         <TooltipSection />,
   'preview-card':  <PreviewCardSection />,

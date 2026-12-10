@@ -45,6 +45,7 @@ export const NAV: NavGroup[] = [
     items: [
       { id: 'modal',   label: 'Modal & Dialog'  },
       { id: 'drawer',  label: 'Drawer'          },
+      { id: 'sheet',   label: 'Sheet'           },
       { id: 'popover', label: 'Popover'         },
       { id: 'tooltip', label: 'Tooltip'         },
       { id: 'preview-card', label: 'PreviewCard' },

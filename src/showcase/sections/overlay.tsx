@@ -1,6 +1,6 @@
 import { useState, useCallback, useRef } from 'react'
 import {
-  Button, Input, Select, Modal, ConfirmModal, Drawer, Tooltip, Menu, Popover, PreviewCard, Avatar, Link, toast,
+  Button, Input, Select, Modal, ConfirmModal, Drawer, Sheet, Tooltip, Menu, Popover, PreviewCard, Avatar, Link, toast,
 } from '../../components'
 import type { MenuItemDef } from '../../components'
 import { Demo, SectionHeader } from '../shared'
@@ -331,8 +331,8 @@ export function DrawerSection() {
 
         <Demo label="placement: bottom">
           <Drawer
-            triggerElement={<Button size={size} variant="secondary">Open bottom sheet</Button>}
-            title="Bottom Sheet"
+            triggerElement={<Button size={size} variant="secondary">Open bottom drawer</Button>}
+            title="Bottom Drawer"
             placement="bottom"
             size="md"
           >
@@ -358,6 +358,89 @@ export function DrawerSection() {
           >
             <p className="text-sm text-fg-muted">Pass <code className="bg-surface-subtle px-1 rounded text-xs">withOverlay={'{false}'}</code> to skip the dark backdrop — click outside still closes.</p>
           </Drawer>
+        </Demo>
+
+      </div>
+    </div>
+  )
+}
+
+export function SheetSection() {
+  const size = useShowcaseSize()
+  const [isOpen, setIsOpen] = useState(false)
+
+  return (
+    <div className="space-y-6">
+      <SectionHeader
+        title="Sheet"
+        description="Swipeable overlay that slides in from any edge or sits in the center. Bottom and top sheets show a drag handle."
+      />
+      <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+
+        <Demo label="position: bottom (default) · top · left · right · center">
+          <div className="flex flex-wrap justify-center gap-2">
+            {(['bottom', 'top', 'left', 'right', 'center'] as const).map(position => (
+              <Sheet
+                key={position}
+                triggerElement={<Button size={size} variant="secondary">{position}</Button>}
+                title={`Sheet — ${position}`}
+                position={position}
+              >
+                <p>Swipe, press Escape or click outside to dismiss.</p>
+              </Sheet>
+            ))}
+          </div>
+        </Demo>
+
+        <Demo label="size: sm · lg · full">
+          <div className="flex flex-wrap justify-center gap-2">
+            {(['sm', 'lg', 'full'] as const).map(sheetSize => (
+              <Sheet
+                key={sheetSize}
+                triggerElement={<Button size={size} variant="secondary">{sheetSize}</Button>}
+                title={`Size ${sheetSize}`}
+                size={sheetSize}
+              >
+                <ul className="space-y-2">
+                  {Array.from({ length: 30 }, (_, i) => <li key={i}>Item {i + 1}</li>)}
+                </ul>
+              </Sheet>
+            ))}
+          </div>
+        </Demo>
+
+        <Demo label="with footer">
+          <Sheet
+            triggerElement={<Button size={size} variant="primary">Edit profile</Button>}
+            title="Edit Profile"
+            size="lg"
+            footer={({ close }) => (
+              <>
+                <Button size={size} variant="secondary" onPress={close}>Cancel</Button>
+                <Button size={size} variant="primary" onPress={close}>Save</Button>
+              </>
+            )}
+          >
+            <Input size={size} label="Display name" defaultValue="Alice Nguyen" />
+          </Sheet>
+        </Demo>
+
+        <Demo label="controlled: isOpen / onOpenChange">
+          <Button size={size} variant="secondary" onPress={() => setIsOpen(true)}>Open controlled sheet</Button>
+          <Sheet isOpen={isOpen} onOpenChange={setIsOpen} title="Controlled Sheet">
+            <p>Open state lives in the parent component — no <code className="bg-surface-subtle px-1 rounded text-xs">triggerElement</code> needed.</p>
+          </Sheet>
+        </Demo>
+
+        <Demo label="withBackdrop: false · showHandle: false">
+          <Sheet
+            triggerElement={<Button size={size} variant="ghost">No backdrop, no handle</Button>}
+            title="Minimal Sheet"
+            withBackdrop={false}
+            showHandle={false}
+          >
+            <p>The page behind is not dimmed and the drag handle is hidden.</p>
+          </Sheet>
         </Demo>
 
       </div>
