@@ -8,7 +8,7 @@ export function Overview() {
   const size = useShowcaseSize()
   const stats = [
     { count: 13, label: 'Form',    color: 'bg-primary-50  text-primary-700'  },
-    { count: 5,  label: 'Overlay', color: 'bg-info-50     text-info-700'     },
+    { count: 7,  label: 'Overlay', color: 'bg-info-50     text-info-700'     },
     { count: 8,  label: 'Display', color: 'bg-success-50  text-success-700'  },
     { count: 1,  label: 'Data',    color: 'bg-warning-50  text-warning-700'  },
   ]
