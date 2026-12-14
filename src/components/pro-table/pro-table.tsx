@@ -65,6 +65,7 @@ export function ProTable<T extends object>({
     stickyMaxHeight,
     effectiveMaxHeight,
     scrollRef,
+    rootRef,
     wsSentinelRef,
     wsWrapperRef,
     wsTableRef,
@@ -211,7 +212,7 @@ export function ProTable<T extends object>({
 
   // ─── Render ───
   return (
-    <div className="space-y-3">
+    <div ref={rootRef} className="space-y-3">
       {showSearch && (
         <SearchForm
           key={formResetKey}

@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.13.5
+
+- fix(pro-table): `sticky: { maxHeight: 'fit' }` hid the pagination below the fold. The fit height only subtracted the elements right under the scroll box, and only re-measured when `<body>` resized. It now subtracts everything of the table under the scroll box (pagination, borders, bulk bar), the padding/footer the layout puts below it, and is bounded by a scrolling app-shell `<main>` instead of the window; it re-measures when the table itself resizes (pagination mounting after data loads or wrapping on narrow screens).
+
 ## 1.13.4
 
 - fix(select): a long selected value wrapped onto several centred lines and spilled out of the fixed-height trigger over the fields below. The value is now one left-aligned line cut with an ellipsis (`min-w-0 flex-1 truncate text-left`), with a gap before the chevron.
