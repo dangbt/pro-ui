@@ -1,5 +1,6 @@
 import { useState, useEffect, useLayoutEffect, useRef, useCallback } from 'react'
 import type { ProTableProps } from './types'
+import { computeFitHeight } from './fit-height'
 
 type StickyProp = ProTableProps<object>['sticky']
 
@@ -23,29 +24,27 @@ export function useSticky({ sticky }: UseStickyOptions) {
   // `maxHeight: 'fit'` → auto-compute height to fill viewport
   const fitEnabled = stickyMaxHeight === 'fit'
   const scrollRef = useRef<HTMLDivElement>(null)
+  /** Outermost element of the ProTable — measured so pagination/borders/layout padding stay visible. */
+  const rootRef = useRef<HTMLDivElement>(null)
   const [fitMaxHeight, setFitMaxHeight] = useState<string>()
 
   useLayoutEffect(() => {
     if (!fitEnabled) return
     const compute = () => {
       const el = scrollRef.current
-      if (!el) return
-      const top = el.getBoundingClientRect().top
-      // Account for sibling elements below (pagination, bulk bar, etc.)
-      let siblingHeight = 0
-      let sibling = el.nextElementSibling
-      while (sibling) {
-        siblingHeight += (sibling as HTMLElement).offsetHeight ?? 0
-        sibling = sibling.nextElementSibling
-      }
-      const offset = siblingHeight + 8
-      const next = `${Math.max(160, Math.round(window.innerHeight - top - offset))}px`
+      const root = rootRef.current
+      if (!el || !root) return
+      const next = `${computeFitHeight(el, root)}px`
       setFitMaxHeight((prev) => (prev === next ? prev : next))
     }
     compute()
     window.addEventListener('resize', compute)
     const ro = new ResizeObserver(compute)
     ro.observe(document.body)
+    // Pagination mounts / wraps after data loads, the search form collapses… — none of it
+    // resizes <body> in an app shell that scrolls <main>, so watch the table itself too.
+    if (rootRef.current) ro.observe(rootRef.current)
+    if (rootRef.current?.parentElement) ro.observe(rootRef.current.parentElement)
     return () => {
       window.removeEventListener('resize', compute)
       ro.disconnect()
@@ -136,6 +135,7 @@ export function useSticky({ sticky }: UseStickyOptions) {
     stickyMaxHeight,
     effectiveMaxHeight,
     scrollRef,
+    rootRef,
     wsSentinelRef,
     wsWrapperRef,
     wsTableRef,
