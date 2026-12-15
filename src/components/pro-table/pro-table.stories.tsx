@@ -97,6 +97,7 @@ export const ClientMode: StoryObj = {
       dataSource={MOCK.slice(0, 20)}
       rowKey="id"
       headerTitle="Users (client mode)"
+      onRefresh={() => new Promise(r => setTimeout(r, 1000))}
       search
     />
   ),
