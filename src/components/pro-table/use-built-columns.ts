@@ -24,6 +24,7 @@ export function useBuiltColumns<T>(
   columnDefs: ProColumnType<T>[],
   locale?: string,
   currency?: string,
+  moreActionsText?: string,
 ): {
   builtColumns: ColumnDef<T>[]
   columnsSignature: string
@@ -59,17 +60,19 @@ export function useBuiltColumns<T>(
           align: c.align,
           hideInTable: c.hideInTable,
           hasRender: !!c.render,
+          hasActions: !!c.actions,
+          actionsMaxInline: c.actionsMaxInline,
         })),
       ),
     [columnDefs],
   )
 
   const builtColumns = useMemo(
-    () => buildColumns(columnDefs, liveColumnsRef, locale, currency),
+    () => buildColumns(columnDefs, liveColumnsRef, locale, currency, moreActionsText),
     // Keyed on structure, not identity — render closures are read via liveRef.
     // `locale`/`currency` are added so changing them rebuilds the value formatters.
     // eslint-disable-next-line react-hooks/exhaustive-deps
-    [columnsSignature, locale, currency],
+    [columnsSignature, locale, currency, moreActionsText],
   )
 
   return { builtColumns, columnsSignature }

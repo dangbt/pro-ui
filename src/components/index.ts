@@ -83,6 +83,7 @@ export type { Theme }                   from './theme-provider'
 
 /* ── ProTable ──────────────────────────────────────────── */
 export { ProTable }                     from './pro-table'
+export { RowActions }                   from './pro-table'
 
 /* ── ProForm ───────────────────────────────────────────── */
 export {
@@ -114,7 +115,7 @@ export type { GridListOption, Selection as GridListSelection } from './grid-list
 export type { AutocompleteOption }      from './autocomplete'
 export type { TreeNode }                from './tree'
 export type { Color }                   from './color-picker'
-export type { ProTableProps, ProColumnType, QueryParams, RequestResult, ValueType, ValueEnum, BulkActionDef, ProTableActions, SortState } from './pro-table'
+export type { ProTableProps, ProColumnType, QueryParams, RequestResult, ValueType, ValueEnum, BulkActionDef, ProTableActions, SortState, RowActionDef, RowActionsProps } from './pro-table'
 export type { StepItem }                from './steps'
 export type { ProFormLayout, FieldPath, FieldValues, ProFormRef, SubmitterProps, SubmitterConfig } from './pro-form'
 export type { ToastVariant, ToastOptions, ToastProviderProps } from './toast'

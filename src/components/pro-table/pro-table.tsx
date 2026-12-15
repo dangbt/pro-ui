@@ -128,7 +128,7 @@ export function ProTable<T extends object>({
   const refreshing = refreshingProp ?? (onRefreshProp ? refreshPending : loadingData)
 
   // ─── Built columns (load-bearing memo machinery — see use-built-columns.ts) ───
-  const { builtColumns, columnsSignature } = useBuiltColumns(columnDefs, locale, currency)
+  const { builtColumns, columnsSignature } = useBuiltColumns(columnDefs, locale, currency, texts?.moreActions)
 
   // ─── Column visibility persistence ───
   const [columnVisibility, setColumnVisibility] = useColumnVisibility<T>({

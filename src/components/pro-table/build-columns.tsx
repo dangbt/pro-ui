@@ -1,6 +1,7 @@
 import type { ReactNode } from 'react'
 import { type ColumnDef, type AccessorFnColumnDef, type DisplayColumnDef } from '@tanstack/react-table'
 import { renderValue } from './render-value'
+import { RowActions } from './row-actions'
 import type { ProColumnType } from './types'
 
 /**
@@ -20,7 +21,17 @@ export function buildColumns<T>(
   liveRef: React.MutableRefObject<Map<string, ProColumnType<T>>>,
   locale?: string,
   currency?: string,
+  moreActionsText?: string,
 ): ColumnDef<T>[] {
+  const renderActions = (live: ProColumnType<T>, record: T, index: number) =>
+    live.actions ? (
+      <RowActions
+        actions={live.actions(record, index)}
+        maxInline={live.actionsMaxInline}
+        moreLabel={moreActionsText}
+      />
+    ) : null
+
   return proColumns.filter(col => !col.hideInTable).map(col => {
     const key = (col.key ?? col.dataIndex ?? (typeof col.title === 'string' ? col.title : '')) as string
 
@@ -39,7 +50,8 @@ export function buildColumns<T>(
       : col.key ?? col.dataIndex ?? undefined
 
     const meta: ColumnMeta = {
-      align: col.align ?? 'left',
+      // Action cells hug the trailing edge unless told otherwise.
+      align: col.align ?? (col.actions ? 'right' : 'left'),
       ellipsis: col.ellipsis,
       tooltip: col.tooltip,
       titleString: titleString as string | undefined,
@@ -64,6 +76,7 @@ export function buildColumns<T>(
           const live = liveRef.current.get(key) ?? col
           const value = getValue()
           if (live.render) return live.render(value, row.original, row.index)
+          if (live.actions) return renderActions(live, row.original, row.index)
           // Option columns bypass renderValue entirely — return null if no custom render
           if (live.valueType === 'option') return null
           return renderValue(value, live.valueType ?? 'text', live.valueEnum, locale, currency)
@@ -84,8 +97,8 @@ export function buildColumns<T>(
       meta,
       cell: ({ row }) => {
         const live = liveRef.current.get(key) ?? col
-        if (!live.render) return null
-        return live.render(undefined, row.original, row.index)
+        if (live.render) return live.render(undefined, row.original, row.index)
+        return renderActions(live, row.original, row.index)
       },
     }
     return def
