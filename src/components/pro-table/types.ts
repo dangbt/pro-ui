@@ -1,5 +1,6 @@
 import type { ReactNode } from 'react'
 import type { Size } from '../../lib/size'
+import type { RowActionDef } from './row-actions'
 
 export type { Size }
 
@@ -95,6 +96,8 @@ export interface ProTableTexts {
   // Empty state
   noData?: string
   loading?: string
+  /** Tooltip / label of the "⋯" overflow button in `column.actions`. @default 'More actions' */
+  moreActions?: string
   failedToLoad?: string
   retry?: string
   // Bulk actions
@@ -127,6 +130,21 @@ export interface ProColumnType<T> {
    * Independent of `pinnable` — a fixed column needs no pin menu.
    */
   fixed?: 'left' | 'right'
+  /**
+   * Row actions for the trailing action column — the standard pattern: icon
+   * buttons with tooltip, overflowing into a "⋯" menu (see `RowActions`).
+   * Prefer this over a `render` that hand-builds text buttons.
+   * Ignored when `render` is set.
+   * @example
+   * { title: '', key: 'actions', valueType: 'option', fixed: 'right',
+   *   actions: row => [
+   *     { key: 'edit', label: 'Edit', icon: <Pencil />, onPress: () => edit(row) },
+   *     { key: 'delete', label: 'Delete', icon: <Trash2 />, danger: true, onPress: () => del(row) },
+   *   ] }
+   */
+  actions?: (record: T, index: number) => RowActionDef[]
+  /** Max icon slots for `actions`, the "⋯" button included. @default 3 */
+  actionsMaxInline?: number
   /** custom cell renderer — overrides valueType */
   render?: (value: unknown, record: T, index: number) => ReactNode
   sortable?: boolean

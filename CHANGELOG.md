@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.16.0
+
+- feat(pro-table): standard row-action pattern. New `column.actions: (record, index) => RowActionDef[]` renders icon buttons with a tooltip (label = tooltip + aria-label), right-aligned; past `actionsMaxInline` slots (default 3, the "⋯" included) the rest go into a "⋯" menu with icon + text. `danger`, `disabled`, `hidden` per action; clicks don't bubble to the row. `texts.moreActions` localizes the "⋯" label. `RowActions` is exported for custom cells.
+
 ## 1.15.1
 
 - feat(pro-table): pinned columns show an edge shadow while columns are scrolled underneath them: the right-pinned column that borders the scroll area while there is more to the right, the left-pinned one while scrolled away from the left. The scroll container gets `data-overflow-left` / `data-overflow-right` (no re-render on scroll); the shadow fades out at the scroll end.

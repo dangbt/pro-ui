@@ -1,6 +1,7 @@
 import type { Meta, StoryObj } from '@storybook/react-vite'
 import { useState, useRef } from 'react'
 import { ProTable } from './pro-table'
+import { Pencil, Eye, KeyRound, Copy, Trash2 } from 'lucide-react'
 import { Button } from '../button'
 import type { ProColumnType, ProTableActions, QueryParams } from './types'
 
@@ -212,6 +213,37 @@ export const CustomEmptyText: StoryObj = {
       headerTitle="Empty table"
       search={false}
       emptyText="No users found. Try adjusting your filters."
+    />
+  ),
+}
+
+/**
+ * Standard action column: icon + tooltip, max 3 slots, extras in "⋯".
+ * Inactive rows hide "Reset password" — per-row `hidden`.
+ */
+export const RowActionsColumn: StoryObj = {
+  render: () => (
+    <ProTable<User>
+      columns={[
+        ...columns,
+        {
+          title: '',
+          key: 'actions',
+          valueType: 'option',
+          fixed: 'right',
+          actions: u => [
+            { key: 'view', label: 'View', icon: <Eye />, onPress: () => console.log('view', u.id) },
+            { key: 'edit', label: 'Edit', icon: <Pencil />, onPress: () => console.log('edit', u.id) },
+            { key: 'pw', label: 'Reset password', icon: <KeyRound />, hidden: u.status === 'inactive', onPress: () => console.log('pw', u.id) },
+            { key: 'dup', label: 'Duplicate', icon: <Copy />, onPress: () => console.log('dup', u.id) },
+            { key: 'del', label: 'Delete', icon: <Trash2 />, danger: true, onPress: () => console.log('del', u.id) },
+          ],
+        },
+      ]}
+      dataSource={MOCK.slice(0, 10)}
+      rowKey="id"
+      headerTitle="Row actions"
+      search={false}
     />
   ),
 }
