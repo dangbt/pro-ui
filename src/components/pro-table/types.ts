@@ -121,6 +121,12 @@ export interface ProColumnType<T> {
   disableHiding?: boolean
   /** allow this column to be pinned left/right */
   pinnable?: boolean
+  /**
+   * Pin this column by default (sticky while scrolling horizontally).
+   * Typical use: `fixed: 'right'` on the trailing actions column.
+   * Independent of `pinnable` — a fixed column needs no pin menu.
+   */
+  fixed?: 'left' | 'right'
   /** custom cell renderer — overrides valueType */
   render?: (value: unknown, record: T, index: number) => ReactNode
   sortable?: boolean
