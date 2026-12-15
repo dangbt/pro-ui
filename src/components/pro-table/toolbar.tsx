@@ -17,6 +17,7 @@ interface ToolbarProps {
   title?: string
   actions?: ReactNode[]
   onRefresh?: () => void
+  refreshing?: boolean
   columnToggles?: ColumnToggleItem[]
   texts?: {
     columns?: string
@@ -69,7 +70,7 @@ function ColumnsPopover({ columns, columnsText }: { columns: ColumnToggleItem[];
   )
 }
 
-export function Toolbar({ title, actions, onRefresh, columnToggles, texts }: ToolbarProps) {
+export function Toolbar({ title, actions, onRefresh, refreshing, columnToggles, texts }: ToolbarProps) {
   const hasContent = title || actions?.length || onRefresh || columnToggles?.length
   if (!hasContent) return null
 
@@ -85,8 +86,8 @@ export function Toolbar({ title, actions, onRefresh, columnToggles, texts }: Too
         ))}
         {columnToggles && <ColumnsPopover columns={columnToggles} columnsText={columnsText} />}
         {onRefresh && (
-          <Button variant="ghost" size="sm" onPress={onRefresh} aria-label={refreshText}>
-            <RefreshCw className="w-4 h-4" />
+          <Button variant="ghost" size="sm" onPress={onRefresh} isDisabled={refreshing} aria-label={refreshText}>
+            <RefreshCw className={refreshing ? 'w-4 h-4 animate-spin' : 'w-4 h-4'} />
           </Button>
         )}
       </div>

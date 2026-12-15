@@ -36,6 +36,8 @@ export function ProTable<T extends object>({
   toolBarRender,
   search = true,
   loading: loadingProp,
+  onRefresh: onRefreshProp,
+  refreshing: refreshingProp,
   pagination: paginationConfig,
   rowSelection,
   bulkActions,
@@ -107,6 +109,21 @@ export function ProTable<T extends object>({
   })
 
   const loading = loadingProp ?? loadingData
+
+  // ─── Refresh button ───
+  // Shown when the caller passes onRefresh (any mode) or in request mode (default reload()).
+  const [refreshPending, setRefreshPending] = useState(false)
+  const handleRefresh = useCallback(() => {
+    if (!onRefreshProp) return reload()
+    const result = onRefreshProp()
+    if (result && typeof (result as Promise<unknown>).then === 'function') {
+      setRefreshPending(true)
+      const done = () => setRefreshPending(false)
+      ;(result as Promise<unknown>).then(done, done)
+    }
+  }, [onRefreshProp, reload])
+  const showRefresh = !!onRefreshProp || !isClientMode
+  const refreshing = refreshingProp ?? (onRefreshProp ? refreshPending : loadingData)
 
   // ─── Built columns (load-bearing memo machinery — see use-built-columns.ts) ───
   const { builtColumns, columnsSignature } = useBuiltColumns(columnDefs, locale, currency)
@@ -235,7 +252,8 @@ export function ProTable<T extends object>({
           title={headerTitle}
           actions={toolBarRender?.()}
           columnToggles={columnToggles}
-          onRefresh={isClientMode ? undefined : reload}
+          onRefresh={showRefresh ? handleRefresh : undefined}
+          refreshing={showRefresh ? refreshing : undefined}
           texts={texts ? { columns: texts.columns, refresh: texts.refresh } : undefined}
         />
 

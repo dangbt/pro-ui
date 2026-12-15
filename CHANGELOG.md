@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.14.0
+
+- feat(pro-table): new `onRefresh` prop shows the toolbar Refresh button in client mode (`dataSource`) too — the button had been request-only since dae60b4, so react-query-backed tables lost it. Without `onRefresh`, request mode still calls `reload()`; `dataSource` without it still has no button. A Promise returned from `onRefresh` spins the icon and disables the button until it settles; `refreshing` overrides that state (request mode otherwise follows the internal loading state). (PROUI-25)
+
 ## 1.13.5
 
 - fix(pro-table): `sticky: { maxHeight: 'fit' }` hid the pagination below the fold. The fit height only subtracted the elements right under the scroll box, and only re-measured when `<body>` resized. It now subtracts everything of the table under the scroll box (pagination, borders, bulk bar), the padding/footer the layout puts below it, and is bounded by a scrolling app-shell `<main>` instead of the window; it re-measures when the table itself resizes (pagination mounting after data loads or wrapping on narrow screens).

@@ -222,6 +222,18 @@ export interface ProTableProps<T extends object> {
   search?: boolean | SearchConfig
   /** override loading state (applies to request mode) */
   loading?: boolean
+  /**
+   * Called when the toolbar Refresh button is pressed. Passing it shows the button in every mode
+   * (including `dataSource` client mode, where it is otherwise hidden). In request mode the
+   * default is the internal `reload()`; supplying `onRefresh` replaces it. If it returns a
+   * Promise, the button shows a spinner and is disabled until it settles.
+   */
+  onRefresh?: () => void | Promise<unknown>
+  /**
+   * Externally controlled refreshing state (spinning icon + disabled button). Overrides the
+   * Promise tracking of `onRefresh` and, in request mode, the internal loading state.
+   */
+  refreshing?: boolean
   pagination?: {
     defaultPageSize?: number
     /**
