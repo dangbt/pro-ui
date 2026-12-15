@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.15.1
+
+- feat(pro-table): pinned columns show an edge shadow while columns are scrolled underneath them: the right-pinned column that borders the scroll area while there is more to the right, the left-pinned one while scrolled away from the left. The scroll container gets `data-overflow-left` / `data-overflow-right` (no re-render on scroll); the shadow fades out at the scroll end.
+
 ## 1.15.0
 
 - feat(pro-table): new `fixed: 'left' | 'right'` on `ProColumnType` pins the column by default (sticky while scrolling horizontally), e.g. `fixed: 'right'` on the trailing actions column. Independent of `pinnable` (no pin menu needed); the default re-applies when the column structure changes.

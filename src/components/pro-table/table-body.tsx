@@ -120,7 +120,6 @@ export function TableBody<T>({
                   const meta = cell.column.columnDef.meta as ColumnMeta | undefined
                   const align = meta?.align ?? 'left'
                   const ellipsis = meta?.ellipsis
-                  const pinned = cell.column.getIsPinned()
                   const cellContent = flexRender(cell.column.columnDef.cell, cell.getContext())
 
                   // For title tooltip, try to get the raw value from the cell.
@@ -149,7 +148,7 @@ export function TableBody<T>({
                         cell.column.id === 'expand' && 'px-2 text-center',
                         align === 'center' && 'text-center',
                         align === 'right' && 'text-right',
-                        getPinnedCls(pinned, 'bg-surface'),
+                        getPinnedCls(cell.column as Column<unknown, unknown>, 'bg-surface'),
                         ellipsis && 'max-w-0 truncate',
                       )}
                       style={getPinnedStyle(cell.column as Column<unknown, unknown>)}

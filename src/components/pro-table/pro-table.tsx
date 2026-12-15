@@ -21,6 +21,7 @@ import { useColumnPinning } from './use-column-pinning'
 import { useExpandedRows } from './use-expanded-rows'
 import { useRowSelectionState, useSelectionChange } from './use-row-selection'
 import { useSticky } from './use-sticky'
+import { useScrollShadow } from './use-scroll-shadow'
 import { useProTableData } from './use-pro-table-data'
 import { PAGE_SIZE_OPTIONS } from './constants'
 import type { ProTableProps, SearchConfig, ProColumnType } from './types'
@@ -77,6 +78,7 @@ export function ProTable<T extends object>({
     wsStyle,
     wsHandleScroll,
   } = useSticky({ sticky })
+  useScrollShadow(scrollRef)
 
   // ─── Data ───
   const {
@@ -292,15 +294,15 @@ export function ProTable<T extends object>({
             (scrollRef as React.MutableRefObject<HTMLDivElement | null>).current = el
             if (stickyWindowScroll) (wsWrapperRef as React.MutableRefObject<HTMLDivElement | null>).current = el
           }}
-          className={
+          className={cn('group/pt-scroll',
             stickyWindowScroll
               ? 'relative overflow-x-auto'
               : stickyMaxHeight
                 ? 'relative overflow-auto'
                 : stickyEnabled
                   ? 'relative overflow-x-clip'
-                  : 'relative overflow-x-auto'
-          }
+                  : 'relative overflow-x-auto',
+          )}
           style={effectiveMaxHeight ? { maxHeight: effectiveMaxHeight } : undefined}
           onScroll={stickyWindowScroll ? wsHandleScroll : undefined}
         >
