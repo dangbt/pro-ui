@@ -1,4 +1,4 @@
-import { render, screen } from '@testing-library/react'
+import { render, screen, fireEvent } from '@testing-library/react'
 import { describe, it, expect } from 'vitest'
 import { ProTable } from '../pro-table'
 import type { ProColumnType } from '../types'
@@ -39,5 +39,38 @@ describe('ProTable — column.fixed', () => {
     const td = screen.getByText('Alice').closest('td')!
     expect(td.className).toContain('sticky')
     expect(td.style.left).toBe('0px')
+  })
+})
+
+describe('ProTable — pinned column edge shadow', () => {
+  const columns: ProColumnType<Row>[] = [
+    { title: 'Name', dataIndex: 'name' },
+    { title: 'Id', dataIndex: 'id', fixed: 'right' },
+    { title: 'Actions', key: 'actions', fixed: 'right', render: () => <button>Edit</button> },
+  ]
+
+  it('only the right-pinned column bordering the scroll area gets the shadow', () => {
+    render(<ProTable<Row> columns={columns} dataSource={data} rowKey="id" search={false} />)
+    const edge = screen.getByText('Edit').closest('tr')!.querySelectorAll('td')[1] as HTMLElement
+    const outer = screen.getByText('Edit').closest('td')!
+    expect(edge.className).toContain('group-data-[overflow-right]/pt-scroll:after:opacity-100')
+    expect(outer.className).not.toContain('after:')
+  })
+
+  it('marks the scroll container while columns are hidden on the right', () => {
+    const { container } = render(<ProTable<Row> columns={columns} dataSource={data} rowKey="id" search={false} />)
+    const scroller = container.querySelector('.group\\/pt-scroll') as HTMLDivElement
+    Object.defineProperty(scroller, 'scrollWidth', { configurable: true, value: 1000 })
+    Object.defineProperty(scroller, 'clientWidth', { configurable: true, value: 400 })
+
+    scroller.scrollLeft = 0
+    fireEvent.scroll(scroller)
+    expect(scroller.hasAttribute('data-overflow-right')).toBe(true)
+    expect(scroller.hasAttribute('data-overflow-left')).toBe(false)
+
+    scroller.scrollLeft = 600
+    fireEvent.scroll(scroller)
+    expect(scroller.hasAttribute('data-overflow-right')).toBe(false)
+    expect(scroller.hasAttribute('data-overflow-left')).toBe(true)
   })
 })

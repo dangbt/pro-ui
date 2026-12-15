@@ -49,7 +49,6 @@ export function TableHeader<T>({
             const tooltip = meta?.tooltip
             const canSort = header.column.getCanSort()
             const canPin = header.column.getCanPin()
-            const pinned = header.column.getIsPinned()
             return (
               <th
                 key={header.id}
@@ -59,7 +58,7 @@ export function TableHeader<T>({
                   align === 'center' && 'text-center',
                   align === 'right' && 'text-right',
                   canSort && 'cursor-pointer select-none hover:text-fg-2',
-                  getPinnedCls(pinned, 'bg-surface-subtle'),
+                  getPinnedCls(header.column as Column<unknown, unknown>, 'bg-surface-subtle'),
                 )}
                 style={{
                   ...getPinnedStyle(header.column as Column<unknown, unknown>),

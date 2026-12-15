@@ -78,11 +78,21 @@ export function getPinnedStyle(column: Column<unknown, unknown>) {
   }
 }
 
-export function getPinnedCls(pinned: false | 'left' | 'right', bg: string) {
+export function getPinnedCls(column: Column<unknown, unknown>, bg: string) {
+  const pinned = column.getIsPinned()
   if (!pinned) return ''
+  // Edge shadow on the column that borders the scrolling area, shown only while
+  // columns are hidden on that side (data-overflow-* set by useScrollShadow on
+  // the `group/pt-scroll` container).
+  const edgeLeft = pinned === 'left' && column.getIsLastColumn('left')
+  const edgeRight = pinned === 'right' && column.getIsFirstColumn('right')
   return cn(
     `sticky z-[1] ${bg}`,
-    pinned === 'left' && 'shadow-[2px_0_4px_-2px_rgba(0,0,0,0.08)]',
-    pinned === 'right' && 'shadow-[-2px_0_4px_-2px_rgba(0,0,0,0.08)]',
+    (edgeLeft || edgeRight) &&
+      'after:pointer-events-none after:absolute after:inset-y-0 after:w-3 after:opacity-0 after:transition-opacity after:duration-150 after:content-[""]',
+    edgeLeft &&
+      'after:right-0 after:translate-x-full after:shadow-[inset_10px_0_8px_-8px_rgba(0,0,0,0.16)] group-data-[overflow-left]/pt-scroll:after:opacity-100',
+    edgeRight &&
+      'after:left-0 after:-translate-x-full after:shadow-[inset_-10px_0_8px_-8px_rgba(0,0,0,0.16)] group-data-[overflow-right]/pt-scroll:after:opacity-100',
   )
 }
