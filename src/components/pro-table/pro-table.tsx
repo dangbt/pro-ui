@@ -5,7 +5,6 @@ import {
   getCoreRowModel,
   getSortedRowModel,
   getPaginationRowModel,
-  type ColumnPinningState,
   type Column,
 } from '@tanstack/react-table'
 import { cn } from '../../lib/cn'
@@ -18,6 +17,7 @@ import { TableBody } from './table-body'
 import { useBuiltColumns } from './use-built-columns'
 import { useSpecialColumns } from './use-special-columns'
 import { useColumnVisibility } from './use-column-visibility'
+import { useColumnPinning } from './use-column-pinning'
 import { useExpandedRows } from './use-expanded-rows'
 import { useRowSelectionState, useSelectionChange } from './use-row-selection'
 import { useSticky } from './use-sticky'
@@ -135,7 +135,7 @@ export function ProTable<T extends object>({
     persistColumnVisibility,
     headerTitle,
   })
-  const [columnPinning, setColumnPinning] = useState<ColumnPinningState>({})
+  const [columnPinning, setColumnPinning] = useColumnPinning<T>(columnDefs, columnsSignature)
 
   // ─── Row key (needed early for row selection) ───
   const getRowKey = useCallback((record: T, index: number): string => {

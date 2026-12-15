@@ -54,6 +54,7 @@ export function useBuiltColumns<T>(
           sortable: c.sortable,
           disableHiding: c.disableHiding,
           pinnable: c.pinnable,
+          fixed: c.fixed,
           width: c.width,
           align: c.align,
           hideInTable: c.hideInTable,

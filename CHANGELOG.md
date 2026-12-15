@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.15.0
+
+- feat(pro-table): new `fixed: 'left' | 'right'` on `ProColumnType` pins the column by default (sticky while scrolling horizontally), e.g. `fixed: 'right'` on the trailing actions column. Independent of `pinnable` (no pin menu needed); the default re-applies when the column structure changes.
+
 ## 1.14.0
 
 - feat(pro-table): new `onRefresh` prop shows the toolbar Refresh button in client mode (`dataSource`) too — the button had been request-only since dae60b4, so react-query-backed tables lost it. Without `onRefresh`, request mode still calls `reload()`; `dataSource` without it still has no button. A Promise returned from `onRefresh` spins the icon and disables the button until it settles; `refreshing` overrides that state (request mode otherwise follows the internal loading state). (PROUI-25)
