@@ -29,7 +29,7 @@ export function CreateUserForm() {
   return (
     <ProForm<FormValues>
       schema={schema}
-      onSubmit={async (values) => {
+      onFinish={async (values) => {
         await fetch('/api/users', {
           method: 'POST',
           body: JSON.stringify(values),
@@ -58,26 +58,35 @@ export function CreateUserForm() {
 
 | Prop | Type | Required | Default | Description |
 |---|---|---|---|---|
-| `schema` | `ZodSchema` | ✅ | — | Zod schema for validation |
-| `onSubmit` | `(values: T) => void \| Promise<void>` | ✅ | — | Submit handler with validated values |
+| `onFinish` | `(values: T) => void \| Promise<void>` | ✅ | — | Submit handler with validated values |
+| `schema` | `ZodSchema` | — | — | Zod schema for validation (no validation if omitted) |
 | `defaultValues` | `Partial<T>` | — | — | Initial form values |
+| `onFinishFailed` | `(errors: FieldErrors<T>) => void` | — | — | Called when validation fails |
+| `onValuesChange` | `(changed: Partial<T>, allValues: T) => void` | — | — | Called when any value changes |
 | `layout` | `'vertical' \| 'horizontal'` | — | `'vertical'` | Label placement |
-| `cols` | `number` | — | `1` | Grid columns for the form |
-| `loading` | `boolean` | — | — | Show loading state on submit button |
+| `size` | `'sm' \| 'md' \| 'lg'` | — | `'md'` | Field size |
 | `submitText` | `string` | — | `'Submit'` | Submit button label |
+| `showReset` | `boolean` | — | `false` | Show a reset button |
+| `resetText` | `string` | — | `'Reset'` | Reset button label |
+| `submitter` | `SubmitterConfig<T> \| false` | — | — | Custom submitter config, or `false` to hide it |
+| `formRef` | `Ref<ProFormRef<T>>` | — | — | Imperative form methods |
 | `onReset` | `() => void` | — | — | Called when form resets |
 
 ## Multi-column layout
 
-Use `cols` for a grid layout:
+Wrap fields in `ProFormRow` for a two-column grid:
 
 ```tsx
-<ProForm schema={schema} onSubmit={handleSubmit} cols={2}>
-  <ProFormInput name="firstName" label="First Name" />
-  <ProFormInput name="lastName" label="Last Name" />
-  <ProFormInput name="email" label="Email" colSpan={2} />
-  <ProFormSelect name="country" label="Country" options={countries} />
-  <ProFormSelect name="timezone" label="Timezone" options={timezones} />
+<ProForm schema={schema} onFinish={handleSubmit}>
+  <ProFormRow>
+    <ProFormInput name="firstName" label="First Name" />
+    <ProFormInput name="lastName" label="Last Name" />
+  </ProFormRow>
+  <ProFormInput name="email" label="Email" />
+  <ProFormRow>
+    <ProFormSelect name="country" label="Country" options={countries} />
+    <ProFormSelect name="timezone" label="Timezone" options={timezones} />
+  </ProFormRow>
 </ProForm>
 ```
 
@@ -95,7 +104,7 @@ Use `cols` for a grid layout:
 />
 ```
 
-Props: `name`, `label`, `type`, `placeholder`, `description`, `colSpan`
+Props: `name`, `label`, `type`, `placeholder`, `description`
 
 ### ProFormSelect
 
@@ -120,7 +129,6 @@ Props: `name`, `label`, `type`, `placeholder`, `description`, `colSpan`
   label="Biography"
   placeholder="Tell us about yourself..."
   rows={4}
-  colSpan={2}
 />
 ```
 
@@ -172,14 +180,19 @@ Props: `name`, `label`, `type`, `placeholder`, `description`, `colSpan`
 
 ### ProFormAsyncSelect
 
+`fetchOptions` receives `{ search, page, pageSize }` and returns `{ options, hasMore }`:
+
 ```tsx
 <ProFormAsyncSelect
   name="userId"
   label="Assigned To"
-  loadOptions={async (query) => {
-    const res = await fetch(`/api/users?q=${query}`)
-    const users = await res.json()
-    return users.map(u => ({ value: u.id, label: u.name }))
+  fetchOptions={async ({ search, page, pageSize }) => {
+    const res = await fetch(`/api/users?q=${search}&page=${page}&pageSize=${pageSize}`)
+    const { users, total } = await res.json()
+    return {
+      options: users.map((u: User) => ({ value: u.id, label: u.name })),
+      hasMore: page * pageSize < total,
+    }
   }}
 />
 ```
@@ -190,7 +203,7 @@ Props: `name`, `label`, `type`, `placeholder`, `description`, `colSpan`
 <ProForm
   schema={userSchema}
   defaultValues={user}
-  onSubmit={async (values) => {
+  onFinish={async (values) => {
     await fetch(`/api/users/${user.id}`, {
       method: 'PUT',
       body: JSON.stringify(values),

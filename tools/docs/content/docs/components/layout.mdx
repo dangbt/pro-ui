@@ -23,18 +23,12 @@ export function App() {
       <Layout.Sider>
         <Layout.Nav>
           <Layout.Nav.Group label="Main">
-            <Layout.Nav.Item icon={<LayoutDashboard size={16} />} href="/">
-              Dashboard
-            </Layout.Nav.Item>
-            <Layout.Nav.Item icon={<Users size={16} />} href="/users" active>
-              Users
-            </Layout.Nav.Item>
+            <Layout.Nav.Item icon={<LayoutDashboard size={16} />} label="Dashboard" onClick={() => navigate('/')} />
+            <Layout.Nav.Item icon={<Users size={16} />} label="Users" active onClick={() => navigate('/users')} />
           </Layout.Nav.Group>
 
           <Layout.Nav.Group label="Account">
-            <Layout.Nav.Item icon={<Settings size={16} />} href="/settings">
-              Settings
-            </Layout.Nav.Item>
+            <Layout.Nav.Item icon={<Settings size={16} />} label="Settings" onClick={() => navigate('/settings')} />
           </Layout.Nav.Group>
         </Layout.Nav>
       </Layout.Sider>
@@ -66,9 +60,9 @@ export function App() {
         </Layout.TopNav.Brand>
 
         <Layout.TopNav.Menu>
-          <Layout.TopNav.Item href="/" active>Dashboard</Layout.TopNav.Item>
-          <Layout.TopNav.Item href="/users">Users</Layout.TopNav.Item>
-          <Layout.TopNav.Item href="/settings">Settings</Layout.TopNav.Item>
+          <Layout.TopNav.Item label="Dashboard" active onClick={() => navigate('/')} />
+          <Layout.TopNav.Item label="Users" onClick={() => navigate('/users')} />
+          <Layout.TopNav.Item label="Settings" onClick={() => navigate('/settings')} />
         </Layout.TopNav.Menu>
 
         <Layout.TopNav.Actions>
@@ -105,31 +99,32 @@ Use `Layout.TopNav.Sub` for a secondary navigation bar below the main nav:
 <Layout.TopNav variant="line">
   <Layout.TopNav.Brand>...</Layout.TopNav.Brand>
   <Layout.TopNav.Menu>
-    <Layout.TopNav.Item href="/docs" active>Docs</Layout.TopNav.Item>
-    <Layout.TopNav.Item href="/api">API</Layout.TopNav.Item>
+    <Layout.TopNav.Item label="Docs" active onClick={() => navigate('/docs')} />
+    <Layout.TopNav.Item label="API" onClick={() => navigate('/api')} />
   </Layout.TopNav.Menu>
 </Layout.TopNav>
 
 <Layout.TopNav.Sub>
-  <Layout.TopNav.Sub.Item href="/docs/quick-start" active>Quick Start</Layout.TopNav.Sub.Item>
-  <Layout.TopNav.Sub.Item href="/docs/components">Components</Layout.TopNav.Sub.Item>
-  <Layout.TopNav.Sub.Item href="/docs/guides">Guides</Layout.TopNav.Sub.Item>
+  <Layout.TopNav.Sub.Item label="Quick Start" active onClick={() => navigate('/docs/quick-start')} />
+  <Layout.TopNav.Sub.Item label="Components" onClick={() => navigate('/docs/components')} />
+  <Layout.TopNav.Sub.Item label="Guides" onClick={() => navigate('/docs/guides')} />
 </Layout.TopNav.Sub>
 ```
 
 ## TopNav with dropdowns
 
+Pass `items` to render a dropdown menu:
+
 ```tsx
 <Layout.TopNav.Item
-  dropdown={[
+  label="Components"
+  items={[
     { label: 'ProTable', onClick: () => navigate('/docs/pro-table') },
     { label: 'ProForm', onClick: () => navigate('/docs/pro-form') },
     { divider: true },
     { label: 'All components →', onClick: () => navigate('/docs/components') },
   ]}
->
-  Components
-</Layout.TopNav.Item>
+/>
 ```
 
 ## Compound component reference
@@ -146,7 +141,7 @@ Use `Layout.TopNav.Sub` for a secondary navigation bar below the main nav:
 | `Layout.Footer` | Bottom bar |
 | `Layout.Nav` | Navigation container in sidebar |
 | `Layout.Nav.Group` | Labeled group of nav items |
-| `Layout.Nav.Item` | Single navigation link |
+| `Layout.Nav.Item` | Single navigation item |
 
 ### TopNav
 
@@ -155,7 +150,18 @@ Use `Layout.TopNav.Sub` for a secondary navigation bar below the main nav:
 | `Layout.TopNav` | `variant?: 'pill' \| 'line' \| 'bold'` | Horizontal nav bar |
 | `Layout.TopNav.Brand` | — | Left brand/logo slot |
 | `Layout.TopNav.Menu` | — | Navigation items container |
-| `Layout.TopNav.Item` | `href, active, dropdown` | Single nav link |
+| `Layout.TopNav.Item` | `label, icon?, active?, onClick?, items?, badge?` | Single nav item |
 | `Layout.TopNav.Actions` | — | Right-side actions slot |
 | `Layout.TopNav.Sub` | — | Secondary nav bar |
-| `Layout.TopNav.Sub.Item` | `href, active` | Sub navigation link |
+| `Layout.TopNav.Sub.Item` | `label, active?, onClick?, icon?, badge?` | Sub navigation item |
+
+### Nav.Item / Sub.Item props
+
+| Prop | Type | Description |
+|---|---|---|
+| `label` | `string` | Item text |
+| `icon` | `ReactNode` | Leading icon (Nav.Item requires it) |
+| `active` | `boolean` | Highlight as the current page |
+| `onClick` | `() => void` | Click handler — wire your router here |
+| `badge` | `ReactNode` | Trailing badge (e.g. a count) |
+| `items` | `TopNavDropdownEntry[]` | TopNav.Item only — dropdown entries |

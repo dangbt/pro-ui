@@ -5,9 +5,9 @@ import {
   ProgressBar, Meter, Spinner, Skeleton, Divider, Link,
   Disclosure, Accordion, DropZone,
   ColorPicker, ColorSwatch, ColorSwatchPicker, ColorField, ColorSlider,
-  Statistic, Empty, Steps,
+  Statistic, Empty, Steps, ProgressList, Wizard,
 } from '../../components'
-import type { StepItem } from '../../components'
+import type { StepItem, ProgressListItemDef, WizardItem } from '../../components'
 import { Demo, SectionHeader } from '../shared'
 import { useShowcaseSize } from '../context'
 
@@ -583,6 +583,99 @@ export function StepsSection() {
 
         <Demo label="Size: sm" center={false}>
           <Steps items={STEPS} current={2} size="sm" />
+        </Demo>
+
+      </div>
+    </div>
+  )
+}
+
+/* ── ProgressList ────────────────────────────────────────────── */
+
+export function ProgressListSection() {
+  const [current, setCurrent] = useState(1)
+
+  const ITEMS: ProgressListItemDef[] = [
+    { id: 'cart',     title: 'Cart',     description: 'Your items'      },
+    { id: 'shipping', title: 'Shipping', description: 'Delivery address' },
+    { id: 'payment',  title: 'Payment',  description: 'Card details'    },
+    { id: 'review',   title: 'Review',   description: 'Confirm order'   },
+  ]
+
+  return (
+    <div className="space-y-6">
+      <SectionHeader
+        title="ProgressList"
+        description="Non-interactive multi-step progress indicator built on React Aria 1.23 — announces completed / current / not completed steps to screen readers."
+      />
+      <div className="grid grid-cols-1 gap-4">
+
+        <Demo label="Horizontal (controlled selectedKey)" center={false}>
+          <ProgressList aria-label="Checkout" items={ITEMS} selectedKey={ITEMS[current].id} />
+          <div className="flex gap-2 mt-4">
+            <Button variant="secondary" size="sm" onPress={() => setCurrent(c => Math.max(0, c - 1))} isDisabled={current === 0}>← Prev</Button>
+            <Button variant="primary"   size="sm" onPress={() => setCurrent(c => Math.min(ITEMS.length - 1, c + 1))} isDisabled={current === ITEMS.length - 1}>Next →</Button>
+          </div>
+        </Demo>
+
+        <Demo label="Vertical" center={false}>
+          <div className="max-w-xs">
+            <ProgressList aria-label="Checkout" items={ITEMS} selectedKey="payment" direction="vertical" />
+          </div>
+        </Demo>
+
+        <Demo label="Size: sm" center={false}>
+          <ProgressList aria-label="Checkout" items={ITEMS} selectedKey="payment" size="sm" />
+        </Demo>
+
+      </div>
+    </div>
+  )
+}
+
+/* ── Wizard ──────────────────────────────────────────────────── */
+
+export function WizardSection() {
+  const [step, setStep] = useState('account')
+
+  const ITEMS: WizardItem[] = [
+    { id: 'account', title: 'Account', description: 'Create your account', content: <p className="text-sm text-fg-muted">Choose a username and password.</p> },
+    { id: 'profile', title: 'Profile', description: 'Set up your profile', content: <p className="text-sm text-fg-muted">Add a photo and a short bio.</p> },
+    { id: 'confirm', title: 'Confirm', description: 'Review & confirm',    content: <p className="text-sm text-fg-muted">Check your details, then finish.</p> },
+  ]
+
+  return (
+    <div className="space-y-6">
+      <SectionHeader
+        title="Wizard"
+        description="Interactive multi-step process built on React Aria 1.23 — Back/Next buttons, completed-step tracking, and keyboard navigation between reached steps."
+      />
+      <div className="grid grid-cols-1 gap-4">
+
+        <Demo label="Horizontal (controlled)" center={false}>
+          <Wizard
+            items={ITEMS}
+            selectedKey={step}
+            onSelectionChange={k => setStep(String(k))}
+            stepListLabel="Sign up"
+            onComplete={() => setStep('account')}
+          />
+        </Demo>
+
+        <Demo label="Vertical" center={false}>
+          <div className="max-w-xl">
+            <Wizard items={ITEMS} orientation="vertical" stepListLabel="Sign up" />
+          </div>
+        </Demo>
+
+        <Demo label="Custom labels" center={false}>
+          <Wizard
+            items={ITEMS}
+            stepListLabel="Sign up"
+            previousLabel="Quay lại"
+            nextLabel="Tiếp tục"
+            finishLabel="Hoàn tất"
+          />
         </Demo>
 
       </div>

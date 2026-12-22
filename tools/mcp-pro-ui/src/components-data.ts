@@ -308,75 +308,96 @@ export function OrderForm() {
     importName: 'Layout',
     category: 'layout',
     description:
-      'App shell with collapsible sidebar navigation, header slot, and content area. Handles responsive mobile drawer automatically.',
+      'Compound app shell with collapsible sidebar navigation (Layout.Sider + Layout.Nav) or horizontal top navigation (Layout.TopNav), header, content and footer slots. Handles responsive mobile drawer automatically.',
     useCases: [
       'admin app shell',
       'dashboard layout',
       'sidebar navigation',
       'app with header and sidebar',
+      'top navigation bar',
     ],
     props: [
-      { name: 'nav', type: 'NavItem[]', required: true, description: 'Navigation items for the sidebar' },
-      { name: 'header', type: 'ReactNode', required: false, description: 'Header content (right side)' },
-      { name: 'logo', type: 'ReactNode', required: false, description: 'Logo in the sidebar' },
-      { name: 'children', type: 'ReactNode', required: true, description: 'Page content' },
+      { name: 'children', type: 'ReactNode', required: true, description: 'Layout.Sider + Layout.Body, or Layout.TopNav + Layout.Content' },
+      { name: 'Layout.Sider', type: 'component', required: false, description: 'Collapsible sidebar' },
+      { name: 'Layout.Body', type: 'component', required: false, description: 'Main content area right of the sidebar' },
+      { name: 'Layout.Header', type: 'component', required: false, description: 'Top bar inside the body' },
+      { name: 'Layout.Content', type: 'component', required: false, description: 'Scrollable content area' },
+      { name: 'Layout.Footer', type: 'component', required: false, description: 'Bottom bar' },
+      { name: 'Layout.Nav', type: 'component', required: false, description: 'Navigation container in the sidebar' },
+      { name: 'Layout.Nav.Group', type: 'component', required: false, description: 'Labeled group of nav items' },
+      { name: 'Layout.Nav.Item', type: 'component', required: false, description: 'Sidebar nav item — props: icon (required), label, active?, onClick?, badge?' },
+      { name: 'Layout.TopNav', type: 'component', required: false, description: 'Horizontal nav bar — variant: pill | line | bold' },
+      { name: 'Layout.TopNav.Brand', type: 'component', required: false, description: 'Left brand/logo slot' },
+      { name: 'Layout.TopNav.Menu', type: 'component', required: false, description: 'Navigation items container' },
+      { name: 'Layout.TopNav.Item', type: 'component', required: false, description: 'Top nav item — props: label, icon?, active?, onClick?, items? (dropdown), badge?' },
+      { name: 'Layout.TopNav.Actions', type: 'component', required: false, description: 'Right-side actions slot' },
+      { name: 'Layout.TopNav.Sub', type: 'component', required: false, description: 'Secondary nav bar below the main nav' },
+      { name: 'Layout.TopNav.Sub.Item', type: 'component', required: false, description: 'Sub nav item — props: label, active?, onClick?, icon?, badge?' },
     ],
     example: `import { Layout } from '@dangbt/pro-ui'
 import { LayoutDashboard, Users, Settings } from 'lucide-react'
 
-const nav = [
-  { label: 'Dashboard', href: '/', icon: <LayoutDashboard size={16} /> },
-  { label: 'Users', href: '/users', icon: <Users size={16} /> },
-  { label: 'Settings', href: '/settings', icon: <Settings size={16} /> },
-]
-
 export function App() {
   return (
-    <Layout
-      nav={nav}
-      logo={<span className="font-bold text-primary">MyApp</span>}
-      header={<Button variant="ghost" size="sm">Logout</Button>}
-    >
-      {/* page content here */}
+    <Layout>
+      <Layout.Sider>
+        <Layout.Nav>
+          <Layout.Nav.Group label="Main">
+            <Layout.Nav.Item icon={<LayoutDashboard size={16} />} label="Dashboard" onClick={() => navigate('/')} />
+            <Layout.Nav.Item icon={<Users size={16} />} label="Users" active onClick={() => navigate('/users')} />
+          </Layout.Nav.Group>
+          <Layout.Nav.Group label="Account">
+            <Layout.Nav.Item icon={<Settings size={16} />} label="Settings" onClick={() => navigate('/settings')} />
+          </Layout.Nav.Group>
+        </Layout.Nav>
+      </Layout.Sider>
+      <Layout.Body>
+        <Layout.Header>{/* header content */}</Layout.Header>
+        <Layout.Content>{/* page content here */}</Layout.Content>
+      </Layout.Body>
     </Layout>
   )
 }`,
+    notes:
+      'Nav items take label + onClick (wire your router there) — there is no href prop. TopNav.Item renders a dropdown when items is passed: { label, onClick?, icon?, danger?, divider? }[].',
   },
 
   // ─── OVERLAY ──────────────────────────────────────────────────────────────
   {
     name: 'Modal',
-    importName: 'Modal, ModalTrigger',
+    importName: 'Modal, ConfirmModal',
     category: 'overlay',
-    description: 'Accessible modal dialog with focus trap, backdrop, and animation. Uses React Aria DialogTrigger.',
+    description: 'Accessible modal dialog with focus trap, backdrop, and animation. Self-managed via triggerElement, or controlled via isOpen/onOpenChange.',
     useCases: ['confirmation dialog', 'create/edit modal', 'detail view modal'],
     props: [
       { name: 'title', type: 'string', required: false, description: 'Modal header title' },
       { name: 'size', type: "'sm' | 'md' | 'lg' | 'xl' | 'full'", required: false, default: "'md'", description: 'Modal width' },
-      { name: 'footer', type: 'ReactNode', required: false, description: 'Modal footer content' },
-      { name: 'children', type: 'ReactNode', required: true, description: 'Modal body content' },
+      { name: 'footer', type: 'ReactNode | ((props: { close: () => void }) => ReactNode)', required: false, description: 'Modal footer content' },
+      { name: 'children', type: 'ReactNode | ((props: { close: () => void }) => ReactNode)', required: true, description: 'Modal body content' },
+      { name: 'triggerElement', type: 'ReactNode', required: false, description: 'Element that opens the modal (uncontrolled mode). Omit and use isOpen/onOpenChange for controlled mode.' },
+      { name: 'isOpen', type: 'boolean', required: false, description: 'Controlled open state' },
+      { name: 'onOpenChange', type: '(isOpen: boolean) => void', required: false, description: 'Called when the modal opens or closes' },
     ],
-    example: `import { Modal, ModalTrigger, Button } from '@dangbt/pro-ui'
-import { DialogTrigger } from 'react-aria-components'
+    example: `import { Modal, Button } from '@dangbt/pro-ui'
 
 export function DeleteConfirm() {
   return (
-    <DialogTrigger>
-      <Button variant="danger">Delete</Button>
-      <Modal
-        title="Confirm Delete"
-        footer={
-          <div className="flex gap-2 justify-end">
-            <Button variant="ghost" slot="close">Cancel</Button>
-            <Button variant="solid" onPress={() => handleDelete()}>Delete</Button>
-          </div>
-        }
-      >
-        Are you sure you want to delete this item? This action cannot be undone.
-      </Modal>
-    </DialogTrigger>
+    <Modal
+      title="Confirm Delete"
+      triggerElement={<Button variant="danger">Delete</Button>}
+      footer={({ close }) => (
+        <div className="flex gap-2 justify-end">
+          <Button variant="ghost" onPress={close}>Cancel</Button>
+          <Button variant="danger" onPress={() => { handleDelete(); close() }}>Delete</Button>
+        </div>
+      )}
+    >
+      Are you sure you want to delete this item? This action cannot be undone.
+    </Modal>
   )
 }`,
+    notes:
+      'There is no ModalTrigger export. Use triggerElement for uncontrolled mode, or isOpen/onOpenChange for controlled mode. ConfirmModal is a convenience wrapper for confirm dialogs.',
   },
 
   {
@@ -387,7 +408,7 @@ export function DeleteConfirm() {
     useCases: ['filter panel', 'mobile navigation', 'detail side panel', 'slide-in form'],
     props: [
       { name: 'placement', type: "'left' | 'right' | 'bottom'", required: false, default: "'right'", description: 'Which edge to slide from' },
-      { name: 'size', type: "'sm' | 'md' | 'lg'", required: false, default: "'md'", description: 'Drawer width/height' },
+      { name: 'size', type: "'sm' | 'md' | 'lg' | 'xl' | 'full'", required: false, default: "'md'", description: 'Drawer width/height' },
       { name: 'title', type: 'string', required: false, description: 'Drawer header title' },
       { name: 'withOverlay', type: 'boolean', required: false, default: 'true', description: 'Show backdrop overlay' },
       { name: 'children', type: 'ReactNode', required: true, description: 'Drawer body content' },
@@ -398,7 +419,7 @@ import { DialogTrigger } from 'react-aria-components'
 export function FilterDrawer() {
   return (
     <DialogTrigger>
-      <Button variant="outline">Filters</Button>
+      <Button variant="secondary">Filters</Button>
       <Drawer title="Filter Options" placement="right">
         {/* filter form content */}
       </Drawer>
@@ -441,7 +462,7 @@ export function FilterSheet() {
       title="Filters"
       position="bottom"
       snapPoints={['50%', '100%']}
-      triggerElement={<Button variant="outline">Open filters</Button>}
+      triggerElement={<Button variant="secondary">Open filters</Button>}
       footer={({ close }) => <Button onPress={close}>Apply</Button>}
     >
       {/* filter form content */}
@@ -470,24 +491,21 @@ export function NavSheet() {
     name: 'Popover',
     importName: 'Popover',
     category: 'overlay',
-    description: 'Floating popover panel anchored to a trigger element. Good for contextual menus and info panels.',
+    description: 'Floating popover panel anchored to a trigger element. Renders its own DialogTrigger — pass the trigger via triggerElement. Good for contextual menus and info panels.',
     useCases: ['context menu', 'info popover', 'floating panel'],
     props: [
+      { name: 'triggerElement', type: 'ReactNode', required: true, description: 'Element that opens the popover' },
       { name: 'children', type: 'ReactNode', required: true, description: 'Popover content' },
       { name: 'placement', type: 'Placement', required: false, default: "'bottom'", description: 'Placement relative to trigger' },
-      { name: 'showArrow', type: 'boolean', required: false, default: 'true', description: 'Show arrow pointing to trigger' },
+      { name: 'showArrow', type: 'boolean', required: false, default: 'false', description: 'Show arrow pointing to trigger' },
     ],
     example: `import { Popover, Button } from '@dangbt/pro-ui'
-import { DialogTrigger } from 'react-aria-components'
 
 export function InfoPopover() {
   return (
-    <DialogTrigger>
-      <Button variant="ghost" size="sm">ⓘ Info</Button>
-      <Popover>
-        <p className="text-sm">This is additional context information.</p>
-      </Popover>
-    </DialogTrigger>
+    <Popover triggerElement={<Button variant="ghost" size="sm">ⓘ Info</Button>}>
+      <p className="text-sm">This is additional context information.</p>
+    </Popover>
   )
 }`,
   },
@@ -499,7 +517,7 @@ export function InfoPopover() {
     description: 'Global toast notifications. Mount ToastProvider once at app root, call toast() anywhere.',
     useCases: ['success notification', 'error message', 'action confirmation', 'system alert'],
     props: [
-      { name: 'position', type: "'top-right' | 'top-center' | 'bottom-right' | 'bottom-center'", required: false, default: "'top-right'", description: 'Toast position on screen' },
+      { name: 'position', type: "'top-left' | 'top-right' | 'top-center' | 'bottom-left' | 'bottom-right' | 'bottom-center'", required: false, default: "'bottom-right'", description: 'Toast position on screen' },
     ],
     example: `// 1. Mount provider once (e.g. in App.tsx)
 import { ToastProvider, toast } from '@dangbt/pro-ui'
@@ -520,7 +538,7 @@ toast.warning('Please review your input.')
 toast.info('New version available.')
 
 // With options:
-toast.success('Saved!', { duration: 5000, persistent: false })`,
+toast.success('Saved!', { duration: 5000 })`,
     notes:
       'SSR-safe: on the server and the first client render ToastProvider outputs nothing, then mounts its portal after hydration, so SSR frameworks (Next.js, React Router, Hydrogen) hydrate without a mismatch (no React error #418/#423). Toasts fired before the provider mounts are queued and shown once it mounts. No app-side mount-gating wrapper is needed.',
   },
@@ -570,13 +588,12 @@ export function ThemeToggle() {
     description: 'KPI card showing a metric value with optional trend indicator (up/down/neutral), prefix, suffix, and formatter.',
     useCases: ['KPI card', 'metric display', 'dashboard stat', 'trend indicator'],
     props: [
-      { name: 'title', type: 'string', required: true, description: 'Metric label' },
-      { name: 'value', type: 'number | string', required: true, description: 'The metric value' },
+      { name: 'title', type: 'ReactNode', required: true, description: 'Metric label' },
+      { name: 'value', type: 'ReactNode', required: true, description: 'The metric value' },
       { name: 'prefix', type: 'ReactNode', required: false, description: 'Content before value (e.g. icon or currency symbol)' },
       { name: 'suffix', type: 'ReactNode', required: false, description: 'Content after value (e.g. unit)' },
-      { name: 'trend', type: "'up' | 'down' | 'neutral'", required: false, description: 'Trend direction indicator' },
-      { name: 'trendValue', type: 'string', required: false, description: 'Trend percentage or delta text (e.g. "+12%")' },
-      { name: 'formatter', type: '(value: number | string) => ReactNode', required: false, description: 'Custom value formatter' },
+      { name: 'trend', type: '{ value: ReactNode; direction?: "up" | "down" | "neutral" }', required: false, description: 'Trend badge next to the value, e.g. { value: "+12%", direction: "up" }' },
+      { name: 'formatter', type: '(val: number) => ReactNode', required: false, description: 'Formats numeric values' },
       { name: 'size', type: "'sm' | 'md' | 'lg'", required: false, default: "'md'", description: 'Display size' },
     ],
     example: `import { Statistic } from '@dangbt/pro-ui'
@@ -589,12 +606,11 @@ export function DashboardStats() {
         title="Total Revenue"
         value={125430}
         prefix={<DollarSign size={16} />}
-        trend="up"
-        trendValue="+12.5%"
-        formatter={(v) => Number(v).toLocaleString()}
+        trend={{ value: '+12.5%', direction: 'up' }}
+        formatter={(v) => v.toLocaleString()}
       />
-      <Statistic title="Active Users" value={2847} trend="up" trendValue="+8%" />
-      <Statistic title="Churn Rate" value="3.2%" trend="down" trendValue="-0.5%" />
+      <Statistic title="Active Users" value={2847} trend={{ value: '+8%', direction: 'up' }} />
+      <Statistic title="Churn Rate" value="3.2%" trend={{ value: '-0.5%', direction: 'down' }} />
     </div>
   )
 }`,
@@ -608,9 +624,10 @@ export function DashboardStats() {
     useCases: ['multi-step form', 'onboarding flow', 'progress indicator', 'wizard UI'],
     props: [
       { name: 'items', type: 'StepItem[]', required: true, description: 'Array of step definitions ({ title, description?, status?, icon? })' },
-      { name: 'current', type: 'number', required: true, description: 'Zero-based index of the current step' },
+      { name: 'current', type: 'number', required: false, default: '0', description: 'Zero-based index of the current step' },
       { name: 'direction', type: "'horizontal' | 'vertical'", required: false, default: "'horizontal'", description: 'Layout direction' },
-      { name: 'onChange', type: '(index: number) => void', required: false, description: 'Called when a step is clicked (makes steps clickable)' },
+      { name: 'size', type: "'sm' | 'md'", required: false, default: "'md'", description: 'Size preset' },
+      { name: 'onChange', type: '(index: number) => void', required: false, description: 'Called when a finished step is clicked (makes finished steps clickable)' },
     ],
     example: `import { Steps } from '@dangbt/pro-ui'
 import { useState } from 'react'
@@ -633,26 +650,101 @@ export function OnboardingWizard() {
   },
 
   {
+    name: 'ProgressList',
+    importName: 'ProgressList',
+    category: 'display',
+    description:
+      'Non-interactive multi-step progress indicator. Wraps React Aria ProgressList (react-aria-components >= 1.23). Steps before selectedKey are completed, the step at selectedKey is current, the rest are upcoming. Announces each step state to screen readers.',
+    useCases: ['checkout progress', 'order tracking', 'onboarding progress', 'process status display'],
+    props: [
+      { name: 'items', type: 'ProgressListItemDef[]', required: true, description: 'Step definitions ({ id, title, description? })' },
+      { name: 'selectedKey', type: 'Key', required: true, description: 'id of the current step (controlled)' },
+      { name: 'direction', type: "'horizontal' | 'vertical'", required: false, default: "'horizontal'", description: 'Layout direction' },
+      { name: 'size', type: "'sm' | 'md'", required: false, default: "'md'", description: 'Size preset' },
+      { name: 'aria-label', type: 'string', required: false, description: 'Accessible name for the process, e.g. "Checkout"' },
+      { name: 'className', type: 'string', required: false, description: 'Extra classes for the list' },
+    ],
+    example: `import { ProgressList } from '@dangbt/pro-ui'
+
+export function CheckoutProgress({ step }: { step: string }) {
+  return (
+    <ProgressList
+      aria-label="Checkout"
+      selectedKey={step}
+      items={[
+        { id: 'cart', title: 'Cart', description: 'Your items' },
+        { id: 'shipping', title: 'Shipping', description: 'Delivery address' },
+        { id: 'payment', title: 'Payment', description: 'Card details' },
+        { id: 'review', title: 'Review', description: 'Confirm order' },
+      ]}
+    />
+  )
+}`,
+    notes:
+      'Display-only — use Wizard when steps need to be interactive. selectedKey is required and controlled (no defaultSelectedKey).',
+  },
+
+  {
+    name: 'Wizard',
+    importName: 'Wizard',
+    category: 'display',
+    description:
+      'Interactive multi-step process. Wraps React Aria Wizard (react-aria-components >= 1.23). Built-in Back / Next / Finish buttons, completed-step tracking, and keyboard navigation between reached steps.',
+    useCases: ['sign-up flow', 'multi-step form', 'checkout wizard', 'setup wizard'],
+    props: [
+      { name: 'items', type: 'WizardItem[]', required: true, description: 'Step definitions ({ id, title, description?, content, disabled? })' },
+      { name: 'stepListLabel', type: 'string', required: false, default: "'Steps'", description: 'Accessible name for the step list' },
+      { name: 'showButtons', type: 'boolean', required: false, default: 'true', description: 'Show the built-in Back / Next / Finish buttons' },
+      { name: 'previousLabel', type: 'ReactNode', required: false, default: "'Back'", description: 'Label of the Back button' },
+      { name: 'nextLabel', type: 'ReactNode', required: false, default: "'Next'", description: 'Label of the Next button' },
+      { name: 'finishLabel', type: 'ReactNode', required: false, default: "'Finish'", description: 'Label of the Finish button on the last step' },
+      { name: 'onComplete', type: '() => void', required: false, description: 'Called when Finish is pressed on the last step' },
+      { name: 'selectedKey', type: 'Key', required: false, description: 'Current step (controlled)' },
+      { name: 'defaultSelectedKey', type: 'Key', required: false, description: 'Initially selected step (uncontrolled)' },
+      { name: 'onSelectionChange', type: '(key: Key) => void', required: false, description: 'Called when the current step changes' },
+      { name: 'completedKeys', type: 'Iterable<Key>', required: false, description: 'Keys of completed steps (default: steps before the current one)' },
+      { name: 'allowsSelectingIncompleteSteps', type: 'boolean', required: false, default: 'false', description: 'Allow navigating to any non-disabled step' },
+      { name: 'disabledKeys', type: 'Iterable<Key>', required: false, description: 'Keys of steps that cannot be selected' },
+      { name: 'orientation', type: "'horizontal' | 'vertical'", required: false, default: "'horizontal'", description: 'Layout direction' },
+      { name: 'isDisabled', type: 'boolean', required: false, description: 'Disable the whole wizard' },
+    ],
+    example: `import { Wizard } from '@dangbt/pro-ui'
+
+export function SignUpWizard() {
+  return (
+    <Wizard
+      stepListLabel="Sign up"
+      items={[
+        { id: 'account', title: 'Account', content: <AccountForm /> },
+        { id: 'profile', title: 'Profile', content: <ProfileForm /> },
+        { id: 'confirm', title: 'Confirm', content: <Summary /> },
+      ]}
+      onComplete={() => createAccount()}
+    />
+  )
+}`,
+    notes:
+      'Use Wizard when steps need to be interactive; use ProgressList for display-only progress. Set showButtons={false} to render your own buttons — buttons with slot="previous" / slot="next" anywhere inside the wizard move between steps and are disabled automatically.',
+  },
+
+  {
     name: 'Empty',
     importName: 'Empty',
     category: 'display',
-    description: 'Empty state placeholder with optional custom image, title, description, and action button.',
+    description: 'Empty state placeholder with optional custom image, description, and action button.',
     useCases: ['empty state', 'no data placeholder', 'zero state UI'],
     props: [
-      { name: 'title', type: 'string', required: false, default: "'No data'", description: 'Empty state headline' },
-      { name: 'description', type: 'string', required: false, description: 'Supporting text' },
-      { name: 'image', type: 'ReactNode', required: false, description: 'Custom illustration or icon' },
-      { name: 'action', type: 'ReactNode', required: false, description: 'CTA button or link' },
+      { name: 'description', type: 'ReactNode', required: false, default: "'No data'", description: 'Primary text' },
+      { name: 'image', type: 'ReactNode', required: false, description: 'Custom illustration or icon (defaults to an inbox icon)' },
+      { name: 'children', type: 'ReactNode', required: false, description: 'Extra content below the description (e.g. an action button)' },
     ],
     example: `import { Empty, Button } from '@dangbt/pro-ui'
 
 export function EmptyUsers() {
   return (
-    <Empty
-      title="No users yet"
-      description="Add your first user to get started."
-      action={<Button variant="solid" onPress={() => {}}>Add User</Button>}
-    />
+    <Empty description="No users yet. Add your first user to get started.">
+      <Button variant="primary" onPress={() => {}}>Add User</Button>
+    </Empty>
   )
 }`,
   },
@@ -662,7 +754,7 @@ export function EmptyUsers() {
     name: 'Button',
     importName: 'Button',
     category: 'form',
-    description: 'Accessible button with variants (solid, outline, ghost, danger), sizes, loading state, and icon support. Built on React Aria.',
+    description: 'Accessible button with variants (primary, secondary, ghost, danger), sizes, loading state, and icon support. Built on React Aria.',
     useCases: ['primary action', 'secondary action', 'danger action', 'icon button', 'loading button'],
     props: [
       { name: 'variant', type: "'primary' | 'secondary' | 'ghost' | 'danger'", required: false, default: "'secondary'", description: 'Visual style' },
@@ -696,24 +788,21 @@ import { Plus, Trash2 } from 'lucide-react'
     name: 'Input',
     importName: 'Input',
     category: 'form',
-    description: 'Text input field with label, description, error message, prefix/suffix icons. Built on React Aria.',
+    description: 'Text input field with label, description, and error message. Built on React Aria.',
     useCases: ['text input', 'search field', 'email input', 'password field'],
     props: [
       { name: 'label', type: 'string', required: false, description: 'Input label' },
-      { name: 'type', type: 'string', required: false, default: "'text'", description: 'HTML input type (text, email, password, etc.)' },
+      { name: 'type', type: "'text' | 'email' | 'password' | 'url' | 'tel' | 'search' | 'datetime-local'", required: false, default: "'text'", description: 'HTML input type' },
       { name: 'placeholder', type: 'string', required: false, description: 'Placeholder text' },
       { name: 'description', type: 'string', required: false, description: 'Helper text below input' },
-      { name: 'errorMessage', type: 'string', required: false, description: 'Error text (also sets invalid state)' },
-      { name: 'prefix', type: 'ReactNode', required: false, description: 'Icon or text before input' },
-      { name: 'suffix', type: 'ReactNode', required: false, description: 'Icon or text after input' },
+      { name: 'errorMessage', type: 'ReactNode', required: false, description: 'Error text (also sets invalid state)' },
       { name: 'isDisabled', type: 'boolean', required: false, description: 'Disable the input' },
       { name: 'size', type: "'sm' | 'md' | 'lg'", required: false, default: "'md'", description: 'Input size' },
     ],
     example: `import { Input } from '@dangbt/pro-ui'
-import { Search, Mail } from 'lucide-react'
 
-<Input label="Email" type="email" placeholder="you@example.com" prefix={<Mail size={14} />} />
-<Input label="Search" placeholder="Search..." prefix={<Search size={14} />} />
+<Input label="Email" type="email" placeholder="you@example.com" />
+<Input label="Search" type="search" placeholder="Search..." />
 <Input label="Name" errorMessage="Name is required" />`,
   },
 
@@ -721,13 +810,16 @@ import { Search, Mail } from 'lucide-react'
     name: 'Select',
     importName: 'Select',
     category: 'form',
-    description: 'Accessible dropdown select with keyboard navigation, search, and custom option rendering.',
+    description: 'Accessible dropdown select with keyboard navigation. Built on React Aria.',
     useCases: ['dropdown selection', 'enum picker', 'status selector'],
     props: [
       { name: 'label', type: 'string', required: false, description: 'Select label' },
       { name: 'placeholder', type: 'string', required: false, description: 'Placeholder when no value selected' },
       { name: 'options', type: '{ value: string; label: string }[]', required: true, description: 'Options list' },
-      { name: 'errorMessage', type: 'string', required: false, description: 'Error state text' },
+      { name: 'selectedKey', type: 'string', required: false, description: 'Controlled selected value' },
+      { name: 'defaultSelectedKey', type: 'string', required: false, description: 'Uncontrolled default value' },
+      { name: 'onSelectionChange', type: '(key: Key) => void', required: false, description: 'Called on selection' },
+      { name: 'isInvalid', type: 'boolean', required: false, description: 'Show the invalid (danger) border' },
       { name: 'isDisabled', type: 'boolean', required: false, description: 'Disable the select' },
     ],
     example: `import { Select } from '@dangbt/pro-ui'
@@ -750,32 +842,35 @@ import { Search, Mail } from 'lucide-react'
     description: 'Small status label with color variants for indicating states.',
     useCases: ['status badge', 'tag', 'label chip', 'count indicator'],
     props: [
-      { name: 'variant', type: "'default' | 'primary' | 'success' | 'warning' | 'danger' | 'info'", required: false, default: "'default'", description: 'Color variant' },
+      { name: 'color', type: "'default' | 'primary' | 'success' | 'warning' | 'danger' | 'info'", required: false, default: "'default'", description: 'Color variant' },
+      { name: 'size', type: "'sm' | 'md' | 'lg'", required: false, default: "'md'", description: 'Badge size' },
       { name: 'children', type: 'ReactNode', required: true, description: 'Badge content' },
     ],
     example: `import { Badge } from '@dangbt/pro-ui'
 
-<Badge variant="success">Active</Badge>
-<Badge variant="danger">Inactive</Badge>
-<Badge variant="warning">Pending</Badge>
-<Badge variant="info">Draft</Badge>`,
+<Badge color="success">Active</Badge>
+<Badge color="danger">Inactive</Badge>
+<Badge color="warning">Pending</Badge>
+<Badge color="info">Draft</Badge>`,
   },
 
   {
     name: 'Card',
     importName: 'Card',
     category: 'display',
-    description: 'Container card with optional header, footer, padding, and shadow.',
+    description: 'Container card with optional title, extra actions, footer, padding, and shadow.',
     useCases: ['content card', 'info panel', 'dashboard widget', 'settings section'],
     props: [
-      { name: 'header', type: 'ReactNode', required: false, description: 'Card header content' },
+      { name: 'title', type: 'ReactNode', required: false, description: 'Card header title' },
+      { name: 'extra', type: 'ReactNode', required: false, description: 'Header actions, right-aligned' },
       { name: 'footer', type: 'ReactNode', required: false, description: 'Card footer content' },
-      { name: 'noPadding', type: 'boolean', required: false, description: 'Remove default padding' },
+      { name: 'padding', type: 'boolean', required: false, default: 'true', description: 'Apply default body padding' },
+      { name: 'shadow', type: 'boolean', required: false, default: 'false', description: 'Add a subtle shadow' },
       { name: 'children', type: 'ReactNode', required: true, description: 'Card body content' },
     ],
     example: `import { Card } from '@dangbt/pro-ui'
 
-<Card header={<h3 className="font-semibold">Account Settings</h3>}>
+<Card title="Account Settings" extra={<Button variant="ghost" size="sm">Edit</Button>}>
   <p>Manage your account preferences here.</p>
 </Card>`,
   },
@@ -839,26 +934,26 @@ function AsyncMenu() {
 
   {
     name: 'Tabs',
-    importName: 'Tabs, TabList, Tab, TabPanel',
+    importName: 'Tabs',
     category: 'display',
-    description: 'Accessible tab navigation with keyboard support.',
+    description: 'Accessible tab navigation with keyboard support. Built on React Aria.',
     useCases: ['tab navigation', 'content switcher', 'section tabs'],
     props: [
-      { name: 'defaultSelectedKey', type: 'string', required: false, description: 'Default selected tab key' },
+      { name: 'items', type: 'TabItem[]', required: true, description: 'Tab definitions ({ id, label, content, disabled? })' },
+      { name: 'defaultSelectedKey', type: 'string', required: false, description: 'Default selected tab key (uncontrolled)' },
+      { name: 'selectedKey', type: 'string', required: false, description: 'Controlled selected key' },
       { name: 'onSelectionChange', type: '(key: Key) => void', required: false, description: 'Called on tab change' },
     ],
-    example: `import { Tabs, TabList, Tab, TabPanel } from '@dangbt/pro-ui'
+    example: `import { Tabs } from '@dangbt/pro-ui'
 
-<Tabs defaultSelectedKey="overview">
-  <TabList>
-    <Tab id="overview">Overview</Tab>
-    <Tab id="activity">Activity</Tab>
-    <Tab id="settings">Settings</Tab>
-  </TabList>
-  <TabPanel id="overview">Overview content</TabPanel>
-  <TabPanel id="activity">Activity content</TabPanel>
-  <TabPanel id="settings">Settings content</TabPanel>
-</Tabs>`,
+<Tabs
+  defaultSelectedKey="overview"
+  items={[
+    { id: 'overview', label: 'Overview', content: 'Overview content' },
+    { id: 'activity', label: 'Activity', content: 'Activity content' },
+    { id: 'settings', label: 'Settings', content: 'Settings content' },
+  ]}
+/>`,
   },
 
   {
@@ -871,14 +966,15 @@ function AsyncMenu() {
       { name: 'variant', type: "'info' | 'success' | 'warning' | 'danger'", required: false, default: "'info'", description: 'Alert severity' },
       { name: 'title', type: 'string', required: false, description: 'Alert headline' },
       { name: 'children', type: 'ReactNode', required: true, description: 'Alert body text' },
-      { name: 'onDismiss', type: '() => void', required: false, description: 'If provided, shows a dismiss button' },
+      { name: 'closable', type: 'boolean', required: false, default: 'false', description: 'Show a dismiss button' },
+      { name: 'icon', type: 'boolean', required: false, default: 'true', description: 'Show the severity icon' },
     ],
     example: `import { Alert } from '@dangbt/pro-ui'
 
 <Alert variant="warning" title="Heads up">
   Your trial expires in 3 days. Upgrade to keep access.
 </Alert>
-<Alert variant="danger" onDismiss={() => setError(null)}>
+<Alert variant="danger" closable>
   Failed to save changes. Please try again.
 </Alert>`,
   },
@@ -892,19 +988,25 @@ function AsyncMenu() {
     props: [
       { name: 'src', type: 'string', required: false, description: 'Image URL' },
       { name: 'name', type: 'string', required: false, description: 'Name for initials fallback and aria-label' },
-      { name: 'size', type: "'sm' | 'md' | 'lg' | 'xl'", required: false, default: "'md'", description: 'Avatar size' },
+      { name: 'size', type: "'xs' | 'sm' | 'md' | 'lg' | 'xl'", required: false, default: "'md'", description: 'Avatar size' },
+      { name: 'avatars', type: 'AvatarProps[]', required: false, description: 'AvatarGroup only — avatar definitions ({ src?, name?, size? })' },
+      { name: 'max', type: 'number', required: false, description: 'AvatarGroup only — max avatars before the overflow indicator' },
     ],
     example: `import { Avatar, AvatarGroup } from '@dangbt/pro-ui'
 
 <Avatar src="/avatar.jpg" name="John Doe" size="md" />
 <Avatar name="Jane Smith" size="lg" /> {/* initials fallback */}
 
-<AvatarGroup max={3}>
-  <Avatar name="Alice" />
-  <Avatar name="Bob" />
-  <Avatar name="Charlie" />
-  <Avatar name="Diana" />
-</AvatarGroup>`,
+<AvatarGroup
+  max={3}
+  avatars={[
+    { name: 'Alice' },
+    { name: 'Bob' },
+    { name: 'Charlie' },
+    { name: 'Diana' },
+  ]}
+/>`,
+    notes: 'AvatarGroup takes an avatars array prop — not children.',
   },
 
   {
@@ -916,6 +1018,7 @@ function AsyncMenu() {
     props: [
       { name: 'content', type: 'string | ReactNode', required: true, description: 'Tooltip text or content' },
       { name: 'placement', type: 'Placement', required: false, default: "'top'", description: 'Tooltip placement' },
+      { name: 'delay', type: 'number', required: false, default: '400', description: 'Delay in ms before the tooltip opens' },
       { name: 'children', type: 'ReactNode', required: true, description: 'The element that triggers the tooltip' },
     ],
     example: `import { Tooltip, Button } from '@dangbt/pro-ui'
@@ -971,11 +1074,14 @@ import { Info } from 'lucide-react'
     description: 'Loading spinner with size and color variants.',
     useCases: ['loading indicator', 'async operation feedback'],
     props: [
-      { name: 'size', type: "'sm' | 'md' | 'lg'", required: false, default: "'md'", description: 'Spinner size' },
+      { name: 'size', type: "'xs' | 'sm' | 'md' | 'lg'", required: false, default: "'md'", description: 'Spinner size' },
+      { name: 'variant', type: "'primary' | 'white' | 'gray'", required: false, default: "'primary'", description: 'Spinner color' },
+      { name: 'label', type: 'string', required: false, description: 'Accessible label / visible text next to the spinner' },
     ],
     example: `import { Spinner } from '@dangbt/pro-ui'
 
-{isLoading && <Spinner size="sm" />}`,
+{isLoading && <Spinner size="sm" />}
+<Spinner label="Loading data..." />`,
   },
 
   {
@@ -986,7 +1092,8 @@ import { Info } from 'lucide-react'
     useCases: ['loading skeleton', 'content placeholder', 'shimmer loading'],
     props: [
       { name: 'className', type: 'string', required: false, description: 'Custom classes for size/shape (e.g. w-full h-4 rounded)' },
-      { name: 'count', type: 'number', required: false, default: '1', description: 'Number of skeleton lines to render' },
+      { name: 'variant', type: "'text' | 'rect' | 'circle'", required: false, default: "'rect'", description: 'Shape preset' },
+      { name: 'lines', type: 'number', required: false, default: '1', description: 'Number of skeleton lines to render (text variant)' },
     ],
     example: `import { Skeleton } from '@dangbt/pro-ui'
 
@@ -1535,7 +1642,7 @@ import { Grid, List } from 'lucide-react'
   allowsMultiple={false}
   onSelect={(files) => files && handleUpload(files[0])}
 >
-  <Button variant="outline">Upload Image</Button>
+  <Button variant="secondary">Upload Image</Button>
 </FileTrigger>`,
   },
 
@@ -1570,31 +1677,30 @@ import { Grid, List } from 'lucide-react'
     name: 'ColorPicker',
     importName: 'ColorPicker, ColorSwatch, ColorSwatchPicker, ColorField, ColorArea, ColorWheel, ColorSlider',
     category: 'form',
-    description: 'Full-featured color picker with color wheel, area, field, and swatch picker. Compose as needed.',
+    description: 'Full-featured color picker with color area, sliders, hex field, and preset swatches. Renders its own trigger button and popover.',
     useCases: ['color picker', 'color selector', 'theme color', 'paint tool'],
     props: [
       { name: 'value', type: 'Color', required: false, description: 'Controlled color value (use Color type from @dangbt/pro-ui)' },
       { name: 'defaultValue', type: 'string | Color', required: false, description: 'Uncontrolled default color (e.g. "#ff0000")' },
       { name: 'onChange', type: '(color: Color) => void', required: false, description: 'Called when color changes' },
-      { name: 'children', type: 'ReactNode', required: true, description: 'Trigger element (e.g. ColorSwatch)' },
+      { name: 'label', type: 'string', required: false, description: 'Label above the trigger button' },
+      { name: 'presetColors', type: 'string[]', required: false, description: 'Preset swatches shown inside the popover' },
     ],
-    notes: 'ColorPicker is a dialog trigger — wrap ColorArea/ColorWheel inside its popover. ColorSwatchPicker renders a grid of preset colors.',
-    example: `import { ColorPicker, ColorSwatch, ColorSwatchPicker, ColorField } from '@dangbt/pro-ui'
-import { DialogTrigger } from 'react-aria-components'
+    notes: 'ColorPicker renders its own trigger button + popover — it takes no children. ColorSwatchPicker takes a colors: string[] prop (not children).',
+    example: `import { ColorPicker, ColorSwatchPicker } from '@dangbt/pro-ui'
 
-<ColorPicker defaultValue="#0ea5e9">
-  <ColorSwatch size="md" />
-</ColorPicker>
+<ColorPicker
+  label="Brand color"
+  defaultValue="#0ea5e9"
+  presetColors={['#ef4444', '#f97316', '#eab308', '#22c55e', '#3b82f6', '#8b5cf6']}
+/>
 
-// Swatch picker with presets:
+// Standalone swatch grid:
 <ColorSwatchPicker
+  colors={['#ef4444', '#f97316', '#eab308', '#22c55e', '#3b82f6', '#8b5cf6']}
   defaultValue="#ef4444"
   onChange={(color) => console.log(color.toString('hex'))}
->
-  {['#ef4444','#f97316','#eab308','#22c55e','#3b82f6','#8b5cf6'].map(c => (
-    <ColorSwatch key={c} color={c} />
-  ))}
-</ColorSwatchPicker>`,
+/>`,
   },
 
   // ─── FEEDBACK: ADDITIONAL ─────────────────────────────────────────────────

@@ -31,6 +31,7 @@ import {
 import {
   BadgeSection, AlertSection, CardSection, AvatarSection,
   StatisticSection, EmptySection, StepsSection,
+  ProgressListSection, WizardSection,
   ProgressSection, SkeletonSection, DisclosureSection, LinkSection,
   DropZoneSection, ColorPickerSection,
 } from './showcase/sections/display'
@@ -86,6 +87,8 @@ const SECTIONS: Record<string, React.ReactNode> = {
   statistic:       <StatisticSection />,
   empty:           <EmptySection />,
   steps:           <StepsSection />,
+  'progress-list': <ProgressListSection />,
+  wizard:          <WizardSection />,
   progress:        <ProgressSection />,
   skeleton:        <SkeletonSection />,
   disclosure:      <DisclosureSection />,

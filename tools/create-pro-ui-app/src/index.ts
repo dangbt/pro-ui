@@ -188,7 +188,7 @@ border-border                              (NOT border-gray-200)
 
 ## Button
 
-Use \`onPress\` (not \`onClick\`). Variants: solid / outline / ghost / danger.
+Use \`onPress\` (not \`onClick\`). Variants: primary / secondary / ghost / danger.
 `
 }
 

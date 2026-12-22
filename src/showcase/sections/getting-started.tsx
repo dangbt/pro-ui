@@ -144,7 +144,7 @@ claude mcp add mcp-pro-ui -- npx -y mcp-pro-ui
           <ToolCard
             icon={<Code2 size={14} />}
             name="list_components"
-            desc="List all 40+ components filtered by category (form, overlay, data…)"
+            desc="List all 70+ components filtered by category (form, overlay, data…)"
           />
           <ToolCard
             icon={<Code2 size={14} />}

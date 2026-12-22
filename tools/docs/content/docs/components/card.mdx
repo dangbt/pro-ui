@@ -1,6 +1,6 @@
 ---
 title: Card
-description: Container card with optional header, footer, padding, and shadow.
+description: Container card with optional title, extra actions, footer, padding, and shadow.
 ---
 
 ## Import
@@ -17,15 +17,16 @@ import { Card } from '@dangbt/pro-ui'
 </Card>
 ```
 
-## With header and footer
+## With title, extra actions and footer
 
 ```tsx
 <Card
-  header={<h3 className="font-semibold">Account Settings</h3>}
+  title="Account Settings"
+  extra={<Button variant="ghost" size="sm">Edit</Button>}
   footer={
     <div className="flex justify-end gap-2">
       <Button variant="ghost">Cancel</Button>
-      <Button variant="solid">Save</Button>
+      <Button variant="primary">Save</Button>
     </div>
   }
 >
@@ -36,8 +37,8 @@ import { Card } from '@dangbt/pro-ui'
 ## No padding (for full-bleed content)
 
 ```tsx
-<Card noPadding>
-  <img src="/image.jpg" className="w-full rounded-t-lg" alt="" />
+<Card padding={false}>
+  <img src="/image.jpg" className="w-full" alt="" />
   <div className="p-4">Description</div>
 </Card>
 ```
@@ -46,7 +47,9 @@ import { Card } from '@dangbt/pro-ui'
 
 | Prop | Type | Default | Description |
 |---|---|---|---|
-| `header` | `ReactNode` | — | Card header content |
+| `title` | `ReactNode` | — | Card header title |
+| `extra` | `ReactNode` | — | Header actions, right-aligned |
 | `footer` | `ReactNode` | — | Card footer content |
-| `noPadding` | `boolean` | — | Remove default padding |
+| `padding` | `boolean` | `true` | Apply default body padding |
+| `shadow` | `boolean` | `false` | Add a subtle shadow |
 | `children` | `ReactNode` | ✅ | Card body content |

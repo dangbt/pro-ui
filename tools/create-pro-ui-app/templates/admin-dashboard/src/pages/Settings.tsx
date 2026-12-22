@@ -28,16 +28,16 @@ export function SettingsPage() {
       </div>
 
       {profileSaved && (
-        <Alert variant="success" onDismiss={() => setProfileSaved(false)}>
+        <Alert variant="success" closable>
           Profile saved successfully!
         </Alert>
       )}
 
-      <Card header={<h2 className="font-semibold text-fg">Profile</h2>}>
+      <Card title="Profile">
         <ProForm<ProfileValues>
           schema={profileSchema}
           defaultValues={{ displayName: 'Admin User', email: 'admin@example.com', timezone: 'Asia/Ho_Chi_Minh' }}
-          onSubmit={async (values) => {
+          onFinish={async (values) => {
             await new Promise((r) => setTimeout(r, 500))
             console.log('profile saved:', values)
             setProfileSaved(true)
@@ -59,11 +59,11 @@ export function SettingsPage() {
         </ProForm>
       </Card>
 
-      <Card header={<h2 className="font-semibold text-fg">Notifications</h2>}>
+      <Card title="Notifications">
         <ProForm<NotifValues>
           schema={notifSchema}
           defaultValues={{ emailNotifications: true, marketingEmails: false, securityAlerts: true }}
-          onSubmit={async (values) => {
+          onFinish={async (values) => {
             await new Promise((r) => setTimeout(r, 300))
             console.log('notifications saved:', values)
             toast.success('Notification preferences saved!')

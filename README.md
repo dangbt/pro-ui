@@ -121,7 +121,7 @@ Then ask: *"scaffold me an admin dashboard page using pro-ui"*
 `Modal` · `ConfirmModal` · `Drawer` · `Sheet` · `Popover` · `Tooltip` · `PreviewCard` · `Menu` · `Dropdown`
 
 ### Navigation
-`Tabs` · `Breadcrumbs` · `Link` · `Pagination` · `Steps` · `NavigationTree` · `Tree` · `Toolbar`
+`Tabs` · `Breadcrumbs` · `Link` · `Pagination` · `Steps` · `ProgressList` · `Wizard` · `NavigationTree` · `Tree` · `Toolbar`
 
 ### Data Display
 `Table` · `ListBox` · `GridList` · `Descriptions` · `Timeline` · `Statistic` · `Badge` · `Card` · `Avatar` · `AvatarGroup` · `Disclosure` · `Accordion` · `Divider` · `Title` · `Text` · `Paragraph`

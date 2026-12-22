@@ -1,6 +1,6 @@
 {
   "name": "@dangbt/pro-ui",
-  "version": "1.16.1",
+  "version": "1.17.0",
   "type": "module",
   "description": "React UI component library built on React Aria Components + Tailwind CSS v4",
   "keywords": [
@@ -63,7 +63,7 @@
     "@types/react": ">=18",
     "lucide-react": ">=0.400.0",
     "react": ">=18",
-    "react-aria-components": ">=1.22.0",
+    "react-aria-components": ">=1.23.0",
     "react-dom": ">=18",
     "react-hook-form": ">=7",
     "tailwindcss": ">=4",
@@ -99,7 +99,7 @@
     "lucide-react": "1.49.0",
     "playwright": "1.63.0",
     "react": "19.3.1",
-    "react-aria-components": "1.22.1",
+    "react-aria-components": "1.23.0",
     "react-dom": "19.3.1",
     "react-hook-form": "7.89.0",
     "storybook": "10.6.6",

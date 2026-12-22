@@ -12,8 +12,8 @@ import { Button } from '@dangbt/pro-ui'
 ## Variants
 
 ```tsx
-<Button variant="solid" onPress={handleSave}>Save</Button>
-<Button variant="outline" onPress={handleCancel}>Cancel</Button>
+<Button variant="primary" onPress={handleSave}>Save</Button>
+<Button variant="secondary" onPress={handleCancel}>Cancel</Button>
 <Button variant="ghost" onPress={handleEdit}>Edit</Button>
 <Button variant="danger" onPress={handleDelete}>Delete</Button>
 ```
@@ -31,7 +31,7 @@ import { Button } from '@dangbt/pro-ui'
 ```tsx
 import { Plus, Trash2 } from 'lucide-react'
 
-<Button variant="solid" onPress={handleAdd}>
+<Button variant="primary" onPress={handleAdd}>
   <Plus size={16} /> Add Item
 </Button>
 
@@ -43,7 +43,7 @@ import { Plus, Trash2 } from 'lucide-react'
 ## Loading state
 
 ```tsx
-<Button variant="solid" loading={isSubmitting} type="submit">
+<Button variant="primary" loading={isSubmitting} type="submit">
   {isSubmitting ? 'Saving...' : 'Save'}
 </Button>
 ```
@@ -52,7 +52,7 @@ import { Plus, Trash2 } from 'lucide-react'
 
 | Prop | Type | Default | Description |
 |---|---|---|---|
-| `variant` | `'solid' \| 'outline' \| 'ghost' \| 'danger'` | `'outline'` | Visual style |
+| `variant` | `'primary' \| 'secondary' \| 'ghost' \| 'danger'` | `'secondary'` | Visual style |
 | `size` | `'sm' \| 'md' \| 'lg'` | `'md'` | Button size |
 | `loading` | `boolean` | — | Show spinner and disable |
 | `isDisabled` | `boolean` | — | Disable the button |

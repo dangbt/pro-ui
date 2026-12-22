@@ -66,7 +66,7 @@ export function UsersPage() {
       rowKey="id"
       dataSource={MOCK_USERS}
       toolBarRender={() => [
-        <Button key="add" variant="solid" onPress={() => toast.info('Add user modal coming soon')}>
+        <Button key="add" variant="primary" onPress={() => toast.info('Add user modal coming soon')}>
           + Add User
         </Button>,
       ]}

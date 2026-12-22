@@ -25,6 +25,7 @@ import { Avatar, AvatarGroup } from '@dangbt/pro-ui'
 ## Sizes
 
 ```tsx
+<Avatar name="John Doe" size="xs" />
 <Avatar name="John Doe" size="sm" />
 <Avatar name="John Doe" size="md" />
 <Avatar name="John Doe" size="lg" />
@@ -33,17 +34,22 @@ import { Avatar, AvatarGroup } from '@dangbt/pro-ui'
 
 ## AvatarGroup
 
+Pass the avatars as an `avatars` array — not as children:
+
 ```tsx
-<AvatarGroup max={3}>
-  <Avatar name="Alice" />
-  <Avatar name="Bob" />
-  <Avatar name="Charlie" />
-  <Avatar name="Diana" />
-  <Avatar name="Edward" />
-</AvatarGroup>
+<AvatarGroup
+  max={3}
+  avatars={[
+    { name: 'Alice' },
+    { name: 'Bob' },
+    { name: 'Charlie' },
+    { name: 'Diana' },
+    { name: 'Edward' },
+  ]}
+/>
 ```
 
-Shows the first 3, then `+2` overflow indicator.
+Shows the first 3, then a `+2` overflow indicator.
 
 ## Props
 
@@ -53,11 +59,12 @@ Shows the first 3, then `+2` overflow indicator.
 |---|---|---|---|
 | `src` | `string` | — | Image URL |
 | `name` | `string` | — | Name for initials fallback and `aria-label` |
-| `size` | `'sm' \| 'md' \| 'lg' \| 'xl'` | `'md'` | Avatar size |
+| `size` | `'xs' \| 'sm' \| 'md' \| 'lg' \| 'xl'` | `'md'` | Avatar size |
 
 ### AvatarGroup
 
 | Prop | Type | Default | Description |
 |---|---|---|---|
+| `avatars` | `AvatarProps[]` | ✅ | Avatar definitions (`{ src?, name?, size? }`) |
 | `max` | `number` | — | Maximum avatars to show before overflow indicator |
-| `children` | `ReactNode` | ✅ | Avatar components |
+| `size` | `'xs' \| 'sm' \| 'md' \| 'lg' \| 'xl'` | `'md'` | Size applied to all avatars |
