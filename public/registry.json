@@ -1,6 +1,6 @@
 {
   "name": "@dangbt/pro-ui",
-  "version": "1.14.0",
+  "version": "1.17.0",
   "description": "React UI component library built on React Aria Components + Tailwind CSS v4",
   "homepage": "https://pro-ui.pages.dev",
   "docs": "https://pro-ui.pages.dev/docs",
@@ -189,7 +189,7 @@
           "description": "Custom empty state content. Replaces the default \"No data\" message. Can be a string or any ReactNode."
         }
       ],
-      "notes": "ProColumnType props: title, dataIndex, key, valueType (\"text\"|\"number\"|\"date\"|\"dateRange\"|\"select\"|\"money\"|\"custom\"), valueEnum (Record<string, string | {text, color}>), hideInSearch, hideInTable, disableHiding, pinnable, render(value, record, index), sortable, width, align, ellipsis (truncate with native title tooltip), tooltip (ReactNode shown next to column header). The search form is auto-generated from columns with valueType; set hideInSearch on columns that should not appear in the form. Set search={false} on ProTable to hide the form entirely. Use actionRef for programmatic control: actionRef.current.reload() re-fetches the current page, reloadAndReset() resets to page 1, reset() clears the search form, clearSelected() clears row selection. refreshToken is an alternative for reload-only (bump it after a mutation). The toolbar includes a built-in refresh button in server mode. Column visibility is persisted to localStorage by default (persistColumnVisibility).",
+      "notes": "ProColumnType props: title, dataIndex, key, valueType (\"text\"|\"number\"|\"date\"|\"dateRange\"|\"select\"|\"money\"|\"custom\"), valueEnum (Record<string, string | {text, color}>), hideInSearch, hideInTable, disableHiding, pinnable, fixed (\"left\"|\"right\" — pin by default, e.g. fixed: \"right\" on the actions column), actions(record, index) => RowActionDef[] (the standard action column: icon buttons with tooltip, overflow into a \"⋯\" menu past actionsMaxInline slots, default 3; RowActionDef = {key, label, icon, onPress, danger?, disabled?, hidden?}; prefer it over text buttons in render; RowActions is also exported for custom cells), render(value, record, index), sortable, width, align, ellipsis (truncate with native title tooltip), tooltip (ReactNode shown next to column header). The search form is auto-generated from columns with valueType; set hideInSearch on columns that should not appear in the form. Set search={false} on ProTable to hide the form entirely. Use actionRef for programmatic control: actionRef.current.reload() re-fetches the current page, reloadAndReset() resets to page 1, reset() clears the search form, clearSelected() clears row selection. refreshToken is an alternative for reload-only (bump it after a mutation). The toolbar includes a built-in refresh button in server mode. Column visibility is persisted to localStorage by default (persistColumnVisibility).",
       "example": "import { useRef } from 'react'\nimport { ProTable, Button } from '@dangbt/pro-ui'\nimport type { ProColumnType, ProTableActions } from '@dangbt/pro-ui'\n\ninterface User {\n  id: string\n  name: string\n  email: string\n  status: 'active' | 'inactive'\n  createdAt: string\n}\n\nconst columns: ProColumnType<User>[] = [\n  { title: 'Name', dataIndex: 'name', sortable: true, pinnable: true, disableHiding: true, ellipsis: true },\n  { title: 'Email', dataIndex: 'email', ellipsis: true },\n  {\n    title: 'Status',\n    dataIndex: 'status',\n    valueType: 'select',\n    valueEnum: {\n      active: { text: 'Active', color: 'success' },\n      inactive: { text: 'Inactive', color: 'default' },\n    },\n    tooltip: 'User account status',\n  },\n  { title: 'Created', dataIndex: 'createdAt', valueType: 'date', sortable: true, hideInSearch: true },\n  {\n    title: 'Actions', key: 'actions', hideInSearch: true,\n    render: (_val, record) => <Button size=\"sm\" variant=\"ghost\">Edit</Button>,\n  },\n]\n\n// ── Server-side mode with actionRef, sort, filter ──\nexport function UsersPage() {\n  const actionRef = useRef<ProTableActions>(null)\n\n  const handleDelete = async (id: string) => {\n    await fetch(`/api/users/${id}`, { method: 'DELETE' })\n    actionRef.current?.reload() // reload current page preserving sort/filter\n  }\n\n  return (\n    <ProTable<User>\n      headerTitle=\"Users\"\n      columns={columns}\n      rowKey=\"id\"\n      actionRef={actionRef}\n      defaultSort={{ field: 'createdAt', order: 'desc' }}\n      onSortChange={(sort) => console.log('sort changed:', sort)}\n      request={async ({ current, pageSize, sort, order, ...filters }) => {\n        const params = new URLSearchParams({\n          page: String(current),\n          limit: String(pageSize),\n          ...(sort ? { sort, order: order ?? 'asc' } : {}),\n          ...Object.fromEntries(\n            Object.entries(filters).filter(([, v]) => v != null).map(([k, v]) => [k, String(v)])\n          ),\n        })\n        const res = await fetch(`/api/users?${params}`)\n        const data = await res.json()\n        return { data: data.items, total: data.total, success: true }\n      }}\n      search={true}\n      pagination={{ defaultPageSize: 10, pageSizeOptions: [10, 20, 50] }}\n      toolBarRender={() => [\n        <Button key=\"reload\" variant=\"secondary\" onPress={() => actionRef.current?.reload()}>Reload</Button>,\n        <Button key=\"reset\" variant=\"ghost\" onPress={() => actionRef.current?.reset()}>Reset</Button>,\n        <Button key=\"add\" variant=\"primary\">+ Add User</Button>,\n      ]}\n      rowSelection={{\n        onChange: (keys, rows) => console.log('selected:', keys),\n        preserveSelectedRowKeys: true,\n      }}\n      bulkActions={[\n        { label: 'Delete selected', danger: true, onClick: (keys) => console.log('delete', keys) },\n      ]}\n      emptyText=\"No users found. Try adjusting your search filters.\"\n    />\n  )\n}"
     },
     {
@@ -326,47 +326,121 @@
       "import": "Layout",
       "package": "@dangbt/pro-ui",
       "category": "layout",
-      "description": "App shell with collapsible sidebar navigation, header slot, and content area. Handles responsive mobile drawer automatically.",
+      "description": "Compound app shell with collapsible sidebar navigation (Layout.Sider + Layout.Nav) or horizontal top navigation (Layout.TopNav), header, content and footer slots. Handles responsive mobile drawer automatically.",
       "useCases": [
         "admin app shell",
         "dashboard layout",
         "sidebar navigation",
-        "app with header and sidebar"
+        "app with header and sidebar",
+        "top navigation bar"
       ],
       "props": [
-        {
-          "name": "nav",
-          "type": "NavItem[]",
-          "required": true,
-          "description": "Navigation items for the sidebar"
-        },
-        {
-          "name": "header",
-          "type": "ReactNode",
-          "required": false,
-          "description": "Header content (right side)"
-        },
-        {
-          "name": "logo",
-          "type": "ReactNode",
-          "required": false,
-          "description": "Logo in the sidebar"
-        },
         {
           "name": "children",
           "type": "ReactNode",
           "required": true,
-          "description": "Page content"
+          "description": "Layout.Sider + Layout.Body, or Layout.TopNav + Layout.Content"
+        },
+        {
+          "name": "Layout.Sider",
+          "type": "component",
+          "required": false,
+          "description": "Collapsible sidebar"
+        },
+        {
+          "name": "Layout.Body",
+          "type": "component",
+          "required": false,
+          "description": "Main content area right of the sidebar"
+        },
+        {
+          "name": "Layout.Header",
+          "type": "component",
+          "required": false,
+          "description": "Top bar inside the body"
+        },
+        {
+          "name": "Layout.Content",
+          "type": "component",
+          "required": false,
+          "description": "Scrollable content area"
+        },
+        {
+          "name": "Layout.Footer",
+          "type": "component",
+          "required": false,
+          "description": "Bottom bar"
+        },
+        {
+          "name": "Layout.Nav",
+          "type": "component",
+          "required": false,
+          "description": "Navigation container in the sidebar"
+        },
+        {
+          "name": "Layout.Nav.Group",
+          "type": "component",
+          "required": false,
+          "description": "Labeled group of nav items"
+        },
+        {
+          "name": "Layout.Nav.Item",
+          "type": "component",
+          "required": false,
+          "description": "Sidebar nav item — props: icon (required), label, active?, onClick?, badge?"
+        },
+        {
+          "name": "Layout.TopNav",
+          "type": "component",
+          "required": false,
+          "description": "Horizontal nav bar — variant: pill | line | bold"
+        },
+        {
+          "name": "Layout.TopNav.Brand",
+          "type": "component",
+          "required": false,
+          "description": "Left brand/logo slot"
+        },
+        {
+          "name": "Layout.TopNav.Menu",
+          "type": "component",
+          "required": false,
+          "description": "Navigation items container"
+        },
+        {
+          "name": "Layout.TopNav.Item",
+          "type": "component",
+          "required": false,
+          "description": "Top nav item — props: label, icon?, active?, onClick?, items? (dropdown), badge?"
+        },
+        {
+          "name": "Layout.TopNav.Actions",
+          "type": "component",
+          "required": false,
+          "description": "Right-side actions slot"
+        },
+        {
+          "name": "Layout.TopNav.Sub",
+          "type": "component",
+          "required": false,
+          "description": "Secondary nav bar below the main nav"
+        },
+        {
+          "name": "Layout.TopNav.Sub.Item",
+          "type": "component",
+          "required": false,
+          "description": "Sub nav item — props: label, active?, onClick?, icon?, badge?"
         }
       ],
-      "example": "import { Layout } from '@dangbt/pro-ui'\nimport { LayoutDashboard, Users, Settings } from 'lucide-react'\n\nconst nav = [\n  { label: 'Dashboard', href: '/', icon: <LayoutDashboard size={16} /> },\n  { label: 'Users', href: '/users', icon: <Users size={16} /> },\n  { label: 'Settings', href: '/settings', icon: <Settings size={16} /> },\n]\n\nexport function App() {\n  return (\n    <Layout\n      nav={nav}\n      logo={<span className=\"font-bold text-primary\">MyApp</span>}\n      header={<Button variant=\"ghost\" size=\"sm\">Logout</Button>}\n    >\n      {/* page content here */}\n    </Layout>\n  )\n}"
+      "notes": "Nav items take label + onClick (wire your router there) — there is no href prop. TopNav.Item renders a dropdown when items is passed: { label, onClick?, icon?, danger?, divider? }[].",
+      "example": "import { Layout } from '@dangbt/pro-ui'\nimport { LayoutDashboard, Users, Settings } from 'lucide-react'\n\nexport function App() {\n  return (\n    <Layout>\n      <Layout.Sider>\n        <Layout.Nav>\n          <Layout.Nav.Group label=\"Main\">\n            <Layout.Nav.Item icon={<LayoutDashboard size={16} />} label=\"Dashboard\" onClick={() => navigate('/')} />\n            <Layout.Nav.Item icon={<Users size={16} />} label=\"Users\" active onClick={() => navigate('/users')} />\n          </Layout.Nav.Group>\n          <Layout.Nav.Group label=\"Account\">\n            <Layout.Nav.Item icon={<Settings size={16} />} label=\"Settings\" onClick={() => navigate('/settings')} />\n          </Layout.Nav.Group>\n        </Layout.Nav>\n      </Layout.Sider>\n      <Layout.Body>\n        <Layout.Header>{/* header content */}</Layout.Header>\n        <Layout.Content>{/* page content here */}</Layout.Content>\n      </Layout.Body>\n    </Layout>\n  )\n}"
     },
     {
       "name": "Modal",
-      "import": "Modal, ModalTrigger",
+      "import": "Modal, ConfirmModal",
       "package": "@dangbt/pro-ui",
       "category": "overlay",
-      "description": "Accessible modal dialog with focus trap, backdrop, and animation. Uses React Aria DialogTrigger.",
+      "description": "Accessible modal dialog with focus trap, backdrop, and animation. Self-managed via triggerElement, or controlled via isOpen/onOpenChange.",
       "useCases": [
         "confirmation dialog",
         "create/edit modal",
@@ -388,18 +462,37 @@
         },
         {
           "name": "footer",
-          "type": "ReactNode",
+          "type": "ReactNode | ((props: { close: () => void }) => ReactNode)",
           "required": false,
           "description": "Modal footer content"
         },
         {
           "name": "children",
-          "type": "ReactNode",
+          "type": "ReactNode | ((props: { close: () => void }) => ReactNode)",
           "required": true,
           "description": "Modal body content"
+        },
+        {
+          "name": "triggerElement",
+          "type": "ReactNode",
+          "required": false,
+          "description": "Element that opens the modal (uncontrolled mode). Omit and use isOpen/onOpenChange for controlled mode."
+        },
+        {
+          "name": "isOpen",
+          "type": "boolean",
+          "required": false,
+          "description": "Controlled open state"
+        },
+        {
+          "name": "onOpenChange",
+          "type": "(isOpen: boolean) => void",
+          "required": false,
+          "description": "Called when the modal opens or closes"
         }
       ],
-      "example": "import { Modal, ModalTrigger, Button } from '@dangbt/pro-ui'\nimport { DialogTrigger } from 'react-aria-components'\n\nexport function DeleteConfirm() {\n  return (\n    <DialogTrigger>\n      <Button variant=\"danger\">Delete</Button>\n      <Modal\n        title=\"Confirm Delete\"\n        footer={\n          <div className=\"flex gap-2 justify-end\">\n            <Button variant=\"ghost\" slot=\"close\">Cancel</Button>\n            <Button variant=\"solid\" onPress={() => handleDelete()}>Delete</Button>\n          </div>\n        }\n      >\n        Are you sure you want to delete this item? This action cannot be undone.\n      </Modal>\n    </DialogTrigger>\n  )\n}"
+      "notes": "There is no ModalTrigger export. Use triggerElement for uncontrolled mode, or isOpen/onOpenChange for controlled mode. ConfirmModal is a convenience wrapper for confirm dialogs.",
+      "example": "import { Modal, Button } from '@dangbt/pro-ui'\n\nexport function DeleteConfirm() {\n  return (\n    <Modal\n      title=\"Confirm Delete\"\n      triggerElement={<Button variant=\"danger\">Delete</Button>}\n      footer={({ close }) => (\n        <div className=\"flex gap-2 justify-end\">\n          <Button variant=\"ghost\" onPress={close}>Cancel</Button>\n          <Button variant=\"danger\" onPress={() => { handleDelete(); close() }}>Delete</Button>\n        </div>\n      )}\n    >\n      Are you sure you want to delete this item? This action cannot be undone.\n    </Modal>\n  )\n}"
     },
     {
       "name": "Drawer",
@@ -423,7 +516,7 @@
         },
         {
           "name": "size",
-          "type": "'sm' | 'md' | 'lg'",
+          "type": "'sm' | 'md' | 'lg' | 'xl' | 'full'",
           "required": false,
           "default": "'md'",
           "description": "Drawer width/height"
@@ -448,7 +541,7 @@
           "description": "Drawer body content"
         }
       ],
-      "example": "import { Drawer, Button } from '@dangbt/pro-ui'\nimport { DialogTrigger } from 'react-aria-components'\n\nexport function FilterDrawer() {\n  return (\n    <DialogTrigger>\n      <Button variant=\"outline\">Filters</Button>\n      <Drawer title=\"Filter Options\" placement=\"right\">\n        {/* filter form content */}\n      </Drawer>\n    </DialogTrigger>\n  )\n}"
+      "example": "import { Drawer, Button } from '@dangbt/pro-ui'\nimport { DialogTrigger } from 'react-aria-components'\n\nexport function FilterDrawer() {\n  return (\n    <DialogTrigger>\n      <Button variant=\"secondary\">Filters</Button>\n      <Drawer title=\"Filter Options\" placement=\"right\">\n        {/* filter form content */}\n      </Drawer>\n    </DialogTrigger>\n  )\n}"
     },
     {
       "name": "Sheet",
@@ -567,20 +660,26 @@
         }
       ],
       "notes": "Requires react-aria-components >= 1.22.0. Controlled usage: <Sheet isOpen={open} onOpenChange={setOpen} title=\"...\">. For non-swipeable slide-in panels use Drawer.",
-      "example": "import { Sheet, Button } from '@dangbt/pro-ui'\n\n// Bottom sheet with snap points (swipe up to expand, down to dismiss)\nexport function FilterSheet() {\n  return (\n    <Sheet\n      title=\"Filters\"\n      position=\"bottom\"\n      snapPoints={['50%', '100%']}\n      triggerElement={<Button variant=\"outline\">Open filters</Button>}\n      footer={({ close }) => <Button onPress={close}>Apply</Button>}\n    >\n      {/* filter form content */}\n    </Sheet>\n  )\n}\n\n// Drawer swiped from the left\nexport function NavSheet() {\n  return (\n    <Sheet\n      title=\"Menu\"\n      position=\"left\"\n      size=\"sm\"\n      triggerElement={<Button variant=\"ghost\">Menu</Button>}\n    >\n      {/* navigation links */}\n    </Sheet>\n  )\n}"
+      "example": "import { Sheet, Button } from '@dangbt/pro-ui'\n\n// Bottom sheet with snap points (swipe up to expand, down to dismiss)\nexport function FilterSheet() {\n  return (\n    <Sheet\n      title=\"Filters\"\n      position=\"bottom\"\n      snapPoints={['50%', '100%']}\n      triggerElement={<Button variant=\"secondary\">Open filters</Button>}\n      footer={({ close }) => <Button onPress={close}>Apply</Button>}\n    >\n      {/* filter form content */}\n    </Sheet>\n  )\n}\n\n// Drawer swiped from the left\nexport function NavSheet() {\n  return (\n    <Sheet\n      title=\"Menu\"\n      position=\"left\"\n      size=\"sm\"\n      triggerElement={<Button variant=\"ghost\">Menu</Button>}\n    >\n      {/* navigation links */}\n    </Sheet>\n  )\n}"
     },
     {
       "name": "Popover",
       "import": "Popover",
       "package": "@dangbt/pro-ui",
       "category": "overlay",
-      "description": "Floating popover panel anchored to a trigger element. Good for contextual menus and info panels.",
+      "description": "Floating popover panel anchored to a trigger element. Renders its own DialogTrigger — pass the trigger via triggerElement. Good for contextual menus and info panels.",
       "useCases": [
         "context menu",
         "info popover",
         "floating panel"
       ],
       "props": [
+        {
+          "name": "triggerElement",
+          "type": "ReactNode",
+          "required": true,
+          "description": "Element that opens the popover"
+        },
         {
           "name": "children",
           "type": "ReactNode",
@@ -598,11 +697,11 @@
           "name": "showArrow",
           "type": "boolean",
           "required": false,
-          "default": "true",
+          "default": "false",
           "description": "Show arrow pointing to trigger"
         }
       ],
-      "example": "import { Popover, Button } from '@dangbt/pro-ui'\nimport { DialogTrigger } from 'react-aria-components'\n\nexport function InfoPopover() {\n  return (\n    <DialogTrigger>\n      <Button variant=\"ghost\" size=\"sm\">ⓘ Info</Button>\n      <Popover>\n        <p className=\"text-sm\">This is additional context information.</p>\n      </Popover>\n    </DialogTrigger>\n  )\n}"
+      "example": "import { Popover, Button } from '@dangbt/pro-ui'\n\nexport function InfoPopover() {\n  return (\n    <Popover triggerElement={<Button variant=\"ghost\" size=\"sm\">ⓘ Info</Button>}>\n      <p className=\"text-sm\">This is additional context information.</p>\n    </Popover>\n  )\n}"
     },
     {
       "name": "Toast",
@@ -619,14 +718,14 @@
       "props": [
         {
           "name": "position",
-          "type": "'top-right' | 'top-center' | 'bottom-right' | 'bottom-center'",
+          "type": "'top-left' | 'top-right' | 'top-center' | 'bottom-left' | 'bottom-right' | 'bottom-center'",
           "required": false,
-          "default": "'top-right'",
+          "default": "'bottom-right'",
           "description": "Toast position on screen"
         }
       ],
       "notes": "SSR-safe: on the server and the first client render ToastProvider outputs nothing, then mounts its portal after hydration, so SSR frameworks (Next.js, React Router, Hydrogen) hydrate without a mismatch (no React error #418/#423). Toasts fired before the provider mounts are queued and shown once it mounts. No app-side mount-gating wrapper is needed.",
-      "example": "// 1. Mount provider once (e.g. in App.tsx)\nimport { ToastProvider, toast } from '@dangbt/pro-ui'\n\nexport function App() {\n  return (\n    <>\n      <ToastProvider />\n      {/* rest of app */}\n    </>\n  )\n}\n\n// 2. Call from anywhere\ntoast.success('User created successfully!')\ntoast.error('Something went wrong.')\ntoast.warning('Please review your input.')\ntoast.info('New version available.')\n\n// With options:\ntoast.success('Saved!', { duration: 5000, persistent: false })"
+      "example": "// 1. Mount provider once (e.g. in App.tsx)\nimport { ToastProvider, toast } from '@dangbt/pro-ui'\n\nexport function App() {\n  return (\n    <>\n      <ToastProvider />\n      {/* rest of app */}\n    </>\n  )\n}\n\n// 2. Call from anywhere\ntoast.success('User created successfully!')\ntoast.error('Something went wrong.')\ntoast.warning('Please review your input.')\ntoast.info('New version available.')\n\n// With options:\ntoast.success('Saved!', { duration: 5000 })"
     },
     {
       "name": "ThemeProvider",
@@ -680,13 +779,13 @@
       "props": [
         {
           "name": "title",
-          "type": "string",
+          "type": "ReactNode",
           "required": true,
           "description": "Metric label"
         },
         {
           "name": "value",
-          "type": "number | string",
+          "type": "ReactNode",
           "required": true,
           "description": "The metric value"
         },
@@ -704,21 +803,15 @@
         },
         {
           "name": "trend",
-          "type": "'up' | 'down' | 'neutral'",
+          "type": "{ value: ReactNode; direction?: \"up\" | \"down\" | \"neutral\" }",
           "required": false,
-          "description": "Trend direction indicator"
-        },
-        {
-          "name": "trendValue",
-          "type": "string",
-          "required": false,
-          "description": "Trend percentage or delta text (e.g. \"+12%\")"
+          "description": "Trend badge next to the value, e.g. { value: \"+12%\", direction: \"up\" }"
         },
         {
           "name": "formatter",
-          "type": "(value: number | string) => ReactNode",
+          "type": "(val: number) => ReactNode",
           "required": false,
-          "description": "Custom value formatter"
+          "description": "Formats numeric values"
         },
         {
           "name": "size",
@@ -728,7 +821,7 @@
           "description": "Display size"
         }
       ],
-      "example": "import { Statistic } from '@dangbt/pro-ui'\nimport { DollarSign } from 'lucide-react'\n\nexport function DashboardStats() {\n  return (\n    <div className=\"grid grid-cols-3 gap-4\">\n      <Statistic\n        title=\"Total Revenue\"\n        value={125430}\n        prefix={<DollarSign size={16} />}\n        trend=\"up\"\n        trendValue=\"+12.5%\"\n        formatter={(v) => Number(v).toLocaleString()}\n      />\n      <Statistic title=\"Active Users\" value={2847} trend=\"up\" trendValue=\"+8%\" />\n      <Statistic title=\"Churn Rate\" value=\"3.2%\" trend=\"down\" trendValue=\"-0.5%\" />\n    </div>\n  )\n}"
+      "example": "import { Statistic } from '@dangbt/pro-ui'\nimport { DollarSign } from 'lucide-react'\n\nexport function DashboardStats() {\n  return (\n    <div className=\"grid grid-cols-3 gap-4\">\n      <Statistic\n        title=\"Total Revenue\"\n        value={125430}\n        prefix={<DollarSign size={16} />}\n        trend={{ value: '+12.5%', direction: 'up' }}\n        formatter={(v) => v.toLocaleString()}\n      />\n      <Statistic title=\"Active Users\" value={2847} trend={{ value: '+8%', direction: 'up' }} />\n      <Statistic title=\"Churn Rate\" value=\"3.2%\" trend={{ value: '-0.5%', direction: 'down' }} />\n    </div>\n  )\n}"
     },
     {
       "name": "Steps",
@@ -752,7 +845,8 @@
         {
           "name": "current",
           "type": "number",
-          "required": true,
+          "required": false,
+          "default": "0",
           "description": "Zero-based index of the current step"
         },
         {
@@ -763,20 +857,203 @@
           "description": "Layout direction"
         },
         {
+          "name": "size",
+          "type": "'sm' | 'md'",
+          "required": false,
+          "default": "'md'",
+          "description": "Size preset"
+        },
+        {
           "name": "onChange",
           "type": "(index: number) => void",
           "required": false,
-          "description": "Called when a step is clicked (makes steps clickable)"
+          "description": "Called when a finished step is clicked (makes finished steps clickable)"
         }
       ],
       "example": "import { Steps } from '@dangbt/pro-ui'\nimport { useState } from 'react'\n\nexport function OnboardingWizard() {\n  const [step, setStep] = useState(0)\n\n  return (\n    <Steps\n      current={step}\n      onChange={setStep}\n      items={[\n        { title: 'Account', description: 'Create your account' },\n        { title: 'Profile', description: 'Set up your profile' },\n        { title: 'Done', description: 'All set!' },\n      ]}\n    />\n  )\n}"
+    },
+    {
+      "name": "ProgressList",
+      "import": "ProgressList",
+      "package": "@dangbt/pro-ui",
+      "category": "display",
+      "description": "Non-interactive multi-step progress indicator. Wraps React Aria ProgressList (react-aria-components >= 1.23). Steps before selectedKey are completed, the step at selectedKey is current, the rest are upcoming. Announces each step state to screen readers.",
+      "useCases": [
+        "checkout progress",
+        "order tracking",
+        "onboarding progress",
+        "process status display"
+      ],
+      "props": [
+        {
+          "name": "items",
+          "type": "ProgressListItemDef[]",
+          "required": true,
+          "description": "Step definitions ({ id, title, description? })"
+        },
+        {
+          "name": "selectedKey",
+          "type": "Key",
+          "required": true,
+          "description": "id of the current step (controlled)"
+        },
+        {
+          "name": "direction",
+          "type": "'horizontal' | 'vertical'",
+          "required": false,
+          "default": "'horizontal'",
+          "description": "Layout direction"
+        },
+        {
+          "name": "size",
+          "type": "'sm' | 'md'",
+          "required": false,
+          "default": "'md'",
+          "description": "Size preset"
+        },
+        {
+          "name": "aria-label",
+          "type": "string",
+          "required": false,
+          "description": "Accessible name for the process, e.g. \"Checkout\""
+        },
+        {
+          "name": "className",
+          "type": "string",
+          "required": false,
+          "description": "Extra classes for the list"
+        }
+      ],
+      "notes": "Display-only — use Wizard when steps need to be interactive. selectedKey is required and controlled (no defaultSelectedKey).",
+      "example": "import { ProgressList } from '@dangbt/pro-ui'\n\nexport function CheckoutProgress({ step }: { step: string }) {\n  return (\n    <ProgressList\n      aria-label=\"Checkout\"\n      selectedKey={step}\n      items={[\n        { id: 'cart', title: 'Cart', description: 'Your items' },\n        { id: 'shipping', title: 'Shipping', description: 'Delivery address' },\n        { id: 'payment', title: 'Payment', description: 'Card details' },\n        { id: 'review', title: 'Review', description: 'Confirm order' },\n      ]}\n    />\n  )\n}"
+    },
+    {
+      "name": "Wizard",
+      "import": "Wizard",
+      "package": "@dangbt/pro-ui",
+      "category": "display",
+      "description": "Interactive multi-step process. Wraps React Aria Wizard (react-aria-components >= 1.23). Built-in Back / Next / Finish buttons, completed-step tracking, and keyboard navigation between reached steps.",
+      "useCases": [
+        "sign-up flow",
+        "multi-step form",
+        "checkout wizard",
+        "setup wizard"
+      ],
+      "props": [
+        {
+          "name": "items",
+          "type": "WizardItem[]",
+          "required": true,
+          "description": "Step definitions ({ id, title, description?, content, disabled? })"
+        },
+        {
+          "name": "stepListLabel",
+          "type": "string",
+          "required": false,
+          "default": "'Steps'",
+          "description": "Accessible name for the step list"
+        },
+        {
+          "name": "showButtons",
+          "type": "boolean",
+          "required": false,
+          "default": "true",
+          "description": "Show the built-in Back / Next / Finish buttons"
+        },
+        {
+          "name": "previousLabel",
+          "type": "ReactNode",
+          "required": false,
+          "default": "'Back'",
+          "description": "Label of the Back button"
+        },
+        {
+          "name": "nextLabel",
+          "type": "ReactNode",
+          "required": false,
+          "default": "'Next'",
+          "description": "Label of the Next button"
+        },
+        {
+          "name": "finishLabel",
+          "type": "ReactNode",
+          "required": false,
+          "default": "'Finish'",
+          "description": "Label of the Finish button on the last step"
+        },
+        {
+          "name": "onComplete",
+          "type": "() => void",
+          "required": false,
+          "description": "Called when Finish is pressed on the last step"
+        },
+        {
+          "name": "selectedKey",
+          "type": "Key",
+          "required": false,
+          "description": "Current step (controlled)"
+        },
+        {
+          "name": "defaultSelectedKey",
+          "type": "Key",
+          "required": false,
+          "description": "Initially selected step (uncontrolled)"
+        },
+        {
+          "name": "onSelectionChange",
+          "type": "(key: Key) => void",
+          "required": false,
+          "description": "Called when the current step changes"
+        },
+        {
+          "name": "completedKeys",
+          "type": "Iterable<Key>",
+          "required": false,
+          "description": "Keys of completed steps (default: steps before the current one)"
+        },
+        {
+          "name": "allowsSelectingIncompleteSteps",
+          "type": "boolean",
+          "required": false,
+          "default": "false",
+          "description": "Allow navigating to any non-disabled step"
+        },
+        {
+          "name": "disabledKeys",
+          "type": "Iterable<Key>",
+          "required": false,
+          "description": "Keys of steps that cannot be selected"
+        },
+        {
+          "name": "orientation",
+          "type": "'horizontal' | 'vertical'",
+          "required": false,
+          "default": "'horizontal'",
+          "description": "Layout direction"
+        },
+        {
+          "name": "isDisabled",
+          "type": "boolean",
+          "required": false,
+          "description": "Disable the step list and the built-in buttons"
+        },
+        {
+          "name": "shouldForceMount",
+          "type": "boolean",
+          "required": false,
+          "default": "false",
+          "description": "Keep all panels mounted so uncontrolled fields keep their values between steps (otherwise only the current panel is mounted)"
+        }
+      ],
+      "notes": "Use Wizard when steps need to be interactive; use ProgressList for display-only progress. Set showButtons={false} to render your own buttons — buttons with slot=\"previous\" / slot=\"next\" anywhere inside the wizard move between steps and are disabled automatically.",
+      "example": "import { Wizard } from '@dangbt/pro-ui'\n\nexport function SignUpWizard() {\n  return (\n    <Wizard\n      stepListLabel=\"Sign up\"\n      items={[\n        { id: 'account', title: 'Account', content: <AccountForm /> },\n        { id: 'profile', title: 'Profile', content: <ProfileForm /> },\n        { id: 'confirm', title: 'Confirm', content: <Summary /> },\n      ]}\n      onComplete={() => createAccount()}\n    />\n  )\n}"
     },
     {
       "name": "Empty",
       "import": "Empty",
       "package": "@dangbt/pro-ui",
       "category": "display",
-      "description": "Empty state placeholder with optional custom image, title, description, and action button.",
+      "description": "Empty state placeholder with optional custom image, description, and action button.",
       "useCases": [
         "empty state",
         "no data placeholder",
@@ -784,39 +1061,33 @@
       ],
       "props": [
         {
-          "name": "title",
-          "type": "string",
+          "name": "description",
+          "type": "ReactNode",
           "required": false,
           "default": "'No data'",
-          "description": "Empty state headline"
-        },
-        {
-          "name": "description",
-          "type": "string",
-          "required": false,
-          "description": "Supporting text"
+          "description": "Primary text"
         },
         {
           "name": "image",
           "type": "ReactNode",
           "required": false,
-          "description": "Custom illustration or icon"
+          "description": "Custom illustration or icon (defaults to an inbox icon)"
         },
         {
-          "name": "action",
+          "name": "children",
           "type": "ReactNode",
           "required": false,
-          "description": "CTA button or link"
+          "description": "Extra content below the description (e.g. an action button)"
         }
       ],
-      "example": "import { Empty, Button } from '@dangbt/pro-ui'\n\nexport function EmptyUsers() {\n  return (\n    <Empty\n      title=\"No users yet\"\n      description=\"Add your first user to get started.\"\n      action={<Button variant=\"solid\" onPress={() => {}}>Add User</Button>}\n    />\n  )\n}"
+      "example": "import { Empty, Button } from '@dangbt/pro-ui'\n\nexport function EmptyUsers() {\n  return (\n    <Empty description=\"No users yet. Add your first user to get started.\">\n      <Button variant=\"primary\" onPress={() => {}}>Add User</Button>\n    </Empty>\n  )\n}"
     },
     {
       "name": "Button",
       "import": "Button",
       "package": "@dangbt/pro-ui",
       "category": "form",
-      "description": "Accessible button with variants (solid, outline, ghost, danger), sizes, loading state, and icon support. Built on React Aria.",
+      "description": "Accessible button with variants (primary, secondary, ghost, danger), sizes, loading state, and icon support. Built on React Aria.",
       "useCases": [
         "primary action",
         "secondary action",
@@ -872,7 +1143,7 @@
       "import": "Input",
       "package": "@dangbt/pro-ui",
       "category": "form",
-      "description": "Text input field with label, description, error message, prefix/suffix icons. Built on React Aria.",
+      "description": "Text input field with label, description, and error message. Built on React Aria.",
       "useCases": [
         "text input",
         "search field",
@@ -888,10 +1159,10 @@
         },
         {
           "name": "type",
-          "type": "string",
+          "type": "'text' | 'email' | 'password' | 'url' | 'tel' | 'search' | 'datetime-local'",
           "required": false,
           "default": "'text'",
-          "description": "HTML input type (text, email, password, etc.)"
+          "description": "HTML input type"
         },
         {
           "name": "placeholder",
@@ -907,21 +1178,9 @@
         },
         {
           "name": "errorMessage",
-          "type": "string",
+          "type": "ReactNode",
           "required": false,
           "description": "Error text (also sets invalid state)"
-        },
-        {
-          "name": "prefix",
-          "type": "ReactNode",
-          "required": false,
-          "description": "Icon or text before input"
-        },
-        {
-          "name": "suffix",
-          "type": "ReactNode",
-          "required": false,
-          "description": "Icon or text after input"
         },
         {
           "name": "isDisabled",
@@ -937,14 +1196,14 @@
           "description": "Input size"
         }
       ],
-      "example": "import { Input } from '@dangbt/pro-ui'\nimport { Search, Mail } from 'lucide-react'\n\n<Input label=\"Email\" type=\"email\" placeholder=\"you@example.com\" prefix={<Mail size={14} />} />\n<Input label=\"Search\" placeholder=\"Search...\" prefix={<Search size={14} />} />\n<Input label=\"Name\" errorMessage=\"Name is required\" />"
+      "example": "import { Input } from '@dangbt/pro-ui'\n\n<Input label=\"Email\" type=\"email\" placeholder=\"you@example.com\" />\n<Input label=\"Search\" type=\"search\" placeholder=\"Search...\" />\n<Input label=\"Name\" errorMessage=\"Name is required\" />"
     },
     {
       "name": "Select",
       "import": "Select",
       "package": "@dangbt/pro-ui",
       "category": "form",
-      "description": "Accessible dropdown select with keyboard navigation, search, and custom option rendering.",
+      "description": "Accessible dropdown select with keyboard navigation. Built on React Aria.",
       "useCases": [
         "dropdown selection",
         "enum picker",
@@ -970,10 +1229,28 @@
           "description": "Options list"
         },
         {
-          "name": "errorMessage",
+          "name": "selectedKey",
           "type": "string",
           "required": false,
-          "description": "Error state text"
+          "description": "Controlled selected value"
+        },
+        {
+          "name": "defaultSelectedKey",
+          "type": "string",
+          "required": false,
+          "description": "Uncontrolled default value"
+        },
+        {
+          "name": "onSelectionChange",
+          "type": "(key: Key) => void",
+          "required": false,
+          "description": "Called on selection"
+        },
+        {
+          "name": "isInvalid",
+          "type": "boolean",
+          "required": false,
+          "description": "Show the invalid (danger) border"
         },
         {
           "name": "isDisabled",
@@ -998,11 +1275,18 @@
       ],
       "props": [
         {
-          "name": "variant",
+          "name": "color",
           "type": "'default' | 'primary' | 'success' | 'warning' | 'danger' | 'info'",
           "required": false,
           "default": "'default'",
           "description": "Color variant"
+        },
+        {
+          "name": "size",
+          "type": "'sm' | 'md' | 'lg'",
+          "required": false,
+          "default": "'md'",
+          "description": "Badge size"
         },
         {
           "name": "children",
@@ -1011,14 +1295,14 @@
           "description": "Badge content"
         }
       ],
-      "example": "import { Badge } from '@dangbt/pro-ui'\n\n<Badge variant=\"success\">Active</Badge>\n<Badge variant=\"danger\">Inactive</Badge>\n<Badge variant=\"warning\">Pending</Badge>\n<Badge variant=\"info\">Draft</Badge>"
+      "example": "import { Badge } from '@dangbt/pro-ui'\n\n<Badge color=\"success\">Active</Badge>\n<Badge color=\"danger\">Inactive</Badge>\n<Badge color=\"warning\">Pending</Badge>\n<Badge color=\"info\">Draft</Badge>"
     },
     {
       "name": "Card",
       "import": "Card",
       "package": "@dangbt/pro-ui",
       "category": "display",
-      "description": "Container card with optional header, footer, padding, and shadow.",
+      "description": "Container card with optional title, extra actions, footer, padding, and shadow.",
       "useCases": [
         "content card",
         "info panel",
@@ -1027,10 +1311,16 @@
       ],
       "props": [
         {
-          "name": "header",
+          "name": "title",
           "type": "ReactNode",
           "required": false,
-          "description": "Card header content"
+          "description": "Card header title"
+        },
+        {
+          "name": "extra",
+          "type": "ReactNode",
+          "required": false,
+          "description": "Header actions, right-aligned"
         },
         {
           "name": "footer",
@@ -1039,10 +1329,18 @@
           "description": "Card footer content"
         },
         {
-          "name": "noPadding",
+          "name": "padding",
           "type": "boolean",
           "required": false,
-          "description": "Remove default padding"
+          "default": "true",
+          "description": "Apply default body padding"
+        },
+        {
+          "name": "shadow",
+          "type": "boolean",
+          "required": false,
+          "default": "false",
+          "description": "Add a subtle shadow"
         },
         {
           "name": "children",
@@ -1051,7 +1349,7 @@
           "description": "Card body content"
         }
       ],
-      "example": "import { Card } from '@dangbt/pro-ui'\n\n<Card header={<h3 className=\"font-semibold\">Account Settings</h3>}>\n  <p>Manage your account preferences here.</p>\n</Card>"
+      "example": "import { Card } from '@dangbt/pro-ui'\n\n<Card title=\"Account Settings\" extra={<Button variant=\"ghost\" size=\"sm\">Edit</Button>}>\n  <p>Manage your account preferences here.</p>\n</Card>"
     },
     {
       "name": "Menu",
@@ -1109,10 +1407,10 @@
     },
     {
       "name": "Tabs",
-      "import": "Tabs, TabList, Tab, TabPanel",
+      "import": "Tabs",
       "package": "@dangbt/pro-ui",
       "category": "display",
-      "description": "Accessible tab navigation with keyboard support.",
+      "description": "Accessible tab navigation with keyboard support. Built on React Aria.",
       "useCases": [
         "tab navigation",
         "content switcher",
@@ -1120,10 +1418,22 @@
       ],
       "props": [
         {
+          "name": "items",
+          "type": "TabItem[]",
+          "required": true,
+          "description": "Tab definitions ({ id, label, content, disabled? })"
+        },
+        {
           "name": "defaultSelectedKey",
           "type": "string",
           "required": false,
-          "description": "Default selected tab key"
+          "description": "Default selected tab key (uncontrolled)"
+        },
+        {
+          "name": "selectedKey",
+          "type": "string",
+          "required": false,
+          "description": "Controlled selected key"
         },
         {
           "name": "onSelectionChange",
@@ -1132,7 +1442,7 @@
           "description": "Called on tab change"
         }
       ],
-      "example": "import { Tabs, TabList, Tab, TabPanel } from '@dangbt/pro-ui'\n\n<Tabs defaultSelectedKey=\"overview\">\n  <TabList>\n    <Tab id=\"overview\">Overview</Tab>\n    <Tab id=\"activity\">Activity</Tab>\n    <Tab id=\"settings\">Settings</Tab>\n  </TabList>\n  <TabPanel id=\"overview\">Overview content</TabPanel>\n  <TabPanel id=\"activity\">Activity content</TabPanel>\n  <TabPanel id=\"settings\">Settings content</TabPanel>\n</Tabs>"
+      "example": "import { Tabs } from '@dangbt/pro-ui'\n\n<Tabs\n  defaultSelectedKey=\"overview\"\n  items={[\n    { id: 'overview', label: 'Overview', content: 'Overview content' },\n    { id: 'activity', label: 'Activity', content: 'Activity content' },\n    { id: 'settings', label: 'Settings', content: 'Settings content' },\n  ]}\n/>"
     },
     {
       "name": "Alert",
@@ -1167,13 +1477,21 @@
           "description": "Alert body text"
         },
         {
-          "name": "onDismiss",
-          "type": "() => void",
+          "name": "closable",
+          "type": "boolean",
           "required": false,
-          "description": "If provided, shows a dismiss button"
+          "default": "false",
+          "description": "Show a dismiss button"
+        },
+        {
+          "name": "icon",
+          "type": "boolean",
+          "required": false,
+          "default": "true",
+          "description": "Show the severity icon"
         }
       ],
-      "example": "import { Alert } from '@dangbt/pro-ui'\n\n<Alert variant=\"warning\" title=\"Heads up\">\n  Your trial expires in 3 days. Upgrade to keep access.\n</Alert>\n<Alert variant=\"danger\" onDismiss={() => setError(null)}>\n  Failed to save changes. Please try again.\n</Alert>"
+      "example": "import { Alert } from '@dangbt/pro-ui'\n\n<Alert variant=\"warning\" title=\"Heads up\">\n  Your trial expires in 3 days. Upgrade to keep access.\n</Alert>\n<Alert variant=\"danger\" closable>\n  Failed to save changes. Please try again.\n</Alert>"
     },
     {
       "name": "Avatar",
@@ -1201,13 +1519,26 @@
         },
         {
           "name": "size",
-          "type": "'sm' | 'md' | 'lg' | 'xl'",
+          "type": "'xs' | 'sm' | 'md' | 'lg' | 'xl'",
           "required": false,
           "default": "'md'",
           "description": "Avatar size"
+        },
+        {
+          "name": "avatars",
+          "type": "AvatarProps[]",
+          "required": false,
+          "description": "AvatarGroup only — avatar definitions ({ src?, name?, size? })"
+        },
+        {
+          "name": "max",
+          "type": "number",
+          "required": false,
+          "description": "AvatarGroup only — max avatars before the overflow indicator"
         }
       ],
-      "example": "import { Avatar, AvatarGroup } from '@dangbt/pro-ui'\n\n<Avatar src=\"/avatar.jpg\" name=\"John Doe\" size=\"md\" />\n<Avatar name=\"Jane Smith\" size=\"lg\" /> {/* initials fallback */}\n\n<AvatarGroup max={3}>\n  <Avatar name=\"Alice\" />\n  <Avatar name=\"Bob\" />\n  <Avatar name=\"Charlie\" />\n  <Avatar name=\"Diana\" />\n</AvatarGroup>"
+      "notes": "AvatarGroup takes an avatars array prop — not children.",
+      "example": "import { Avatar, AvatarGroup } from '@dangbt/pro-ui'\n\n<Avatar src=\"/avatar.jpg\" name=\"John Doe\" size=\"md\" />\n<Avatar name=\"Jane Smith\" size=\"lg\" /> {/* initials fallback */}\n\n<AvatarGroup\n  max={3}\n  avatars={[\n    { name: 'Alice' },\n    { name: 'Bob' },\n    { name: 'Charlie' },\n    { name: 'Diana' },\n  ]}\n/>"
     },
     {
       "name": "Tooltip",
@@ -1233,6 +1564,13 @@
           "required": false,
           "default": "'top'",
           "description": "Tooltip placement"
+        },
+        {
+          "name": "delay",
+          "type": "number",
+          "required": false,
+          "default": "400",
+          "description": "Delay in ms before the tooltip opens"
         },
         {
           "name": "children",
@@ -1330,13 +1668,26 @@
       "props": [
         {
           "name": "size",
-          "type": "'sm' | 'md' | 'lg'",
+          "type": "'xs' | 'sm' | 'md' | 'lg'",
           "required": false,
           "default": "'md'",
           "description": "Spinner size"
+        },
+        {
+          "name": "variant",
+          "type": "'primary' | 'white' | 'gray'",
+          "required": false,
+          "default": "'primary'",
+          "description": "Spinner color"
+        },
+        {
+          "name": "label",
+          "type": "string",
+          "required": false,
+          "description": "Accessible label / visible text next to the spinner"
         }
       ],
-      "example": "import { Spinner } from '@dangbt/pro-ui'\n\n{isLoading && <Spinner size=\"sm\" />}"
+      "example": "import { Spinner } from '@dangbt/pro-ui'\n\n{isLoading && <Spinner size=\"sm\" />}\n<Spinner label=\"Loading data...\" />"
     },
     {
       "name": "Skeleton",
@@ -1357,11 +1708,18 @@
           "description": "Custom classes for size/shape (e.g. w-full h-4 rounded)"
         },
         {
-          "name": "count",
+          "name": "variant",
+          "type": "'text' | 'rect' | 'circle'",
+          "required": false,
+          "default": "'rect'",
+          "description": "Shape preset"
+        },
+        {
+          "name": "lines",
           "type": "number",
           "required": false,
           "default": "1",
-          "description": "Number of skeleton lines to render"
+          "description": "Number of skeleton lines to render (text variant)"
         }
       ],
       "example": "import { Skeleton } from '@dangbt/pro-ui'\n\n{isLoading ? (\n  <div className=\"space-y-2\">\n    <Skeleton className=\"h-4 w-3/4 rounded\" />\n    <Skeleton className=\"h-4 w-full rounded\" />\n    <Skeleton className=\"h-4 w-1/2 rounded\" />\n  </div>\n) : <ActualContent />}"
@@ -2371,7 +2729,7 @@
           "description": "Trigger element (typically a Button)"
         }
       ],
-      "example": "import { FileTrigger, Button } from '@dangbt/pro-ui'\n\n<FileTrigger\n  acceptedFileTypes={['image/*']}\n  allowsMultiple={false}\n  onSelect={(files) => files && handleUpload(files[0])}\n>\n  <Button variant=\"outline\">Upload Image</Button>\n</FileTrigger>"
+      "example": "import { FileTrigger, Button } from '@dangbt/pro-ui'\n\n<FileTrigger\n  acceptedFileTypes={['image/*']}\n  allowsMultiple={false}\n  onSelect={(files) => files && handleUpload(files[0])}\n>\n  <Button variant=\"secondary\">Upload Image</Button>\n</FileTrigger>"
     },
     {
       "name": "DropZone",
@@ -2432,7 +2790,7 @@
       "import": "ColorPicker, ColorSwatch, ColorSwatchPicker, ColorField, ColorArea, ColorWheel, ColorSlider",
       "package": "@dangbt/pro-ui",
       "category": "form",
-      "description": "Full-featured color picker with color wheel, area, field, and swatch picker. Compose as needed.",
+      "description": "Full-featured color picker with color area, sliders, hex field, and preset swatches. Renders its own trigger button and popover.",
       "useCases": [
         "color picker",
         "color selector",
@@ -2459,14 +2817,20 @@
           "description": "Called when color changes"
         },
         {
-          "name": "children",
-          "type": "ReactNode",
-          "required": true,
-          "description": "Trigger element (e.g. ColorSwatch)"
+          "name": "label",
+          "type": "string",
+          "required": false,
+          "description": "Label above the trigger button"
+        },
+        {
+          "name": "presetColors",
+          "type": "string[]",
+          "required": false,
+          "description": "Preset swatches shown inside the popover"
         }
       ],
-      "notes": "ColorPicker is a dialog trigger — wrap ColorArea/ColorWheel inside its popover. ColorSwatchPicker renders a grid of preset colors.",
-      "example": "import { ColorPicker, ColorSwatch, ColorSwatchPicker, ColorField } from '@dangbt/pro-ui'\nimport { DialogTrigger } from 'react-aria-components'\n\n<ColorPicker defaultValue=\"#0ea5e9\">\n  <ColorSwatch size=\"md\" />\n</ColorPicker>\n\n// Swatch picker with presets:\n<ColorSwatchPicker\n  defaultValue=\"#ef4444\"\n  onChange={(color) => console.log(color.toString('hex'))}\n>\n  {['#ef4444','#f97316','#eab308','#22c55e','#3b82f6','#8b5cf6'].map(c => (\n    <ColorSwatch key={c} color={c} />\n  ))}\n</ColorSwatchPicker>"
+      "notes": "ColorPicker renders its own trigger button + popover — it takes no children. ColorSwatchPicker takes a colors: string[] prop (not children).",
+      "example": "import { ColorPicker, ColorSwatchPicker } from '@dangbt/pro-ui'\n\n<ColorPicker\n  label=\"Brand color\"\n  defaultValue=\"#0ea5e9\"\n  presetColors={['#ef4444', '#f97316', '#eab308', '#22c55e', '#3b82f6', '#8b5cf6']}\n/>\n\n// Standalone swatch grid:\n<ColorSwatchPicker\n  colors={['#ef4444', '#f97316', '#eab308', '#22c55e', '#3b82f6', '#8b5cf6']}\n  defaultValue=\"#ef4444\"\n  onChange={(color) => console.log(color.toString('hex'))}\n/>"
     },
     {
       "name": "ProgressBar",

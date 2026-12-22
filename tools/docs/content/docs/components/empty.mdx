@@ -1,6 +1,6 @@
 ---
 title: Empty
-description: Empty state placeholder with optional custom image, title, description, and action button.
+description: Empty state placeholder with optional custom image, description, and action button.
 ---
 
 ## Import
@@ -13,23 +13,25 @@ import { Empty, Button } from '@dangbt/pro-ui'
 
 ```tsx
 <Empty
-  title="No users yet"
-  description="Add your first user to get started."
-  action={<Button variant="solid" onPress={() => setAddOpen(true)}>Add User</Button>}
-/>
+  description="No users yet. Add your first user to get started."
+>
+  <Button variant="primary" onPress={() => setAddOpen(true)}>Add User</Button>
+</Empty>
 ```
 
-## Minimal (just title)
+## Minimal
 
 ```tsx
-<Empty title="No results found" />
+<Empty />
 ```
+
+Renders the default inbox icon with "No data".
 
 ## Props
 
 | Prop | Type | Default | Description |
 |---|---|---|---|
-| `title` | `string` | `'No data'` | Empty state headline |
-| `description` | `string` | — | Supporting text |
-| `image` | `ReactNode` | — | Custom illustration or icon |
-| `action` | `ReactNode` | — | CTA button or link |
+| `description` | `ReactNode` | `'No data'` | Primary text |
+| `image` | `ReactNode` | inbox icon | Custom illustration or icon |
+| `children` | `ReactNode` | — | Extra content below the description (e.g. an action button) |
+| `className` | `string` | — | Extra classes |

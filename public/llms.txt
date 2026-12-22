@@ -32,6 +32,8 @@ npm install @dangbt/pro-ui
 - Alert: Inline alert (info/success/warning/danger variants).
 - Statistic: KPI metric card with value, prefix, suffix, trend indicator (up/down/neutral).
 - Steps: Multi-step progress indicator. Horizontal or vertical.
+- ProgressList: Non-interactive multi-step progress indicator (RAC >=1.23). Controlled selectedKey; steps before it are completed. Use for checkout/order progress.
+- Wizard: Interactive multi-step process (RAC >=1.23). items array with content per step; built-in Back/Next/Finish buttons, onComplete, completedKeys. Use when steps need to be interactive.
 - Empty: Empty state placeholder with optional image, title, description, action.
 - Badge: Status label (default/primary/success/warning/danger/info).
 - Card: Container with optional header and footer.
@@ -56,7 +58,8 @@ npm install @dangbt/pro-ui
 
 ```tsx
 import { ThemeProvider, ToastProvider } from '@dangbt/pro-ui'
-import '@dangbt/pro-ui/style'
+import '@dangbt/pro-ui/tailwind.css'
+import '@dangbt/pro-ui/theme.css'
 
 // Wrap app root:
 <ThemeProvider defaultTheme="system">

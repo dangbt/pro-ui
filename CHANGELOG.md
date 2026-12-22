@@ -1,5 +1,15 @@
 # Changelog
 
+## 1.17.0
+
+- feat(progress-list): new `ProgressList` component wrapping React Aria 1.23 `ProgressList` — non-interactive multi-step progress indicator (horizontal/vertical, size sm/md). Controlled `selectedKey`; steps before it are completed, the current step is marked `aria-current="step"`, and each step state is announced to screen readers.
+- feat(wizard): new `Wizard` component wrapping React Aria 1.23 `Wizard` — interactive multi-step process with an `items` array API, built-in Back / Next / Finish buttons (`slot="previous"` / `slot="next"`), `onComplete`, `completedKeys`, `allowsSelectingIncompleteSteps`, `shouldForceMount` (keep field values between steps), horizontal/vertical orientation, and keyboard navigation between reached steps.
+- fix(steps): vertical layout — the connector rendered as a horizontal bar beside the circle instead of a vertical line below it. The circle + connector now live in a dedicated column.
+- **peer**: `react-aria-components` raised to `>=1.23.0` (required by `ProgressList` and `Wizard`).
+- docs: fixed ~20 outdated component pages (Button variants, Tabs/RadioGroup APIs, ProForm `onFinish`, Layout compound API, Statistic `trend`, Select/ComboBox `selectedKey`, Popover `triggerElement`, Badge `color`, Alert `closable`, Card `title`/`extra`, Empty, AvatarGroup `avatars`, Toast position, ProTable `QueryParams`/`ProColumnType`, Drawer sizes, theming tokens) and the `@dangbt/pro-ui/styles` import (now `tailwind.css` + `theme.css`).
+- docs(ai-dx): `ProgressList` and `Wizard` added to MCP components data, `llms.txt`, `llms-full.txt`, `registry.json`; MCP data corrected for Layout, Modal, Popover, Toast, Statistic, Steps, Empty, Button, Input, Select, Badge, Card, Tabs, Alert, Avatar, Tooltip, Spinner, Skeleton, ColorPicker.
+- fix(cli): `create-pro-ui-app` templates now set up Tailwind v4 (`tailwindcss` + `@tailwindcss/vite`, `src/index.css` importing `@dangbt/pro-ui/tailwind.css` + `theme.css`) instead of the nonexistent `@dangbt/pro-ui/style` import, declare `lucide-react` / `react-router-dom`, bump `react-aria-components` to `^1.23.0`, and use the real Button / Badge / Alert APIs.
+
 ## 1.16.1
 
 - fix(select, combo-box): the popover now scrolls itself (`maxHeight={240}` + `overflow-auto`) instead of an inner `max-h-60` list clipped by an `overflow-hidden` popover. Near the bottom of the viewport react-aria shrinks the popover to the space left; the options below the cut were hidden and unreachable (e.g. the page-size Select of a cursor pager at the end of a list).

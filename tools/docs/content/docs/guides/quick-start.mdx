@@ -32,7 +32,8 @@ npm install @dangbt/pro-ui
 ```css
 /* src/index.css */
 @import "tailwindcss";
-@import "@dangbt/pro-ui/styles";
+@import "@dangbt/pro-ui/tailwind.css";
+@import "@dangbt/pro-ui/theme.css";
 ```
 
 **3. Wrap your app**
@@ -76,11 +77,12 @@ pro-ui ships with full TypeScript types. No extra `@types` packages needed.
 Key generic types:
 
 ```tsx
-import type { ProColumnType, ProFormField } from '@dangbt/pro-ui'
+import type { ProColumnType } from '@dangbt/pro-ui'
 
 const columns: ProColumnType<User>[] = [...]
-const fields: ProFormField[] = [...]
 ```
+
+ProForm fields are JSX components (`ProFormInput`, `ProFormSelect`, …) — see the [ProForm reference](/docs/components/pro-form).
 
 ## Next steps
 

@@ -14,7 +14,7 @@ import { DialogTrigger } from 'react-aria-components'
 
 ```tsx
 <DialogTrigger>
-  <Button variant="outline">Open Filters</Button>
+  <Button variant="secondary">Open Filters</Button>
   <Drawer title="Filter Options" placement="right">
     {/* filter form */}
   </Drawer>
@@ -52,7 +52,7 @@ const [open, setOpen] = useState(false)
 | Prop | Type | Default | Description |
 |---|---|---|---|
 | `placement` | `'left' \| 'right' \| 'bottom'` | `'right'` | Slide-in edge |
-| `size` | `'sm' \| 'md' \| 'lg'` | `'md'` | Width (or height for bottom) |
+| `size` | `'sm' \| 'md' \| 'lg' \| 'xl' \| 'full'` | `'md'` | Width (or height for bottom) |
 | `title` | `string` | — | Drawer header title |
 | `withOverlay` | `boolean` | `true` | Show backdrop overlay |
 | `isOpen` | `boolean` | — | Controlled open state |

@@ -1,0 +1,120 @@
+---
+title: Wizard
+description: Interactive multi-step process — Back / Next / Finish buttons, completed-step tracking, keyboard navigation between reached steps. Built on React Aria 1.23 Wizard.
+---
+
+> **Requires `react-aria-components` 1.23+.** `Wizard` wraps the React Aria `Wizard` added in 1.23; since pro-ui 1.17.0 the peer dependency is `react-aria-components >=1.23.0`.
+
+## Import
+
+```tsx
+import { Wizard } from '@dangbt/pro-ui'
+```
+
+## Basic usage
+
+Pass the steps as `items` — each step needs an `id`, a `title` and its panel `content`. The built-in Back / Next buttons are wired automatically; on the last step that isn't disabled, Next becomes a Finish button.
+
+```tsx
+<Wizard
+  stepListLabel="Sign up"
+  items={[
+    { id: 'account', title: 'Account', content: <AccountForm /> },
+    { id: 'profile', title: 'Profile', content: <ProfileForm /> },
+    { id: 'confirm', title: 'Confirm', content: <Summary /> },
+  ]}
+  onComplete={() => createAccount()}
+/>
+```
+
+## Controlled
+
+Use `selectedKey` / `onSelectionChange` to control the current step yourself:
+
+```tsx
+const [step, setStep] = useState('account')
+
+<Wizard
+  items={items}
+  selectedKey={step}
+  onSelectionChange={key => setStep(String(key))}
+  onComplete={handleFinish}
+/>
+```
+
+## Completed steps
+
+By default, steps before the current step are considered completed. Pass `completedKeys` to decide completion yourself — for example once a step's fields are valid, or to restore saved progress:
+
+```tsx
+<Wizard items={items} completedKeys={['account', 'profile']} />
+```
+
+Set `allowsSelectingIncompleteSteps` to let users jump to any step that is not disabled, rather than only the steps up to the last completed one.
+
+## Keeping form values
+
+Only the current step's panel is mounted by default, so uncontrolled fields lose their values when the user moves to another step. Either keep the values in your own state above the wizard, or set `shouldForceMount` to keep every panel mounted (inactive panels are hidden and inert):
+
+```tsx
+<Wizard items={items} shouldForceMount />
+```
+
+## Vertical
+
+```tsx
+<Wizard items={items} orientation="vertical" />
+```
+
+## Custom labels
+
+```tsx
+<Wizard
+  items={items}
+  previousLabel="Quay lại"
+  nextLabel="Tiếp tục"
+  finishLabel="Hoàn tất"
+/>
+```
+
+Set `showButtons={false}` to render your own buttons anywhere inside the wizard — buttons with `slot="previous"` and `slot="next"` move between steps and are disabled automatically when there is no previous or next step.
+
+## Wizard vs ProgressList
+
+Use a `Wizard` if any of the steps need to be interactive. Otherwise, use a `ProgressList` to show the user's progress through steps.
+
+## Accessibility
+
+Provide a `stepListLabel` (or `aria-label` on the step list) that describes the process, such as "Sign up". Each step announces whether it is completed, and the current step is marked with `aria-current="step"`. The step list supports arrow-key navigation between reached steps.
+
+## Props
+
+| Prop | Type | Default | Description |
+|---|---|---|---|
+| `items` | `WizardItem[]` | required | Step definitions |
+| `stepListLabel` | `string` | `'Steps'` | Accessible name for the step list |
+| `showButtons` | `boolean` | `true` | Show the built-in Back / Next / Finish buttons |
+| `previousLabel` | `ReactNode` | `'Back'` | Label of the Back button |
+| `nextLabel` | `ReactNode` | `'Next'` | Label of the Next button |
+| `finishLabel` | `ReactNode` | `'Finish'` | Label of the Finish button on the last step |
+| `onComplete` | `() => void` | — | Called when Finish is pressed on the last step |
+| `selectedKey` | `Key` | — | Current step (controlled) |
+| `defaultSelectedKey` | `Key` | — | Initially selected step (uncontrolled) |
+| `onSelectionChange` | `(key: Key) => void` | — | Called when the current step changes |
+| `completedKeys` | `Iterable<Key>` | — | Keys of completed steps |
+| `allowsSelectingIncompleteSteps` | `boolean` | `false` | Allow navigating to any non-disabled step |
+| `disabledKeys` | `Iterable<Key>` | — | Keys of steps that cannot be selected |
+| `orientation` | `'horizontal' \| 'vertical'` | `'horizontal'` | Layout direction |
+| `isDisabled` | `boolean` | — | Disable the step list and the built-in buttons |
+| `shouldForceMount` | `boolean` | `false` | Keep all panels mounted so fields keep their values between steps |
+| `className` | `string` | — | Extra classes for the root |
+
+### WizardItem
+
+| Field | Type | Description |
+|---|---|---|
+| `id` | `string` | Unique step id |
+| `title` | `ReactNode` | Step label |
+| `description` | `ReactNode` | Optional subtitle |
+| `content` | `ReactNode` | Panel content for the step |
+| `disabled` | `boolean` | Step cannot be selected |

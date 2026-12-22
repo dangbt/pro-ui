@@ -24,7 +24,7 @@ export function LoginPage() {
         <Card>
           <ProForm<LoginValues>
             schema={loginSchema}
-            onSubmit={async ({ email }) => {
+            onFinish={async ({ email }) => {
               await new Promise((r) => setTimeout(r, 800))
               toast.success(`Welcome back, ${email}!`)
               navigate('/dashboard')

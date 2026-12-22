@@ -7,38 +7,39 @@ description: Floating popover panel anchored to a trigger element. Good for cont
 
 ```tsx
 import { Popover, Button } from '@dangbt/pro-ui'
-import { DialogTrigger } from 'react-aria-components'
 ```
 
 ## Basic usage
 
+`Popover` renders its own `DialogTrigger` — pass the trigger element via `triggerElement`:
+
 ```tsx
-<DialogTrigger>
-  <Button variant="ghost" size="sm">ⓘ Info</Button>
-  <Popover>
-    <p className="text-sm">This is additional context information.</p>
-  </Popover>
-</DialogTrigger>
+<Popover triggerElement={<Button variant="ghost" size="sm">ⓘ Info</Button>}>
+  <p className="text-sm">This is additional context information.</p>
+</Popover>
 ```
 
 ## With placement
 
 ```tsx
-<DialogTrigger>
-  <Button>Options</Button>
-  <Popover placement="bottom-end" showArrow={false}>
-    <div className="flex flex-col gap-1 min-w-[160px]">
-      <button className="text-sm text-left px-3 py-2 hover:bg-muted rounded">Edit</button>
-      <button className="text-sm text-left px-3 py-2 hover:bg-muted rounded text-destructive">Delete</button>
-    </div>
-  </Popover>
-</DialogTrigger>
+<Popover
+  triggerElement={<Button>Options</Button>}
+  placement="bottom-end"
+  showArrow
+>
+  <div className="flex flex-col gap-1 min-w-[160px]">
+    <button className="text-sm text-left px-3 py-2 hover:bg-surface-subtle rounded">Edit</button>
+    <button className="text-sm text-left px-3 py-2 hover:bg-surface-subtle rounded text-danger">Delete</button>
+  </div>
+</Popover>
 ```
 
 ## Props
 
 | Prop | Type | Default | Description |
 |---|---|---|---|
+| `triggerElement` | `ReactNode` | required | Element that opens the popover |
+| `children` | `ReactNode` | required | Popover content |
 | `placement` | `Placement` | `'bottom'` | Placement relative to trigger |
-| `showArrow` | `boolean` | `true` | Show arrow pointing to trigger |
-| `children` | `ReactNode` | ✅ | Popover content |
+| `showArrow` | `boolean` | `false` | Show arrow pointing to trigger |
+| `className` | `string` | — | Extra classes for the panel |

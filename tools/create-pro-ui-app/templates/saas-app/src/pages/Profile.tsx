@@ -30,7 +30,7 @@ export function ProfilePage() {
         <ProForm<ProfileValues>
           schema={profileSchema}
           defaultValues={{ name: 'Admin User', email: 'admin@example.com' }}
-          onSubmit={async (values) => {
+          onFinish={async (values) => {
             await new Promise((r) => setTimeout(r, 600))
             console.log('profile updated:', values)
             toast.success('Profile updated successfully!')

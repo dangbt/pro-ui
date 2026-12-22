@@ -26,14 +26,16 @@ import { ComboBox } from '@dangbt/pro-ui'
 
 ## Controlled
 
+`ComboBox` follows the React Aria API — use `selectedKey` / `onSelectionChange`:
+
 ```tsx
-const [value, setValue] = useState('')
+const [framework, setFramework] = useState<string | null>(null)
 
 <ComboBox
-  label="Country"
-  options={countries}
-  value={value}
-  onChange={setValue}
+  label="Framework"
+  options={frameworks}
+  selectedKey={framework}
+  onSelectionChange={(key) => setFramework(key as string | null)}
 />
 ```
 
@@ -41,11 +43,12 @@ const [value, setValue] = useState('')
 
 | Prop | Type | Default | Description |
 |---|---|---|---|
-| `label` | `string` | — | Label |
 | `options` | `{ value: string; label: string }[]` | required | Options list |
-| `value` | `string` | — | Controlled value |
-| `onChange` | `(value: string) => void` | — | Called on selection |
+| `label` | `string` | — | Label |
 | `placeholder` | `string` | — | Placeholder text |
+| `selectedKey` | `string` | — | Controlled selected value |
+| `defaultSelectedKey` | `string` | — | Uncontrolled default value |
+| `onSelectionChange` | `(key: Key) => void` | — | Called on selection |
 | `isDisabled` | `boolean` | — | Disable |
 | `size` | `'sm' \| 'md' \| 'lg'` | `'md'` | Control size |
 | `isInvalid` | `boolean` | — | Invalid state |

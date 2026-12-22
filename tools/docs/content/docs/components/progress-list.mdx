@@ -1,0 +1,87 @@
+---
+title: ProgressList
+description: Non-interactive multi-step progress indicator — horizontal or vertical, with completed / current / upcoming states. Built on React Aria 1.23 ProgressList.
+---
+
+> **Requires `react-aria-components` 1.23+.** `ProgressList` wraps the React Aria `ProgressList` added in 1.23; since pro-ui 1.17.0 the peer dependency is `react-aria-components >=1.23.0`.
+
+## Import
+
+```tsx
+import { ProgressList } from '@dangbt/pro-ui'
+```
+
+## Basic usage
+
+`selectedKey` is required and controlled — it is the `id` of the current step. Steps before it are marked as completed, steps after it as not completed.
+
+```tsx
+<ProgressList
+  aria-label="Checkout"
+  selectedKey="payment"
+  items={[
+    { id: 'cart',     title: 'Cart',     description: 'Your items' },
+    { id: 'shipping', title: 'Shipping', description: 'Delivery address' },
+    { id: 'payment',  title: 'Payment',  description: 'Card details' },
+    { id: 'review',   title: 'Review',   description: 'Confirm order' },
+  ]}
+/>
+```
+
+## Controlled
+
+Drive the current step from your own state:
+
+```tsx
+const [step, setStep] = useState('cart')
+
+<ProgressList aria-label="Checkout" items={items} selectedKey={step} />
+
+<Button onPress={() => setStep('shipping')}>Next</Button>
+```
+
+## Vertical
+
+```tsx
+<ProgressList aria-label="Checkout" items={items} selectedKey="payment" direction="vertical" />
+```
+
+## Sizes
+
+```tsx
+<ProgressList aria-label="Checkout" items={items} selectedKey="payment" size="sm" />
+<ProgressList aria-label="Checkout" items={items} selectedKey="payment" size="md" />
+```
+
+## ProgressList vs Wizard
+
+| | `ProgressList` | `Wizard` |
+|---|---|---|
+| Interactive | No — display only | Yes — users navigate between reached steps |
+| Built-in buttons | None | Back / Next / Finish |
+| Best for | Showing where a user is in a process | Guiding a user through a process |
+
+Use a `ProgressList` to show the user's progress through steps. Use a `Wizard` if any of the steps need to be interactive.
+
+## Accessibility
+
+Provide an `aria-label` or `aria-labelledby` that describes the process, such as "Checkout". Each step announces whether it is completed, current, or not completed, and the current step is marked with `aria-current="step"`.
+
+## Props
+
+| Prop | Type | Default | Description |
+|---|---|---|---|
+| `items` | `ProgressListItemDef[]` | required | Step definitions |
+| `selectedKey` | `Key` | required | `id` of the current step (controlled) |
+| `direction` | `'horizontal' \| 'vertical'` | `'horizontal'` | Layout direction |
+| `size` | `'sm' \| 'md'` | `'md'` | Size preset |
+| `aria-label` | `string` | — | Accessible name for the process |
+| `className` | `string` | — | Extra classes for the list |
+
+### ProgressListItemDef
+
+| Field | Type | Description |
+|---|---|---|
+| `id` | `string` | Unique step id, compared against `selectedKey` |
+| `title` | `ReactNode` | Step label |
+| `description` | `ReactNode` | Optional subtitle |

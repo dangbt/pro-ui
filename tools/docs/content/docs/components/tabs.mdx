@@ -6,22 +6,22 @@ description: Accessible tab navigation with keyboard support. Built on React Ari
 ## Import
 
 ```tsx
-import { Tabs, TabList, Tab, TabPanel } from '@dangbt/pro-ui'
+import { Tabs } from '@dangbt/pro-ui'
 ```
 
 ## Basic usage
 
+Pass the tabs as `items` — each tab needs an `id`, a `label` and its panel `content`:
+
 ```tsx
-<Tabs defaultSelectedKey="overview">
-  <TabList>
-    <Tab id="overview">Overview</Tab>
-    <Tab id="activity">Activity</Tab>
-    <Tab id="settings">Settings</Tab>
-  </TabList>
-  <TabPanel id="overview">Overview content here</TabPanel>
-  <TabPanel id="activity">Activity feed here</TabPanel>
-  <TabPanel id="settings">Settings form here</TabPanel>
-</Tabs>
+<Tabs
+  defaultSelectedKey="overview"
+  items={[
+    { id: 'overview', label: 'Overview', content: 'Overview content here' },
+    { id: 'activity', label: 'Activity', content: 'Activity feed here' },
+    { id: 'settings', label: 'Settings', content: 'Settings form here' },
+  ]}
+/>
 ```
 
 ## Controlled
@@ -29,22 +29,30 @@ import { Tabs, TabList, Tab, TabPanel } from '@dangbt/pro-ui'
 ```tsx
 const [tab, setTab] = useState('overview')
 
-<Tabs selectedKey={tab} onSelectionChange={(key) => setTab(key as string)}>
-  <TabList>
-    <Tab id="overview">Overview</Tab>
-    <Tab id="settings">Settings</Tab>
-  </TabList>
-  <TabPanel id="overview">...</TabPanel>
-  <TabPanel id="settings">...</TabPanel>
-</Tabs>
+<Tabs
+  items={items}
+  selectedKey={tab}
+  onSelectionChange={(key) => setTab(key as string)}
+/>
+```
+
+## Disabled tab
+
+```tsx
+<Tabs
+  items={[
+    { id: 'overview', label: 'Overview', content: '...' },
+    { id: 'billing', label: 'Billing', content: '...', disabled: true },
+  ]}
+/>
 ```
 
 ## Props
 
 | Prop | Type | Default | Description |
 |---|---|---|---|
+| `items` | `TabItem[]` | required | `{ id, label, content, disabled? }` |
 | `defaultSelectedKey` | `string` | — | Default selected tab key (uncontrolled) |
 | `selectedKey` | `string` | — | Controlled selected key |
 | `onSelectionChange` | `(key: Key) => void` | — | Called on tab change |
-| `items` | `TabItem[]` | required | `{ id, label, content, disabled? }` |
 | `className` | `string` | — | Extra classes |

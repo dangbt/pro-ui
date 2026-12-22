@@ -90,70 +90,95 @@ export function Steps({
             className={cn(
               'flex',
               isHorizontal ? 'flex-col items-center flex-1' : 'flex-row items-start',
-              !isHorizontal && !isLast && 'pb-6',
             )}
           >
-            {/* Icon + connector wrapper */}
-            <div
-              className={cn(
-                'flex',
-                isHorizontal ? 'flex-row items-center w-full' : 'flex-col items-center',
-              )}
-            >
-              {/* Connector before */}
-              {isHorizontal && index > 0 && (
-                <div className={cn('flex-1 h-0.5', connectorCls[resolveStatus(index - 1, current, items[index - 1].status)])} />
-              )}
-              {!isHorizontal && index > 0 && (
-                <div className={cn('w-0.5 self-center', connectorCls[resolveStatus(index - 1, current, items[index - 1].status)], 'absolute top-0 -translate-y-full h-6 hidden')} />
-              )}
+            {isHorizontal ? (
+              <>
+                {/* Icon + connector row */}
+                <div className="flex flex-row items-center w-full">
+                  {/* Connector before */}
+                  {index > 0 && (
+                    <div className={cn('flex-1 h-0.5', connectorCls[resolveStatus(index - 1, current, items[index - 1].status)])} />
+                  )}
 
-              {/* Step dot/icon */}
-              <button
-                type="button"
-                disabled={!clickable}
-                onClick={() => clickable && onChange(index)}
-                className={cn(
-                  'shrink-0 flex items-center justify-center rounded-full border-2 font-medium transition-colors',
-                  sz.dot,
-                  iconContainerCls[status],
-                  clickable ? 'cursor-pointer' : 'cursor-default',
-                )}
-                aria-current={status === 'process' ? 'step' : undefined}
-              >
-                {item.icon ?? (
-                  status === 'finish' ? <Check className="w-3.5 h-3.5" strokeWidth={2.5} />
-                  : status === 'error' ? <span>!</span>
-                  : <span>{index + 1}</span>
-                )}
-              </button>
+                  {/* Step dot/icon */}
+                  <button
+                    type="button"
+                    disabled={!clickable}
+                    onClick={() => clickable && onChange(index)}
+                    className={cn(
+                      'shrink-0 flex items-center justify-center rounded-full border-2 font-medium transition-colors',
+                      sz.dot,
+                      iconContainerCls[status],
+                      clickable ? 'cursor-pointer' : 'cursor-default',
+                    )}
+                    aria-current={status === 'process' ? 'step' : undefined}
+                  >
+                    {item.icon ?? (
+                      status === 'finish' ? <Check className="w-3.5 h-3.5" strokeWidth={2.5} />
+                      : status === 'error' ? <span>!</span>
+                      : <span>{index + 1}</span>
+                    )}
+                  </button>
 
-              {/* Connector after (horizontal) */}
-              {isHorizontal && !isLast && (
-                <div className={cn('flex-1 h-0.5', connectorCls[status])} />
-              )}
-            </div>
+                  {/* Connector after */}
+                  {!isLast && (
+                    <div className={cn('flex-1 h-0.5', connectorCls[status])} />
+                  )}
+                </div>
 
-            {/* Vertical connector (line on the left side) */}
-            {!isHorizontal && !isLast && (
-              <div className={cn('w-0.5 flex-1 min-h-[1.5rem] ml-[calc(theme(space.4)-1px)] mt-1', connectorCls[status])} />
+                {/* Label */}
+                <div className="text-center mt-2 px-1 w-full">
+                  <p className={cn('leading-tight', sz.title, titleCls[status])}>
+                    {item.title}
+                  </p>
+                  {item.description && (
+                    <p className={cn('mt-0.5 text-fg-muted', sz.desc)}>
+                      {item.description}
+                    </p>
+                  )}
+                </div>
+              </>
+            ) : (
+              <>
+                {/* Circle column with vertical connector */}
+                <div className="flex flex-col items-center self-stretch">
+                  <button
+                    type="button"
+                    disabled={!clickable}
+                    onClick={() => clickable && onChange(index)}
+                    className={cn(
+                      'shrink-0 flex items-center justify-center rounded-full border-2 font-medium transition-colors',
+                      sz.dot,
+                      iconContainerCls[status],
+                      clickable ? 'cursor-pointer' : 'cursor-default',
+                    )}
+                    aria-current={status === 'process' ? 'step' : undefined}
+                  >
+                    {item.icon ?? (
+                      status === 'finish' ? <Check className="w-3.5 h-3.5" strokeWidth={2.5} />
+                      : status === 'error' ? <span>!</span>
+                      : <span>{index + 1}</span>
+                    )}
+                  </button>
+                  {!isLast && (
+                    <div className={cn('w-0.5 flex-1 min-h-[1.5rem] mt-1', connectorCls[status])} />
+                  )}
+                </div>
+
+                {/* Label */}
+                <div className="ml-3 pb-6">
+                  <p className={cn('leading-tight', sz.title, titleCls[status])}>
+                    {item.title}
+                  </p>
+                  {item.description && (
+                    <p className={cn('mt-0.5 text-fg-muted', sz.desc)}>
+                      {item.description}
+                    </p>
+                  )}
+                </div>
+              </>
             )}
-
-            {/* Label */}
-            <div
-              className={cn(
-                isHorizontal ? 'text-center mt-2 px-1 w-full' : 'ml-3 pb-6',
-              )}
-            >
-              <p className={cn('leading-tight', sz.title, titleCls[status])}>
-                {item.title}
-              </p>
-              {item.description && (
-                <p className={cn('mt-0.5 text-fg-muted', sz.desc)}>
-                  {item.description}
-                </p>
-              )}
-            </div>
           </li>
         )
       })}

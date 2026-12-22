@@ -176,7 +176,8 @@ body {
   margin: 0;
 }
 
-[data-focus-visible],
+/* The Tabs / Wizard root carries data-focus-visible for focus within it — outline only the focused element */
+[data-focus-visible]:not(div[data-orientation]:not([role])),
 *:focus-visible {
   outline: 2px solid var(--primary);
   outline-offset: 2px;

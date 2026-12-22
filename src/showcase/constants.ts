@@ -81,6 +81,8 @@ export const NAV: NavGroup[] = [
       { id: 'statistic',    label: 'Statistic'          },
       { id: 'empty',        label: 'Empty'              },
       { id: 'steps',        label: 'Steps'              },
+      { id: 'progress-list', label: 'ProgressList'      },
+      { id: 'wizard',       label: 'Wizard'             },
       { id: 'progress',     label: 'Progress & Meter'   },
       { id: 'skeleton',     label: 'Skeleton & Divider' },
       { id: 'disclosure',   label: 'Disclosure'         },

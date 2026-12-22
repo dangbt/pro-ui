@@ -1,10 +1,7 @@
 import { Statistic, Card, Alert, Steps } from '@dangbt/pro-ui'
 import { DollarSign, Users, Zap } from 'lucide-react'
-import { useState } from 'react'
 
 export function DashboardPage() {
-  const [dismissed, setDismissed] = useState(false)
-
   return (
     <div className="space-y-6">
       <div>
@@ -12,27 +9,25 @@ export function DashboardPage() {
         <p className="text-fg-muted text-sm mt-1">Here's your overview for today.</p>
       </div>
 
-      {!dismissed && (
-        <Alert variant="info" title="Getting started" onDismiss={() => setDismissed(true)}>
-          Complete your setup to unlock all features.
-        </Alert>
-      )}
+      <Alert variant="info" title="Getting started" closable>
+        Complete your setup to unlock all features.
+      </Alert>
 
       {/* Stats */}
       <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
         <Card>
-          <Statistic title="MRR" value={2480} prefix={<DollarSign size={14} />} trend="up" trendValue="+22%" formatter={(v) => `$${Number(v).toLocaleString()}`} />
+          <Statistic title="MRR" value={2480} prefix={<DollarSign size={14} />} trend={{ value: '+22%', direction: 'up' }} formatter={(v) => `$${v.toLocaleString()}`} />
         </Card>
         <Card>
-          <Statistic title="Active Users" value={128} prefix={<Users size={14} />} trend="up" trendValue="+5%" />
+          <Statistic title="Active Users" value={128} prefix={<Users size={14} />} trend={{ value: '+5%', direction: 'up' }} />
         </Card>
         <Card>
-          <Statistic title="Uptime" value="99.9%" prefix={<Zap size={14} />} trend="neutral" />
+          <Statistic title="Uptime" value="99.9%" prefix={<Zap size={14} />} trend={{ value: '—', direction: 'neutral' }} />
         </Card>
       </div>
 
       {/* Onboarding steps */}
-      <Card header={<h2 className="font-semibold text-fg">Setup Progress</h2>}>
+      <Card title="Setup Progress">
         <Steps
           current={1}
           items={[

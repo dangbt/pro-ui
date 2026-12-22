@@ -25,24 +25,26 @@ import { Select } from '@dangbt/pro-ui'
 
 ## Controlled
 
+`Select` follows the React Aria API — use `selectedKey` / `onSelectionChange`:
+
 ```tsx
-const [value, setValue] = useState('editor')
+const [role, setRole] = useState('editor')
 
 <Select
   label="Role"
-  value={value}
-  onChange={(v) => setValue(v)}
+  selectedKey={role}
+  onSelectionChange={(key) => setRole(key as string)}
   options={options}
 />
 ```
 
-## With error
+## Invalid state
 
 ```tsx
 <Select
   label="Country"
   options={countries}
-  errorMessage="Please select a country"
+  isInvalid
 />
 ```
 
@@ -50,12 +52,13 @@ const [value, setValue] = useState('editor')
 
 | Prop | Type | Default | Description |
 |---|---|---|---|
+| `options` | `{ value: string; label: string }[]` | required | Options list |
 | `label` | `string` | — | Select label |
 | `placeholder` | `string` | — | Placeholder when no value selected |
-| `options` | `{ value: string; label: string }[]` | required | Options list |
-| `value` | `string` | — | Controlled value |
-| `onChange` | `(value: string) => void` | — | Called on selection |
-| `errorMessage` | `string` | — | Error state text |
+| `selectedKey` | `string` | — | Controlled selected value |
+| `defaultSelectedKey` | `string` | — | Uncontrolled default value |
+| `onSelectionChange` | `(key: Key) => void` | — | Called on selection |
+| `isInvalid` | `boolean` | — | Show the invalid (danger) border |
 | `isDisabled` | `boolean` | — | Disable the select |
 | `size` | `'sm' \| 'md' \| 'lg'` | `'md'` | Control size |
 | `className` | `string` | — | Extra classes |

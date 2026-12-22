@@ -14,31 +14,40 @@ export function AppLayout() {
   const { theme, setTheme } = useTheme()
   const isDark = theme === 'dark'
 
-  // Add active state based on current path
-  const navWithActive = nav.map((item) => ({
-    ...item,
-    active: location.pathname === item.href,
-    onClick: () => navigate(item.href),
-  }))
-
   return (
-    <Layout
-      nav={navWithActive}
-      logo={
-        <span className="font-bold text-primary text-lg tracking-tight">ProAdmin</span>
-      }
-      header={
-        <Button
-          variant="ghost"
-          size="sm"
-          onPress={() => setTheme(isDark ? 'light' : 'dark')}
-          aria-label="Toggle theme"
-        >
-          {isDark ? <Sun size={16} /> : <Moon size={16} />}
-        </Button>
-      }
-    >
-      <Outlet />
+    <Layout>
+      <Layout.Sider>
+        <Layout.Nav>
+          <Layout.Nav.Group label="Main">
+            {nav.map((item) => (
+              <Layout.Nav.Item
+                key={item.href}
+                icon={item.icon}
+                label={item.label}
+                active={location.pathname === item.href}
+                onClick={() => navigate(item.href)}
+              />
+            ))}
+          </Layout.Nav.Group>
+        </Layout.Nav>
+      </Layout.Sider>
+      <Layout.Body>
+        <Layout.Header>
+          <span className="font-bold text-primary text-lg tracking-tight">ProAdmin</span>
+          <Button
+            variant="ghost"
+            size="sm"
+            onPress={() => setTheme(isDark ? 'light' : 'dark')}
+            aria-label="Toggle theme"
+            className="ml-auto"
+          >
+            {isDark ? <Sun size={16} /> : <Moon size={16} />}
+          </Button>
+        </Layout.Header>
+        <Layout.Content>
+          <Outlet />
+        </Layout.Content>
+      </Layout.Body>
     </Layout>
   )
 }

@@ -31,14 +31,12 @@ import { Alert } from '@dangbt/pro-ui'
 
 ## Dismissible
 
-```tsx
-const [show, setShow] = useState(true)
+Set `closable` to show a dismiss button — the alert hides itself when clicked:
 
-{show && (
-  <Alert variant="warning" onDismiss={() => setShow(false)}>
-    Please review the highlighted fields.
-  </Alert>
-)}
+```tsx
+<Alert variant="warning" closable>
+  Please review the highlighted fields.
+</Alert>
 ```
 
 ## Props
@@ -47,5 +45,6 @@ const [show, setShow] = useState(true)
 |---|---|---|---|
 | `variant` | `'info' \| 'success' \| 'warning' \| 'danger'` | `'info'` | Alert severity |
 | `title` | `string` | — | Alert headline |
-| `onDismiss` | `() => void` | — | If provided, shows a dismiss button |
+| `closable` | `boolean` | `false` | Show a dismiss button |
+| `icon` | `boolean` | `true` | Show the severity icon |
 | `children` | `ReactNode` | ✅ | Alert body text |

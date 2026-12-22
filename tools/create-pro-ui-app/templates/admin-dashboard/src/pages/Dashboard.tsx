@@ -53,8 +53,7 @@ export function DashboardPage() {
             title="Revenue"
             value={48230}
             prefix={<DollarSign size={14} />}
-            trend="up"
-            trendValue="+12.5%"
+            trend={{ value: '+12.5%', direction: 'up' }}
             formatter={(v) => Number(v).toLocaleString()}
           />
         </Card>
@@ -63,8 +62,7 @@ export function DashboardPage() {
             title="Users"
             value={2847}
             prefix={<Users size={14} />}
-            trend="up"
-            trendValue="+8%"
+            trend={{ value: '+8%', direction: 'up' }}
           />
         </Card>
         <Card>
@@ -72,8 +70,7 @@ export function DashboardPage() {
             title="Orders"
             value={431}
             prefix={<ShoppingCart size={14} />}
-            trend="neutral"
-            trendValue="—"
+            trend={{ value: '—', direction: 'neutral' }}
           />
         </Card>
         <Card>
@@ -81,8 +78,7 @@ export function DashboardPage() {
             title="Growth"
             value="18.2%"
             prefix={<TrendingUp size={14} />}
-            trend="up"
-            trendValue="+3.1%"
+            trend={{ value: '+3.1%', direction: 'up' }}
           />
         </Card>
       </div>

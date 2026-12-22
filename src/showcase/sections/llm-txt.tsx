@@ -5,7 +5,7 @@ import { SectionHeader } from '../shared'
 const LLM_TXT = `# @dangbt/pro-ui — UI Component Library
 
 React component library built on React Aria Components + Tailwind CSS v4.
-40+ accessible components. A single --primary CSS token drives the full
+70+ accessible components. A single --primary CSS token drives the full
 color palette. All components are keyboard-navigable and fully typed.
 
 Showcase: https://pro-ui.pages.dev

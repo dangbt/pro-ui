@@ -85,12 +85,9 @@ Use the `request` prop for server-side pagination, search, and filtering. The fu
 interface QueryParams {
   current: number        // current page (1-based)
   pageSize: number       // rows per page
-  search?: string        // search input value
-  sorter?: {
-    field: string
-    order: 'ascend' | 'descend'
-  }
-  filters?: Record<string, string | string[]>
+  sort?: string          // column dataIndex/key being sorted
+  order?: 'asc' | 'desc' // sort direction
+  [key: string]: unknown // search + params merged in
 }
 ```
 
@@ -171,10 +168,10 @@ ProTable handles client-side filtering, sorting, and pagination automatically.
   rowKey="id"
   request={fetchUsers}
   toolBarRender={() => [
-    <Button key="add" variant="solid" onPress={() => setAddOpen(true)}>
+    <Button key="add" variant="primary" onPress={() => setAddOpen(true)}>
       Add User
     </Button>,
-    <Button key="export" variant="outline" onPress={handleExport}>
+    <Button key="export" variant="secondary" onPress={handleExport}>
       Export
     </Button>,
   ]}
@@ -185,18 +182,23 @@ ProTable handles client-side filtering, sorting, and pagination automatically.
 
 ```ts
 interface ProColumnType<T> {
-  title: string
-  dataIndex: keyof T
+  title: ReactNode
+  dataIndex?: keyof T & string
   key?: string
   sortable?: boolean
   width?: number | string
   align?: 'left' | 'center' | 'right'
   fixed?: 'left' | 'right'
-  hidden?: boolean
-  valueType?: 'date' | 'select' | 'boolean' | 'number'
+  hideInSearch?: boolean
+  hideInTable?: boolean
+  disableHiding?: boolean
+  pinnable?: boolean
+  ellipsis?: boolean
+  tooltip?: ReactNode
+  valueType?: 'text' | 'number' | 'date' | 'dateRange' | 'select' | 'money' | 'custom' | 'option'
   valueEnum?: Record<string, { text: string; color?: string }>
-  render?: (value: any, record: T, index: number) => ReactNode
-  filters?: { label: string; value: string }[]
+  actions?: (record: T, index: number) => RowActionDef[]
+  render?: (value: unknown, record: T, index: number) => ReactNode
 }
 ```
 

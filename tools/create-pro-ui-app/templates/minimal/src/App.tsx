@@ -9,7 +9,7 @@ export default function App() {
         <div className="space-y-4">
           <div className="flex items-center justify-between">
             <h1 className="text-xl font-bold text-fg">Hello, pro-ui! 👋</h1>
-            <Badge variant="success">Ready</Badge>
+            <Badge color="success">Ready</Badge>
           </div>
 
           <p className="text-fg-muted text-sm">
@@ -17,11 +17,11 @@ export default function App() {
           </p>
 
           <div className="flex gap-2 flex-wrap">
-            <Button variant="solid" onPress={() => toast.success('It works!')}>
+            <Button variant="primary" onPress={() => toast.success('It works!')}>
               Test Toast
             </Button>
             <Button
-              variant="outline"
+              variant="secondary"
               onPress={() => setTheme(theme === 'dark' ? 'light' : 'dark')}
             >
               {theme === 'dark' ? '☀️ Light' : '🌙 Dark'}

@@ -6,17 +6,23 @@ description: Accessible radio button group. Built on React Aria.
 ## Import
 
 ```tsx
-import { RadioGroup, Radio } from '@dangbt/pro-ui'
+import { RadioGroup } from '@dangbt/pro-ui'
 ```
 
 ## Usage
 
+Pass the radios as `options` — each option needs a `value` and a `label`:
+
 ```tsx
-<RadioGroup label="Plan" defaultValue="pro">
-  <Radio value="free">Free</Radio>
-  <Radio value="pro">Pro ($9/mo)</Radio>
-  <Radio value="team">Team ($49/mo)</Radio>
-</RadioGroup>
+<RadioGroup
+  label="Plan"
+  defaultValue="pro"
+  options={[
+    { value: 'free', label: 'Free' },
+    { value: 'pro', label: 'Pro ($9/mo)' },
+    { value: 'team', label: 'Team ($49/mo)' },
+  ]}
+/>
 ```
 
 ## Controlled
@@ -24,23 +30,41 @@ import { RadioGroup, Radio } from '@dangbt/pro-ui'
 ```tsx
 const [plan, setPlan] = useState('pro')
 
-<RadioGroup label="Plan" value={plan} onChange={setPlan}>
-  <Radio value="free">Free</Radio>
-  <Radio value="pro">Pro</Radio>
-</RadioGroup>
+<RadioGroup
+  label="Plan"
+  value={plan}
+  onChange={setPlan}
+  options={[
+    { value: 'free', label: 'Free' },
+    { value: 'pro', label: 'Pro' },
+  ]}
+/>
+```
+
+## Horizontal with descriptions
+
+```tsx
+<RadioGroup
+  label="Billing cycle"
+  orientation="horizontal"
+  options={[
+    { value: 'monthly', label: 'Monthly', description: 'Billed every month' },
+    { value: 'yearly', label: 'Yearly', description: 'Save 20%' },
+  ]}
+/>
 ```
 
 ## Props
 
 | Prop | Type | Default | Description |
 |---|---|---|---|
+| `options` | `{ value: string; label: string; description?: string; disabled?: boolean }[]` | required | Radio options |
 | `label` | `string` | — | Group label |
 | `value` | `string` | — | Controlled value |
 | `defaultValue` | `string` | — | Uncontrolled default |
 | `onChange` | `(value: string) => void` | — | Called on selection change |
 | `isDisabled` | `boolean` | — | Disable all radios |
 | `orientation` | `'horizontal' \| 'vertical'` | `'vertical'` | Layout orientation |
-| `options` | `{ value: string; label: string; description?: string; disabled?: boolean }[]` | required | Radio options |
 | `size` | `'sm' \| 'md' \| 'lg'` | `'md'` | Radio size |
 | `description` | `ReactNode` | — | Help text below the group |
 | `errorMessage` | `ReactNode` | — | Error text when invalid |

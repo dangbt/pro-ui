@@ -1,6 +1,6 @@
 {
   "name": "create-pro-ui-app",
-  "version": "1.0.1",
+  "version": "1.0.2",
   "description": "Create a React + @dangbt/pro-ui app in seconds — like create-react-app but with pro-grade components built in",
   "keywords": [
     "create-react-app",

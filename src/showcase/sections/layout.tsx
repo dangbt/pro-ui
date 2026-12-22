@@ -388,7 +388,7 @@ function TopNavMarketingDemo() {
           </h1>
           <p className="text-fg-muted text-sm max-w-sm">
             Production-ready components built on React Aria + Tailwind CSS v4.
-            ProTable, ProForm, 30+ UI primitives.
+            ProTable, ProForm, 70+ UI primitives.
           </p>
           <div className="flex items-center gap-3">
             <Button variant="primary">Get started free</Button>
