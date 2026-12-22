@@ -706,7 +706,8 @@ export function CheckoutProgress({ step }: { step: string }) {
       { name: 'allowsSelectingIncompleteSteps', type: 'boolean', required: false, default: 'false', description: 'Allow navigating to any non-disabled step' },
       { name: 'disabledKeys', type: 'Iterable<Key>', required: false, description: 'Keys of steps that cannot be selected' },
       { name: 'orientation', type: "'horizontal' | 'vertical'", required: false, default: "'horizontal'", description: 'Layout direction' },
-      { name: 'isDisabled', type: 'boolean', required: false, description: 'Disable the whole wizard' },
+      { name: 'isDisabled', type: 'boolean', required: false, description: 'Disable the step list and the built-in buttons' },
+      { name: 'shouldForceMount', type: 'boolean', required: false, default: 'false', description: 'Keep all panels mounted so uncontrolled fields keep their values between steps (otherwise only the current panel is mounted)' },
     ],
     example: `import { Wizard } from '@dangbt/pro-ui'
 

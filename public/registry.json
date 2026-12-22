@@ -1035,7 +1035,14 @@
           "name": "isDisabled",
           "type": "boolean",
           "required": false,
-          "description": "Disable the whole wizard"
+          "description": "Disable the step list and the built-in buttons"
+        },
+        {
+          "name": "shouldForceMount",
+          "type": "boolean",
+          "required": false,
+          "default": "false",
+          "description": "Keep all panels mounted so uncontrolled fields keep their values between steps (otherwise only the current panel is mounted)"
         }
       ],
       "notes": "Use Wizard when steps need to be interactive; use ProgressList for display-only progress. Set showButtons={false} to render your own buttons — buttons with slot=\"previous\" / slot=\"next\" anywhere inside the wizard move between steps and are disabled automatically.",

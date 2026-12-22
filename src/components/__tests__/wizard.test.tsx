@@ -65,6 +65,44 @@ describe('Wizard', () => {
     expect(screen.queryByRole('button', { name: 'Back' })).toBeNull()
   })
 
+  it('shows Finish on the last enabled step when trailing steps are disabled', () => {
+    const onComplete = vi.fn()
+    const items = ITEMS.map((it, i) => (i === 2 ? { ...it, disabled: true } : it))
+    render(<Wizard items={items} onComplete={onComplete} />)
+    fireEvent.click(screen.getByRole('button', { name: 'Next' }))
+    fireEvent.click(screen.getByRole('button', { name: 'Finish' }))
+    expect(onComplete).toHaveBeenCalledTimes(1)
+  })
+
+  it('treats trailing disabledKeys like disabled items', () => {
+    render(<Wizard items={ITEMS} disabledKeys={['confirm']} defaultSelectedKey="profile" />)
+    expect(screen.getByRole('button', { name: 'Finish' })).toBeDefined()
+  })
+
+  it('disables Finish when the wizard is disabled', () => {
+    const onComplete = vi.fn()
+    render(<Wizard items={ITEMS} isDisabled defaultSelectedKey="confirm" onComplete={onComplete} />)
+    const finish = screen.getByRole('button', { name: 'Finish' })
+    expect(finish.hasAttribute('disabled')).toBe(true)
+    fireEvent.click(finish)
+    expect(onComplete).not.toHaveBeenCalled()
+  })
+
+  it('shows a focus ring on steps', () => {
+    render(<Wizard items={ITEMS} />)
+    expect(screen.getByRole('tab', { name: /Account/ }).className).toContain('focus-visible:ring-2')
+  })
+
+  it('keeps field values between steps with shouldForceMount', () => {
+    const items = [{ id: 'form', title: 'Form', content: <input aria-label="Name" /> }, ...ITEMS]
+    render(<Wizard items={items} shouldForceMount />)
+    fireEvent.change(screen.getByLabelText('Name'), { target: { value: 'hello' } })
+    fireEvent.click(screen.getByRole('button', { name: 'Next' }))
+    expect(screen.getByLabelText('Name').closest('[data-inert]')).not.toBeNull()
+    fireEvent.click(screen.getByRole('button', { name: 'Back' }))
+    expect((screen.getByLabelText('Name') as HTMLInputElement).value).toBe('hello')
+  })
+
   it('supports vertical orientation', () => {
     render(<Wizard items={ITEMS} orientation="vertical" />)
     expect(screen.getByRole('tablist').className).toContain('flex-col')

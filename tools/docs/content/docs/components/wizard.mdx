@@ -13,7 +13,7 @@ import { Wizard } from '@dangbt/pro-ui'
 
 ## Basic usage
 
-Pass the steps as `items` — each step needs an `id`, a `title` and its panel `content`. The built-in Back / Next buttons are wired automatically; on the last step Next becomes a Finish button.
+Pass the steps as `items` — each step needs an `id`, a `title` and its panel `content`. The built-in Back / Next buttons are wired automatically; on the last step that isn't disabled, Next becomes a Finish button.
 
 ```tsx
 <Wizard
@@ -51,6 +51,14 @@ By default, steps before the current step are considered completed. Pass `comple
 ```
 
 Set `allowsSelectingIncompleteSteps` to let users jump to any step that is not disabled, rather than only the steps up to the last completed one.
+
+## Keeping form values
+
+Only the current step's panel is mounted by default, so uncontrolled fields lose their values when the user moves to another step. Either keep the values in your own state above the wizard, or set `shouldForceMount` to keep every panel mounted (inactive panels are hidden and inert):
+
+```tsx
+<Wizard items={items} shouldForceMount />
+```
 
 ## Vertical
 
@@ -97,7 +105,8 @@ Provide a `stepListLabel` (or `aria-label` on the step list) that describes the 
 | `allowsSelectingIncompleteSteps` | `boolean` | `false` | Allow navigating to any non-disabled step |
 | `disabledKeys` | `Iterable<Key>` | — | Keys of steps that cannot be selected |
 | `orientation` | `'horizontal' \| 'vertical'` | `'horizontal'` | Layout direction |
-| `isDisabled` | `boolean` | — | Disable the whole wizard |
+| `isDisabled` | `boolean` | — | Disable the step list and the built-in buttons |
+| `shouldForceMount` | `boolean` | `false` | Keep all panels mounted so fields keep their values between steps |
 | `className` | `string` | — | Extra classes for the root |
 
 ### WizardItem

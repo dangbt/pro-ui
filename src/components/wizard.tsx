@@ -34,8 +34,10 @@ interface WizardProps extends Omit<RAWizardProps, 'className' | 'children'> {
   nextLabel?: ReactNode
   /** Label of the Finish button shown on the last step (default: 'Finish') */
   finishLabel?: ReactNode
-  /** Called when Finish is pressed on the last step */
+  /** Called when Finish is pressed on the last step that isn't disabled */
   onComplete?: () => void
+  /** Keep every panel mounted (hidden) so uncontrolled fields keep their values between steps (default: false) */
+  shouldForceMount?: boolean
 }
 
 function WizardButtons({
@@ -43,14 +45,21 @@ function WizardButtons({
   nextLabel = 'Next',
   finishLabel = 'Finish',
   onComplete,
+  isDisabled,
+  lastEnabledIndex,
 }: {
   previousLabel?: ReactNode
   nextLabel?: ReactNode
   finishLabel?: ReactNode
   onComplete?: () => void
+  isDisabled?: boolean
+  lastEnabledIndex: number
 }) {
   const state = useContext(WizardStateContext)
-  const isLast = state != null && state.selectedKey === state.collection.getLastKey()
+  const selectedIndex =
+    state?.selectedKey != null ? (state.collection.getItem(state.selectedKey)?.index ?? -1) : -1
+  // Trailing disabled steps are unreachable, so Finish belongs on the last enabled one.
+  const isLast = selectedIndex >= 0 && selectedIndex >= lastEnabledIndex
 
   return (
     <div className="flex justify-between gap-2 mt-4">
@@ -58,7 +67,7 @@ function WizardButtons({
         {previousLabel}
       </Button>
       {isLast ? (
-        <Button variant="primary" onPress={onComplete}>
+        <Button variant="primary" isDisabled={isDisabled} onPress={onComplete}>
           {finishLabel}
         </Button>
       ) : (
@@ -79,10 +88,16 @@ export function Wizard({
   nextLabel,
   finishLabel,
   onComplete,
+  shouldForceMount = false,
   orientation = 'horizontal',
   ...props
 }: WizardProps) {
   const isHorizontal = orientation === 'horizontal'
+  const disabledKeys = new Set(props.disabledKeys)
+  const lastEnabledIndex = items.reduce(
+    (last, item, index) => (item.disabled || disabledKeys.has(item.id) ? last : index),
+    -1,
+  )
 
   return (
     <RAWizard
@@ -107,7 +122,8 @@ export function Wizard({
             id={item.id}
             isDisabled={item.disabled}
             className={cn(
-              'flex outline-none',
+              'flex outline-none rounded-[var(--base-radius)]',
+              'focus-visible:ring-2 focus-visible:ring-primary',
               isHorizontal ? 'flex-col items-center flex-1' : 'flex-row items-start',
             )}
           >
@@ -210,7 +226,8 @@ export function Wizard({
             <WizardPanel
               key={item.id}
               id={item.id}
-              className="outline-none focus-visible:ring-2 focus-visible:ring-primary rounded-[var(--base-radius)]"
+              shouldForceMount={shouldForceMount}
+              className="outline-none focus-visible:ring-2 focus-visible:ring-primary rounded-[var(--base-radius)] data-[inert]:hidden"
             >
               {item.content}
             </WizardPanel>
@@ -223,6 +240,8 @@ export function Wizard({
             nextLabel={nextLabel}
             finishLabel={finishLabel}
             onComplete={onComplete}
+            isDisabled={props.isDisabled}
+            lastEnabledIndex={lastEnabledIndex}
           />
         )}
       </div>

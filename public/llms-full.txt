@@ -1912,7 +1912,8 @@ Import: `import { Wizard } from '@dangbt/pro-ui'`
 | allowsSelectingIncompleteSteps | boolean | — | `false` | Allow navigating to any non-disabled step |
 | disabledKeys | Iterable<Key> | — | — | Keys of steps that cannot be selected |
 | orientation | 'horizontal' | 'vertical' | — | `'horizontal'` | Layout direction |
-| isDisabled | boolean | — | — | Disable the whole wizard |
+| isDisabled | boolean | — | — | Disable the step list and the built-in buttons |
+| shouldForceMount | boolean | — | `false` | Keep all panels mounted so uncontrolled fields keep their values between steps (otherwise only the current panel is mounted) |
 
 ### Notes
 
