@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.16.1
+
+- fix(select, combo-box): the popover now scrolls itself (`maxHeight={240}` + `overflow-auto`) instead of an inner `max-h-60` list clipped by an `overflow-hidden` popover. Near the bottom of the viewport react-aria shrinks the popover to the space left; the options below the cut were hidden and unreachable (e.g. the page-size Select of a cursor pager at the end of a list).
+
 ## 1.16.0
 
 - feat(pro-table): standard row-action pattern. New `column.actions: (record, index) => RowActionDef[]` renders icon buttons with a tooltip (label = tooltip + aria-label), right-aligned; past `actionsMaxInline` slots (default 3, the "⋯" included) the rest go into a "⋯" menu with icon + text. `danger`, `disabled`, `hidden` per action; clicks don't bubble to the row. `texts.moreActions` localizes the "⋯" label. `RowActions` is exported for custom cells.

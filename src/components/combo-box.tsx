@@ -69,9 +69,9 @@ export function ComboBox<T extends ComboBoxOption>({
           <ChevronDown className="w-4 h-4" />
         </Button>
       </div>
-      <Popover className="w-[var(--trigger-width)] bg-surface border border-border shadow-lg rounded-[var(--base-radius)] overflow-hidden z-50 entering:animate-in entering:fade-in exiting:animate-out exiting:fade-out">
+      <Popover maxHeight={240} className="w-[var(--trigger-width)] bg-surface border border-border shadow-lg rounded-[var(--base-radius)] overflow-auto z-50 entering:animate-in entering:fade-in exiting:animate-out exiting:fade-out">
         <ListBox<T>
-          className="py-1 max-h-60 overflow-auto outline-none"
+          className="py-1 outline-none"
           renderEmptyState={() => (
             <div className={cn('px-3 py-4 text-center text-fg-disabled', inputText[size])}>No results</div>
           )}

@@ -51,8 +51,8 @@ export const Select = forwardRef<HTMLDivElement, SelectProps>(function Select(
         </SelectValue>
         <ChevronDown className="w-4 h-4 text-fg-disabled shrink-0" />
       </Button>
-      <Popover className="w-[var(--trigger-width)] bg-surface border border-border shadow-lg rounded-[var(--base-radius)] overflow-hidden z-50 entering:animate-in entering:fade-in exiting:animate-out exiting:fade-out">
-        <ListBox className="py-1 max-h-60 overflow-auto outline-none">
+      <Popover maxHeight={240} className="w-[var(--trigger-width)] bg-surface border border-border shadow-lg rounded-[var(--base-radius)] overflow-auto z-50 entering:animate-in entering:fade-in exiting:animate-out exiting:fade-out">
+        <ListBox className="py-1 outline-none">
           {options.map(opt => (
             <ListBoxItem
               key={opt.value}
